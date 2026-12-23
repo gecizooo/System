@@ -12,9 +12,9 @@ A `sdc1/System` SCP-s Rendszer projektjének mintájára készült, anime témá
 - **Dungeonok / Kapuk (lista + élő időzítő)**: a **DUNGEON** fülön a 12 dungeon listája látható élő állapottal (**NYITVA / KÖZELGŐ / ZÁRVA**), és minden kapunál: rang, mióta van nyitva (megnyílás időpontja), mikor zár, eltelt idő, zárásig hátralévő idő, folyamatjelző sáv, valamint az ellenfelek listája rangokkal és darabszámmal. A kiválasztott dungeon szerkeszthető (**SZERKESZTÉS** / `E`): név, rang, nyitás percekben (+ már nyitva / - még nyitva lesz), időtartam és ellenfelek; mentés a `dungeons.tsv` fájlba. **ÚJRAINDÍTÁS** (`R`) és **ZÁRÁS** (`C`) gomb is van.
 - **Kasztok (1000 class)**: a **KASZTOK** ablak (`K` billentyű vagy az állapotlapon az `OSZTÁLY:` sorra kattintva) 1000 kasztot tartalmaz: 20 archetípus × 10 elem × 5 fokozat (Kezdő, Haladó, Mester, Nagymester, Legendás). Minden kaszthoz tartozik kód (`CL-0001`–`CL-1000`), archetípus, elem, ritkaság (KÖZÖNSÉGES / RITKA / EPIKUS / LEGENDÁS / MITIKUS), szükséges szint (1 / 3 / 5 / 8 / 12), stat bónusz és leírás. Kereséssel és archetípus-szűrővel böngészhető; a kiválasztott kaszt az `OSZTÁLY:` mezőben jelenik meg, bónuszai pedig hozzáadódnak a statokhoz és a harci értékekhez (Életerő, Mana, Támadás stb.). A szinthez nem elérhető kasztok zároltak („MÉG ZÁRT”). Az adatok a `classes.tsv` fájlból töltődnek.
 - **Barátok (add / remove friend)**: a **JÁTÉKOSOK** ablakban a kiválasztott játékosnál a **BARÁT HOZZÁADÁSA** / **BARÁT ELTÁVOLÍTÁSA** gombbal (`F` billentyű) kezelhető a barátlista. A barátok zölddel és `BARÁT` jelöléssel látszanak, a kategóriaváltóban külön **BARÁTAIM** szűrő van. A lista a `friends.txt` fájlban tárolódik.
-- **Lobbi / klán meghívás**: a **LOBBI / KLÁN** ablak (`L` billentyű, vagy a JÁTÉKOSOK ablak **LOBBI / KLÁN** gombja) klán létrehozását, játékosok meghívását és a beérkező meghívások elfogadását / elutasítását teszi lehetővé. Megadható a **klán név**, látszik a vezér, a tagok listája, a saját tagság `[TAG]` jelölése; a vezér törlése az egész klánt megszünteti. Az adatok az online szerveren (`/api/lobbies`, `/api/invites`) tárolódnak.
+- **Lobbi / klán meghívás**: a **LOBBI / KLÁN** ablak (`L` billentyű, vagy a JÁTÉKOSOK ablak **LOBBI / KLÁN** gombja) klán létrehozását, játékosok meghívását és a beérkező meghívások elfogadását / elutasítását teszi lehetővé. Megadható a **klán név**, látszik a vezér, a tagok listája, a saját tagság `[TAG]` jelölése; a vezér törlése az egész klánt megszünteti. Az adatok a beépített szerveren (`/api/lobbies`, `/api/invites`) tárolódnak, és az `embedded_server_db.txt` fájlban maradnak meg.
 - **Pet / bot / farm bot / speckó feladatok**: a **PET / BOT / FARM** ablak (`P` billentyű, vagy az INVENTORY ablak **PET / BOT** gombja) petek, botok, farm botok és speckók létrehozását és feladatokkal való megbízását teszi lehetővé. Típusonként külön feladatok érhetők el (pl. Őrjárat, Kincs keresés, Piaci figyelő, XP gyűjtés, Arany farm, Tárgy farm, XP farm, Bounty vadászat, Boss farm, Klán erősítés). A feladat valós időben fut, folyamatjelző sávot mutat, majd **BESZEDÉS** gombbal (`SPACE`) a jutalom jóváíródik: arany (`₩`), tárgy a hátizsákba és/vagy XP (szintlépéssel, +3 stat ponttal). Maximum 12 pet / bot lehet.
-- **Online piac / csere (web API)**: a **PIAC** ablakból az **ONLINE PIAC** gombbal vagy `O` billentyűvel nyitható meg (főoldalról szintén `O`). A felület egy HTTP REST API-hoz kapcsolódik (alapértelmezett cím: `server.txt`: `http://127.0.0.1:8080`, a `SZERVER:` mezőben átírható). Saját hátizsák-tárgyat ajánlhatsz fel egy katalógusbeli tárgyért cserébe, az aktív ajánlatokat böngészheted, elfogadhatod (`ELFOGADÁS` / `Enter`), vagy törölheted a sajátodat (`TÖRLÉS` / `Delete`). A feladott tárgy a csere idejére zárolva van; elfogadáskor a vevő megkapja a felajánlott tárgyat, az eladó pedig jóváírásként kapja meg a kért tárgyat (a `KAPCSOLÓDÁS` / `FRISSÍTÉS` begyűjti). A szerver (`server/trade_server.py`) egy weboldalt is kiszolgál az aktív ajánlatokkal.
+- **Online piac / csere (beépített web API)**: a **PIAC** ablakból az **ONLINE PIAC** gombbal vagy `O` billentyűvel nyitható meg (főoldalról szintén `O`). A HTTP REST API és a weboldal **az alkalmazásba van beépítve** (`EmbeddedServer.h`): induláskor automatikusan elindul a `8080`-as porton (ha foglalt, akkor `8081`-en stb.), és a weboldal a `http://localhost:<port>/` címen érhető el. A `SZERVER:` mezőben átírható külső szerver címe is. Saját hátizsák-tárgyat ajánlhatsz fel egy katalógusbeli tárgyért cserébe, az aktív ajánlatokat böngészheted, elfogadhatod (`ELFOGADÁS` / `Enter`), vagy törölheted a sajátodat (`TÖRLÉS` / `Delete`). A feladott tárgy a csere idejére zárolva van; elfogadáskor a vevő megkapja a felajánlott tárgyat, az eladó pedig jóváírásként kapja meg a kért tárgyat (a `KAPCSOLÓDÁS` / `FRISSÍTÉS` begyűjti). A szerver (`server/trade_server.py`) egy weboldalt is kiszolgál az aktív ajánlatokkal.
 - **Inventory és Piac / csere**: **INVENTORY** fül a hátizsákkal (tárgyak, darabszám, ritkaság, érték, leírás, hatás) és egyenleggel (`₩`). A **PIAC** fülön bal oldalon a hátizsák, jobb oldalon a piaci kínálat látható; **VÉTEL** (`V`), **ELADÁS** (`E`) és **CSERE** (`C`) műveletekkel. A csere a kiválasztott hátizsák-tárgyat cseréli a kiválasztott piaci tárgyra; ha az új tárgy drágább, a különbözetet az egyenlegből fizeti, ha olcsóbb, visszatéríti. Az adatok az `items.tsv` fájlból töltődnek (14 tárgy).
 - **Képernyő mód**: ablakos 1200×900, Full HD 1920×1080, teljes képernyő (F11), szabad átméretezés.
 - Virtuális 800×600-as UI 2× rendereléssel, élesített DejaVuSans betűtípusokkal (magyar karakterekkel).
@@ -86,7 +86,8 @@ Első indításkor, ha a `users.tsv` nem létezik, a program automatikusan létr
 | `AnimeUI.h` | Teljes raylib UI (bejelentkezés, állapotlap, játékosok, küldetések, adatbázis, dungeonok, inventory, piac, kasztok, képernyő) |
 | `Auth.h` | `UserStore`, jelszó-hash, regisztráció és hitelesítés |
 | `PlatformIO.h` | Fájlolvasás/írás a raylib-en át (Android asset + belső tárhely) |
-| `TradeClient.h` | HTTP kliens és Online Piac API hívások (POSIX socket, JSON feldolgozás) |
+| `TradeClient.h` | HTTP kliens és Online Piac / Lobbi API hívások (POSIX socket, JSON feldolgozás) |
+| `EmbeddedServer.h` | Beépített HTTP szerver: Online Piac + Lobbi API és weboldal (POSIX socket + szál) |
 | `DungeonScript.h` | Régi turtle-script motor (legacy, a felület már nem használja) |
 | `anime_archive.tsv` | Adatbázis (tabbal elválasztott, 7 oszlop; 51 bejegyzés) |
 | `players.tsv` | Játékosok (8 oszlop: kategória, név, rang, szint, bounty, státusz, leírás, képességek) |
@@ -221,11 +222,17 @@ Android-specifikus dolgok:
 - A belépőpanelen az **ALAP FIÓK** gombbal érintőképernyőn is be lehet lépni (`sungjinwoo` / `shadow123`) – Androidon a raylib NativeActivity nem nyit automatikusan virtuális billentyűzetet a szövegmezőkhöz.
 - Az APK alapból `arm64-v8a` ABI-ra készül; más ABI-hoz állítsd az `ANDROID_ABI` változót (pl. `armeabi-v7a`, `x86_64`).
 
-## Online piac / csere szerver
+## Online piac / csere szerver (beépített)
 
-A `server/trade_server.py` egy önálló Python 3 szerver (csak standard library kell hozzá), amely REST API-t és egy egyszerű weboldalt biztosít az aktív ajánlatokhoz.
+A piac, a lobbik és a hozzá tartozó weboldal **alapból az alkalmazáson belül fut** (`EmbeddedServer.h`), nem kell külön szervert indítani:
 
-Indítás:
+- Az app indulásakor elindul a `0.0.0.0:8080` címen (ha foglalt, akkor `8081`, `8082`, ...).
+- A weboldal és API: `http://localhost:<port>/` – az Online Piac és a Lobbi ablak fejlécében látszik a `BEÉPÍTETT SZERVER: <port>` felirat.
+- Az Online Piac / Lobbi ablak megnyitásakor az app automatikusan kapcsolódik a beépített szerverhez, ha a szerver URL helyi (`127.0.0.1` / `localhost`).
+- Az adatok az `embedded_server_db.txt` fájlban maradnak meg.
+- Más eszközök (pl. telefon, másik PC) a gépen futó app felé a `http://<gép LAN IP-je>:<port>/` címen kapcsolódhatnak, ha a tűzfal engedi.
+
+Opcionális külső szerver (`server/trade_server.py`, csak Python standard library kell hozzá) is használható:
 
 ```bash
 cd /home/mart/sdc1/AnimeSystem
@@ -233,7 +240,7 @@ python3 server/trade_server.py
 # más port: TRADE_PORT=9090 python3 server/trade_server.py
 ```
 
-- Weboldal: `http://localhost:8080/` (aktív ajánlatok táblázata, 5 másodpercenként frissül)
+- Weboldal: `http://localhost:8080/` (aktív ajánlatok és klánok táblázata, 5 másodpercenként frissül)
 - API státusz: `http://localhost:8080/api/status`
 - Az adatok: `server/trade_db.json` (a `TRADE_DB` env változóval átírható)
 
@@ -252,14 +259,14 @@ python3 server/trade_server.py
 
 ### Kliens beállítása
 
-- Asztali gépen alapértelmezés: `server.txt` = `http://127.0.0.1:8080`.
-- Telefonról (Android APK) a gépen futó szerver eléréséhez írd át a `server.txt` fájlt a gép LAN IP-jére, pl. `http://192.168.1.50:8080`, majd fordítsd újra az APK-t (`./build_android.sh`). A telefon és a gép legyen ugyanazon a WiFi-n (vagy hotspot-on), és engedélyezd a 8080-as portot a tűzfalon. Az app `INTERNET` engedélyt és cleartext HTTP-t használ.
+- Asztali gépen és Androidon alapból a beépített szerver fut, az app automatikusan a helyi (`127.0.0.1`) szerverhez kapcsolódik; a `server.txt` / `server_url.txt` alapértéke `http://127.0.0.1:8080`.
+- Ha külső szerverhez (pl. gépen futó Python szerverhez) akarsz kapcsolódni telefonról, írd át a `server.txt`-t a gép LAN IP-jére (pl. `http://192.168.1.50:8080`), vagy az appban a `SZERVER:` mezőt, majd csatlakozz. A telefon és a gép legyen ugyanazon a WiFi-n, és engedélyezd a portot a tűzfalon. Az app `INTERNET` engedélyt és cleartext HTTP-t használ.
 - A szerver csak `http://` URL-t támogat (TLS nélkül); nyilvános internetes hosztinghoz tegyél elé HTTPS reverse proxyt, vagy használd LAN-on.
 - Egy csere menete: az eladó felad egy ajánlatot (a tárgy zárolva lesz a hátizsákjában) → a vevőnek van a kért tárgyból és elfogadja → a vevő azonnal megkapja a felajánlott tárgyat → az eladó a következő `KAPCSOLÓDÁS` / `FRISSÍTÉS` alkalmával megkapja a kért tárgyat jóváírásként.
 
 ## Online lobbi / klán API
 
-A `server/trade_server.py` a piac mellett lobbikat / klánokat és meghívásokat is kezel. A weboldal (`http://localhost:8080/`) az aktív klánokat is listázza.
+A beépített szerver (és az opcionális `server/trade_server.py`) a piac mellett lobbikat / klánokat és meghívásokat is kezel. A weboldal (`http://localhost:<port>/`, alapból `8080`) az aktív ajánlatokat és klánokat is listázza.
 
 | Módszer | Végpont | Leírás |
 |---|---|---|

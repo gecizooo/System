@@ -143,6 +143,9 @@ struct SystemState {
     std::vector<ClassEntry> classes;
     int activeClass = -1;
 
+    bool embeddedServerRunning = false;
+    int embeddedServerPort = 0;
+
     std::vector<PetBot> pets = {
         {"Árnyékfarkas", "PET", -1, 0, 0, 0},
         {"Bánya Bot", "BOT", -1, 0, 0, 0},

@@ -1312,6 +1312,9 @@ struct AnimeUI {
         onlineFocus = 0;
         onlineMessage.clear();
         ClampOnlineSelections(state);
+        bool local = onlineServer.find("127.0.0.1") != std::string::npos ||
+                     onlineServer.find("localhost") != std::string::npos;
+        if (state.embeddedServerRunning && local) OnlineFetch(state);
     }
 
     void OnlineFetch(SystemState& state) {
@@ -1540,6 +1543,9 @@ struct AnimeUI {
         lobbyFocus = 0;
         lobbyMessage.clear();
         ClampLobbySelections(state);
+        bool local = onlineServer.find("127.0.0.1") != std::string::npos ||
+                     onlineServer.find("localhost") != std::string::npos;
+        if (state.embeddedServerRunning && local) LobbyRefresh(state);
     }
 
     void LobbyRefresh(SystemState& state) {
@@ -3893,6 +3899,11 @@ struct AnimeUI {
         Rectangle panel = DbPanelRect();
         DrawPanel(panel, accent);
         DrawUIText("ONLINE PIAC / CSERE", (int)panel.x + 22, (int)panel.y + 10, 22, accent, true);
+        if (state.embeddedServerRunning) {
+            std::string es = "BEÉPÍTETT SZERVER: " + std::to_string(state.embeddedServerPort);
+            float ew = TextWidth(es.c_str(), 12, true);
+            DrawUIText(es.c_str(), (int)(panel.x + panel.width - 58.0f - ew), (int)panel.y + 17, 12, green, true);
+        }
         DrawCloseButton(panel, accent);
         DrawLine((int)panel.x + 20, (int)panel.y + 48, (int)(panel.x + panel.width) - 20,
                  (int)panel.y + 48, Fade(accent, 0.4f));
@@ -4045,6 +4056,11 @@ struct AnimeUI {
         Rectangle panel = DbPanelRect();
         DrawPanel(panel, accent);
         DrawUIText("LOBBI / KLÁN", (int)panel.x + 22, (int)panel.y + 10, 22, accent, true);
+        if (state.embeddedServerRunning) {
+            std::string es = "BEÉPÍTETT SZERVER: " + std::to_string(state.embeddedServerPort);
+            float ew = TextWidth(es.c_str(), 12, true);
+            DrawUIText(es.c_str(), (int)(panel.x + panel.width - 58.0f - ew), (int)panel.y + 17, 12, green, true);
+        }
         DrawCloseButton(panel, accent);
         DrawLine((int)panel.x + 20, (int)panel.y + 48, (int)(panel.x + panel.width) - 20,
                  (int)panel.y + 48, Fade(accent, 0.4f));

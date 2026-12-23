@@ -38,7 +38,7 @@ vagy másold fel a telefonra és engedélyezd az ismeretlen forrásból telepít
 - A `main.cpp` Androidon kihagyja az exe-könyvtárba váltást; az adatfájlok és betűtípusok
   az APK `assets/` mappájából töltődnek be (raylib `__wrap_fopen` + `LoadFileText`).
 - A `users.tsv` és `dungeons.tsv` mentése Androidon az alkalmazás belső tárhelyére történik.
-- Az APK tartalmazza az `INTERNET` engedélyt és engedélyezi a cleartext HTTP-t az Online Piac API eléréséhez. A szerver alapértelmezett címe a `server.txt` fájlban van (`http://127.0.0.1:8080`); telefonról a gépen futó szerverhez írd át a gép LAN IP-jére (pl. `http://192.168.1.50:8080`), majd futtasd újra a `build_android.sh`-t. A részletes API leírás a fő `README.md`-ben és a `server/trade_server.py` fájlban van.
+- Az APK tartalmazza az `INTERNET` engedélyt és engedélyezi a cleartext HTTP-t az Online Piac / Lobbi API eléréséhez. A szerver be van építve az appba (`EmbeddedServer.h`): induláskor a telefonon a 8080-as porton (vagy ha foglalt, 8081-en) fut, a weboldal és API a `http://127.0.0.1:<port>/` címen érhető el, és az app automatikusan kapcsolódik hozzá. Külső szerverhez a `server.txt`-ben vagy a `SZERVER:` mezőben adható meg a cím. A részletes API leírás a fő `README.md`-ben és a `server/trade_server.py` fájlban van.
 - Az APK `arm64-v8a` ABI-ra készül (a legtöbb mai telefon). Más ABI-hoz állítsd az
   `ANDROID_ABI` változót (pl. `armeabi-v7a`, `x86_64`).
 - A belépőpanelen az **ALAP FIÓK** gombbal érintőképernyőn is be lehet lépni

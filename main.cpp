@@ -2,6 +2,7 @@
 #include "AnimeData.h"
 #include "AnimeUI.h"
 #include "Auth.h"
+#include "EmbeddedServer.h"
 
 #include <iostream>
 #include <string>
@@ -128,6 +129,15 @@ int main(int argc, char** argv) {
         return RunSelfTest();
     }
 
+    // Beépített Online Piac / Lobbi szerver indítása (weboldal + API)
+    EmbeddedServer embeddedServer;
+    int embeddedPort = 0;
+    if (embeddedServer.Start(8080)) {
+        embeddedPort = embeddedServer.port;
+    } else {
+        std::cerr << "FIGYELEM: a beépített szerver nem indult el (foglalt port?).\n";
+    }
+
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(1200, 900, "Solo Leveling // Rendszer Interfész");
     SetWindowMinSize(480, 360);
@@ -165,7 +175,15 @@ int main(int argc, char** argv) {
             users.Save("users.tsv");
         }
 
+        systemState.embeddedServerRunning = (embeddedPort > 0);
+        systemState.embeddedServerPort = embeddedPort;
+
         AnimeUI animeUI;
+        if (embeddedPort > 0 &&
+            (animeUI.onlineServer.find("127.0.0.1") != std::string::npos ||
+             animeUI.onlineServer.find("localhost") != std::string::npos)) {
+            animeUI.onlineServer = "http://127.0.0.1:" + std::to_string(embeddedPort);
+        }
 
         while (!WindowShouldClose()) {
             // Statisztika pontok elosztása (Q, W, E, R, T)
@@ -186,6 +204,7 @@ int main(int argc, char** argv) {
         }
     }
 
+    embeddedServer.Stop();
     CloseWindow();
     return 0;
 }
