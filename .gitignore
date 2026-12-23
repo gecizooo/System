@@ -5,3 +5,4 @@ users.tsv
 build/
 *.apk
 *.keystore
+*.idsig
