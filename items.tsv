@@ -12,3 +12,1100 @@ IT-011	Sárkány pikkely	Anyag	S-rang	180000	2	Kamish egyik pikkelye; kovácsmes
 IT-012	Igris jelvénye	Kiegészítő	B-rang	110000	1	A Vörös Parancsnok jelvénye, amelyet az árnyéksereg tiszteletére viselnek.	Erő +8, Ügyesség +8
 IT-013	Vörös Kapu térkép	Térkép	C-rang	25000	1	Kézzel rajzolt térkép a Vörös Kapu erdejéről, amely jelzi a jégtündérek táborát.	Vörös Kapu útvonal felfedve
 IT-014	Gyógyfőzet	Fogyóeszköz	D-rang	2500	5	Egyszerű gyógynövényekből főzött ital, amely kisebb sebeket zár be.	Életerő +80 azonnal
+IT-0015	Árnyék Kard I	Fegyver	D-rang	3300	0	Árnyék Kard I: D-rang fegyver, amelyet a(z) árnyék ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0016	Árnyék Páncél I	Páncél	C-rang	22700	0	Árnyék Páncél I: C-rang páncél, amelyet a(z) árnyék ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0017	Árnyék Amulett I	Kiegészítő	C-rang	18700	0	Árnyék Amulett I: C-rang kiegészítő, amelyet a(z) árnyék ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0018	Árnyék Főzet I	Fogyóeszköz	C-rang	14600	0	Árnyék Főzet I: C-rang fogyóeszköz, amelyet a(z) árnyék ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0019	Árnyék Pikkely I	Anyag	B-rang	52500	0	Árnyék Pikkely I: B-rang anyag, amelyet a(z) árnyék ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0020	Árnyék Térkép I	Térkép	B-rang	60400	0	Árnyék Térkép I: B-rang térkép, amelyet a(z) árnyék ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0021	Árnyék Kő I	Különleges	B-rang	68300	0	Árnyék Kő I: B-rang különleges, amelyet a(z) árnyék ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0022	Árnyék Szobor I	Relikvia	A-rang	346200	0	Árnyék Szobor I: A-rang relikvia, amelyet a(z) árnyék ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0023	Árnyék Gyűrű I	Ékszer	A-rang	354200	0	Árnyék Gyűrű I: A-rang ékszer, amelyet a(z) árnyék ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0024	Árnyék Tekercs I	Tekercs	S-rang	832100	0	Árnyék Tekercs I: S-rang tekercs, amelyet a(z) árnyék ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0025	Árnyék Kristály I	Kristály	D-rang	2500	0	Árnyék Kristály I: D-rang kristály, amelyet a(z) árnyék ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0026	Árnyék Méreg I	Méreg	D-rang	2900	0	Árnyék Méreg I: D-rang méreg, amelyet a(z) árnyék ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0027	Árnyék Csapda I	Csapda	D-rang	3300	0	Árnyék Csapda I: D-rang csapda, amelyet a(z) árnyék ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0028	Árnyék Kulcs I	Kulcs	C-rang	21800	0	Árnyék Kulcs I: C-rang kulcs, amelyet a(z) árnyék ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0029	Árnyék Könyv I	Könyv	C-rang	17700	0	Árnyék Könyv I: C-rang könyv, amelyet a(z) árnyék ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0030	Árnyék Kard II	Fegyver	C-rang	13600	0	Árnyék Kard II: C-rang fegyver, amelyet a(z) árnyék ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0031	Árnyék Páncél II	Páncél	B-rang	57500	0	Árnyék Páncél II: B-rang páncél, amelyet a(z) árnyék ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0032	Árnyék Amulett II	Kiegészítő	B-rang	65400	0	Árnyék Amulett II: B-rang kiegészítő, amelyet a(z) árnyék ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0033	Árnyék Főzet II	Fogyóeszköz	B-rang	73400	0	Árnyék Főzet II: B-rang fogyóeszköz, amelyet a(z) árnyék ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0034	Árnyék Pikkely II	Anyag	A-rang	261300	0	Árnyék Pikkely II: A-rang anyag, amelyet a(z) árnyék ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0035	Árnyék Térkép II	Térkép	A-rang	269200	0	Árnyék Térkép II: A-rang térkép, amelyet a(z) árnyék ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0036	Árnyék Kő II	Különleges	S-rang	927100	0	Árnyék Kő II: S-rang különleges, amelyet a(z) árnyék ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0037	Árnyék Szobor II	Relikvia	D-rang	2500	0	Árnyék Szobor II: D-rang relikvia, amelyet a(z) árnyék ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0038	Árnyék Gyűrű II	Ékszer	D-rang	3000	0	Árnyék Gyűrű II: D-rang ékszer, amelyet a(z) árnyék ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0039	Árnyék Tekercs II	Tekercs	D-rang	3400	0	Árnyék Tekercs II: D-rang tekercs, amelyet a(z) árnyék ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0040	Árnyék Kristály II	Kristály	C-rang	20800	0	Árnyék Kristály II: C-rang kristály, amelyet a(z) árnyék ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0041	Árnyék Méreg II	Méreg	C-rang	16700	0	Árnyék Méreg II: C-rang méreg, amelyet a(z) árnyék ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0042	Árnyék Csapda II	Csapda	C-rang	12600	0	Árnyék Csapda II: C-rang csapda, amelyet a(z) árnyék ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0043	Árnyék Kulcs II	Kulcs	B-rang	62500	0	Árnyék Kulcs II: B-rang kulcs, amelyet a(z) árnyék ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0044	Árnyék Könyv II	Könyv	B-rang	70500	0	Árnyék Könyv II: B-rang könyv, amelyet a(z) árnyék ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0045	Árnyék Kard III	Fegyver	B-rang	78400	0	Árnyék Kard III: B-rang fegyver, amelyet a(z) árnyék ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0046	Árnyék Páncél III	Páncél	A-rang	356300	0	Árnyék Páncél III: A-rang páncél, amelyet a(z) árnyék ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0047	Árnyék Amulett III	Kiegészítő	A-rang	184200	0	Árnyék Amulett III: A-rang kiegészítő, amelyet a(z) árnyék ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0048	Árnyék Főzet III	Fogyóeszköz	S-rang	1022100	0	Árnyék Főzet III: S-rang fogyóeszköz, amelyet a(z) árnyék ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0049	Árnyék Pikkely III	Anyag	D-rang	2600	0	Árnyék Pikkely III: D-rang anyag, amelyet a(z) árnyék ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0050	Árnyék Térkép III	Térkép	D-rang	3000	0	Árnyék Térkép III: D-rang térkép, amelyet a(z) árnyék ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0051	Árnyék Kő III	Különleges	D-rang	3400	0	Árnyék Kő III: D-rang különleges, amelyet a(z) árnyék ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0052	Árnyék Szobor III	Relikvia	C-rang	19800	0	Árnyék Szobor III: C-rang relikvia, amelyet a(z) árnyék ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0053	Árnyék Gyűrű III	Ékszer	C-rang	15700	0	Árnyék Gyűrű III: C-rang ékszer, amelyet a(z) árnyék ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0054	Árnyék Tekercs III	Tekercs	C-rang	23700	0	Árnyék Tekercs III: C-rang tekercs, amelyet a(z) árnyék ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0055	Árnyék Kristály III	Kristály	B-rang	67600	0	Árnyék Kristály III: B-rang kristály, amelyet a(z) árnyék ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0056	Árnyék Méreg III	Méreg	B-rang	75500	0	Árnyék Méreg III: B-rang méreg, amelyet a(z) árnyék ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0057	Árnyék Csapda III	Csapda	B-rang	83400	0	Árnyék Csapda III: B-rang csapda, amelyet a(z) árnyék ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0058	Árnyék Kulcs III	Kulcs	A-rang	271300	0	Árnyék Kulcs III: A-rang kulcs, amelyet a(z) árnyék ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0059	Árnyék Könyv III	Könyv	A-rang	279300	0	Árnyék Könyv III: A-rang könyv, amelyet a(z) árnyék ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0060	Árnyék Kard IV	Fegyver	S-rang	1117200	0	Árnyék Kard IV: S-rang fegyver, amelyet a(z) árnyék ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0061	Árnyék Páncél IV	Páncél	D-rang	2600	0	Árnyék Páncél IV: D-rang páncél, amelyet a(z) árnyék ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0062	Árnyék Amulett IV	Kiegészítő	D-rang	3000	0	Árnyék Amulett IV: D-rang kiegészítő, amelyet a(z) árnyék ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0063	Árnyék Főzet IV	Fogyóeszköz	D-rang	3400	0	Árnyék Főzet IV: D-rang fogyóeszköz, amelyet a(z) árnyék ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0064	Árnyék Pikkely IV	Anyag	C-rang	18800	0	Árnyék Pikkely IV: C-rang anyag, amelyet a(z) árnyék ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0065	Árnyék Térkép IV	Térkép	C-rang	14800	0	Árnyék Térkép IV: C-rang térkép, amelyet a(z) árnyék ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0066	Árnyék Kő IV	Különleges	C-rang	22700	0	Árnyék Kő IV: C-rang különleges, amelyet a(z) árnyék ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0067	Árnyék Szobor IV	Relikvia	B-rang	72600	0	Árnyék Szobor IV: B-rang relikvia, amelyet a(z) árnyék ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0068	Árnyék Gyűrű IV	Ékszer	B-rang	80500	0	Árnyék Gyűrű IV: B-rang ékszer, amelyet a(z) árnyék ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0069	Árnyék Tekercs IV	Tekercs	B-rang	88400	0	Árnyék Tekercs IV: B-rang tekercs, amelyet a(z) árnyék ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0070	Árnyék Kristály IV	Kristály	A-rang	186400	0	Árnyék Kristály IV: A-rang kristály, amelyet a(z) árnyék ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0071	Árnyék Méreg IV	Méreg	A-rang	194300	0	Árnyék Méreg IV: A-rang méreg, amelyet a(z) árnyék ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0072	Árnyék Csapda IV	Csapda	S-rang	1212200	0	Árnyék Csapda IV: S-rang csapda, amelyet a(z) árnyék ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0073	Árnyék Kulcs IV	Kulcs	D-rang	2600	0	Árnyék Kulcs IV: D-rang kulcs, amelyet a(z) árnyék ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0074	Árnyék Könyv IV	Könyv	D-rang	3000	0	Árnyék Könyv IV: D-rang könyv, amelyet a(z) árnyék ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0075	Árnyék Kard V	Fegyver	D-rang	3500	0	Árnyék Kard V: D-rang fegyver, amelyet a(z) árnyék ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0076	Árnyék Páncél V	Páncél	C-rang	17900	0	Árnyék Páncél V: C-rang páncél, amelyet a(z) árnyék ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0077	Árnyék Amulett V	Kiegészítő	C-rang	13800	0	Árnyék Amulett V: C-rang kiegészítő, amelyet a(z) árnyék ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0078	Árnyék Főzet V	Fogyóeszköz	C-rang	21700	0	Árnyék Főzet V: C-rang fogyóeszköz, amelyet a(z) árnyék ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0079	Árnyék Pikkely V	Anyag	B-rang	77600	0	Árnyék Pikkely V: B-rang anyag, amelyet a(z) árnyék ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0080	Árnyék Térkép V	Térkép	B-rang	85600	0	Árnyék Térkép V: B-rang térkép, amelyet a(z) árnyék ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0081	Árnyék Kő V	Különleges	B-rang	48500	0	Árnyék Kő V: B-rang különleges, amelyet a(z) árnyék ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0082	Árnyék Szobor V	Relikvia	A-rang	281400	0	Árnyék Szobor V: A-rang relikvia, amelyet a(z) árnyék ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0083	Árnyék Gyűrű V	Ékszer	A-rang	289300	0	Árnyék Gyűrű V: A-rang ékszer, amelyet a(z) árnyék ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0084	Árnyék Tekercs V	Tekercs	S-rang	657200	0	Árnyék Tekercs V: S-rang tekercs, amelyet a(z) árnyék ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0085	Árnyék Kristály V	Kristály	D-rang	2600	0	Árnyék Kristály V: D-rang kristály, amelyet a(z) árnyék ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0086	Árnyék Méreg V	Méreg	D-rang	3100	0	Árnyék Méreg V: D-rang méreg, amelyet a(z) árnyék ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0087	Árnyék Csapda V	Csapda	D-rang	3500	0	Árnyék Csapda V: D-rang csapda, amelyet a(z) árnyék ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0088	Árnyék Kulcs V	Kulcs	C-rang	16900	0	Árnyék Kulcs V: C-rang kulcs, amelyet a(z) árnyék ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0089	Árnyék Könyv V	Könyv	C-rang	12800	0	Árnyék Könyv V: C-rang könyv, amelyet a(z) árnyék ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0090	Árnyék Kard VI	Fegyver	C-rang	20700	0	Árnyék Kard VI: C-rang fegyver, amelyet a(z) árnyék ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0091	Árnyék Páncél VI	Páncél	B-rang	82700	0	Árnyék Páncél VI: B-rang páncél, amelyet a(z) árnyék ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0092	Árnyék Amulett VI	Kiegészítő	B-rang	45600	0	Árnyék Amulett VI: B-rang kiegészítő, amelyet a(z) árnyék ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0093	Árnyék Főzet VI	Fogyóeszköz	B-rang	53500	0	Árnyék Főzet VI: B-rang fogyóeszköz, amelyet a(z) árnyék ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0094	Árnyék Pikkely VI	Anyag	A-rang	196400	0	Árnyék Pikkely VI: A-rang anyag, amelyet a(z) árnyék ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0095	Árnyék Térkép VI	Térkép	A-rang	204300	0	Árnyék Térkép VI: A-rang térkép, amelyet a(z) árnyék ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0096	Árnyék Kő VI	Különleges	S-rang	752300	0	Árnyék Kő VI: S-rang különleges, amelyet a(z) árnyék ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0097	Árnyék Szobor VI	Relikvia	D-rang	2700	0	Árnyék Szobor VI: D-rang relikvia, amelyet a(z) árnyék ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0098	Árnyék Gyűrű VI	Ékszer	D-rang	3100	0	Árnyék Gyűrű VI: D-rang ékszer, amelyet a(z) árnyék ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0099	Árnyék Tekercs VI	Tekercs	D-rang	3500	0	Árnyék Tekercs VI: D-rang tekercs, amelyet a(z) árnyék ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0100	Árnyék Kristály VI	Kristály	C-rang	15900	0	Árnyék Kristály VI: C-rang kristály, amelyet a(z) árnyék ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0101	Árnyék Méreg VI	Méreg	C-rang	23900	0	Árnyék Méreg VI: C-rang méreg, amelyet a(z) árnyék ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0102	Árnyék Csapda VI	Csapda	C-rang	19800	0	Árnyék Csapda VI: C-rang csapda, amelyet a(z) árnyék ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0103	Árnyék Kulcs VI	Kulcs	B-rang	87700	0	Árnyék Kulcs VI: B-rang kulcs, amelyet a(z) árnyék ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0104	Árnyék Könyv VI	Könyv	B-rang	50600	0	Árnyék Könyv VI: B-rang könyv, amelyet a(z) árnyék ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0105	Árnyék Kard VII	Fegyver	B-rang	58500	0	Árnyék Kard VII: B-rang fegyver, amelyet a(z) árnyék ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0106	Árnyék Páncél VII	Páncél	A-rang	291400	0	Árnyék Páncél VII: A-rang páncél, amelyet a(z) árnyék ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0107	Árnyék Amulett VII	Kiegészítő	A-rang	299400	0	Árnyék Amulett VII: A-rang kiegészítő, amelyet a(z) árnyék ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0108	Árnyék Főzet VII	Fogyóeszköz	S-rang	847300	0	Árnyék Főzet VII: S-rang fogyóeszköz, amelyet a(z) árnyék ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0109	Árnyék Pikkely VII	Anyag	D-rang	2700	0	Árnyék Pikkely VII: D-rang anyag, amelyet a(z) árnyék ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0110	Árnyék Térkép VII	Térkép	D-rang	3100	0	Árnyék Térkép VII: D-rang térkép, amelyet a(z) árnyék ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0111	Árnyék Kő VII	Különleges	D-rang	3500	0	Árnyék Kő VII: D-rang különleges, amelyet a(z) árnyék ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0112	Árnyék Szobor VII	Relikvia	C-rang	15000	0	Árnyék Szobor VII: C-rang relikvia, amelyet a(z) árnyék ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0113	Árnyék Gyűrű VII	Ékszer	C-rang	22900	0	Árnyék Gyűrű VII: C-rang ékszer, amelyet a(z) árnyék ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0114	Árnyék Tekercs VII	Tekercs	C-rang	18800	0	Árnyék Tekercs VII: C-rang tekercs, amelyet a(z) árnyék ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0115	Árnyék Kristály VII	Kristály	B-rang	47700	0	Árnyék Kristály VII: B-rang kristály, amelyet a(z) árnyék ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0116	Árnyék Méreg VII	Méreg	B-rang	55600	0	Árnyék Méreg VII: B-rang méreg, amelyet a(z) árnyék ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0117	Árnyék Csapda VII	Csapda	B-rang	63600	0	Árnyék Csapda VII: B-rang csapda, amelyet a(z) árnyék ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0118	Árnyék Kulcs VII	Kulcs	A-rang	206500	0	Árnyék Kulcs VII: A-rang kulcs, amelyet a(z) árnyék ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0119	Árnyék Könyv VII	Könyv	A-rang	214400	0	Árnyék Könyv VII: A-rang könyv, amelyet a(z) árnyék ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0120	Árnyék Kard VIII	Fegyver	S-rang	942300	0	Árnyék Kard VIII: S-rang fegyver, amelyet a(z) árnyék ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0121	Árnyék Páncél VIII	Páncél	D-rang	2700	0	Árnyék Páncél VIII: D-rang páncél, amelyet a(z) árnyék ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0122	Árnyék Amulett VIII	Kiegészítő	D-rang	3100	0	Árnyék Amulett VIII: D-rang kiegészítő, amelyet a(z) árnyék ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0123	Árnyék Főzet VIII	Fogyóeszköz	D-rang	3600	0	Árnyék Főzet VIII: D-rang fogyóeszköz, amelyet a(z) árnyék ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0124	Árnyék Pikkely VIII	Anyag	C-rang	14000	0	Árnyék Pikkely VIII: C-rang anyag, amelyet a(z) árnyék ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0125	Árnyék Térkép VIII	Térkép	C-rang	21900	0	Árnyék Térkép VIII: C-rang térkép, amelyet a(z) árnyék ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0126	Árnyék Kő VIII	Különleges	C-rang	17800	0	Árnyék Kő VIII: C-rang különleges, amelyet a(z) árnyék ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0127	Árnyék Szobor VIII	Relikvia	B-rang	52700	0	Árnyék Szobor VIII: B-rang relikvia, amelyet a(z) árnyék ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0128	Árnyék Gyűrű VIII	Ékszer	B-rang	60700	0	Árnyék Gyűrű VIII: B-rang ékszer, amelyet a(z) árnyék ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0129	Árnyék Tekercs VIII	Tekercs	B-rang	68600	0	Árnyék Tekercs VIII: B-rang tekercs, amelyet a(z) árnyék ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0130	Árnyék Kristály VIII	Kristály	A-rang	301500	0	Árnyék Kristály VIII: A-rang kristály, amelyet a(z) árnyék ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0131	Árnyék Méreg VIII	Méreg	A-rang	309400	0	Árnyék Méreg VIII: A-rang méreg, amelyet a(z) árnyék ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0132	Árnyék Csapda VIII	Csapda	S-rang	1037300	0	Árnyék Csapda VIII: S-rang csapda, amelyet a(z) árnyék ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0133	Árnyék Kulcs VIII	Kulcs	D-rang	2800	0	Árnyék Kulcs VIII: D-rang kulcs, amelyet a(z) árnyék ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0134	Árnyék Könyv VIII	Könyv	D-rang	3200	0	Árnyék Könyv VIII: D-rang könyv, amelyet a(z) árnyék ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0135	Árnyék Kard IX	Fegyver	D-rang	3600	0	Árnyék Kard IX: D-rang fegyver, amelyet a(z) árnyék ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0136	Árnyék Páncél IX	Páncél	C-rang	13000	0	Árnyék Páncél IX: C-rang páncél, amelyet a(z) árnyék ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0137	Árnyék Amulett IX	Kiegészítő	C-rang	20900	0	Árnyék Amulett IX: C-rang kiegészítő, amelyet a(z) árnyék ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0138	Árnyék Főzet IX	Fogyóeszköz	C-rang	16900	0	Árnyék Főzet IX: C-rang fogyóeszköz, amelyet a(z) árnyék ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0139	Árnyék Pikkely IX	Anyag	B-rang	57800	0	Árnyék Pikkely IX: B-rang anyag, amelyet a(z) árnyék ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0140	Árnyék Térkép IX	Térkép	B-rang	65700	0	Árnyék Térkép IX: B-rang térkép, amelyet a(z) árnyék ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0141	Árnyék Kő IX	Különleges	B-rang	73600	0	Árnyék Kő IX: B-rang különleges, amelyet a(z) árnyék ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0142	Árnyék Szobor IX	Relikvia	A-rang	216500	0	Árnyék Szobor IX: A-rang relikvia, amelyet a(z) árnyék ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0143	Árnyék Gyűrű IX	Ékszer	A-rang	224400	0	Árnyék Gyűrű IX: A-rang ékszer, amelyet a(z) árnyék ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0144	Árnyék Tekercs IX	Tekercs	S-rang	1132400	0	Árnyék Tekercs IX: S-rang tekercs, amelyet a(z) árnyék ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0145	Árnyék Kristály IX	Kristály	D-rang	2800	0	Árnyék Kristály IX: D-rang kristály, amelyet a(z) árnyék ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0146	Árnyék Méreg IX	Méreg	D-rang	3200	0	Árnyék Méreg IX: D-rang méreg, amelyet a(z) árnyék ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0147	Árnyék Csapda IX	Csapda	D-rang	3600	0	Árnyék Csapda IX: D-rang csapda, amelyet a(z) árnyék ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0148	Árnyék Kulcs IX	Kulcs	C-rang	12000	0	Árnyék Kulcs IX: C-rang kulcs, amelyet a(z) árnyék ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0149	Árnyék Könyv IX	Könyv	C-rang	20000	0	Árnyék Könyv IX: C-rang könyv, amelyet a(z) árnyék ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0150	Árnyék Kard X	Fegyver	C-rang	15900	0	Árnyék Kard X: C-rang fegyver, amelyet a(z) árnyék ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0151	Árnyék Páncél X	Páncél	B-rang	62800	0	Árnyék Páncél X: B-rang páncél, amelyet a(z) árnyék ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0152	Árnyék Amulett X	Kiegészítő	B-rang	70700	0	Árnyék Amulett X: B-rang kiegészítő, amelyet a(z) árnyék ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0153	Árnyék Főzet X	Fogyóeszköz	B-rang	78600	0	Árnyék Főzet X: B-rang fogyóeszköz, amelyet a(z) árnyék ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0154	Árnyék Pikkely X	Anyag	A-rang	311600	0	Árnyék Pikkely X: A-rang anyag, amelyet a(z) árnyék ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0155	Árnyék Térkép X	Térkép	A-rang	319500	0	Árnyék Térkép X: A-rang térkép, amelyet a(z) árnyék ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0156	Árnyék Kő X	Különleges	S-rang	1227400	0	Árnyék Kő X: S-rang különleges, amelyet a(z) árnyék ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0157	Árnyék Szobor X	Relikvia	D-rang	2800	0	Árnyék Szobor X: D-rang relikvia, amelyet a(z) árnyék ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0158	Árnyék Gyűrű X	Ékszer	D-rang	3200	0	Árnyék Gyűrű X: D-rang ékszer, amelyet a(z) árnyék ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0159	Árnyék Tekercs X	Tekercs	D-rang	3700	0	Árnyék Tekercs X: D-rang tekercs, amelyet a(z) árnyék ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0160	Árnyék Kristály X	Kristály	C-rang	23100	0	Árnyék Kristály X: C-rang kristály, amelyet a(z) árnyék ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0161	Árnyék Méreg X	Méreg	C-rang	19000	0	Árnyék Méreg X: C-rang méreg, amelyet a(z) árnyék ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0162	Árnyék Csapda X	Csapda	C-rang	14900	0	Árnyék Csapda X: C-rang csapda, amelyet a(z) árnyék ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0163	Árnyék Kulcs X	Kulcs	B-rang	67800	0	Árnyék Kulcs X: B-rang kulcs, amelyet a(z) árnyék ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0164	Árnyék Könyv X	Könyv	B-rang	75700	0	Árnyék Könyv X: B-rang könyv, amelyet a(z) árnyék ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0165	Láng Kard I	Fegyver	B-rang	83700	0	Láng Kard I: B-rang fegyver, amelyet a(z) láng ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0166	Láng Páncél I	Páncél	A-rang	226600	0	Láng Páncél I: A-rang páncél, amelyet a(z) láng ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0167	Láng Amulett I	Kiegészítő	A-rang	234500	0	Láng Amulett I: A-rang kiegészítő, amelyet a(z) láng ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0168	Láng Főzet I	Fogyóeszköz	S-rang	672400	0	Láng Főzet I: S-rang fogyóeszköz, amelyet a(z) láng ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0169	Láng Pikkely I	Anyag	D-rang	2800	0	Láng Pikkely I: D-rang anyag, amelyet a(z) láng ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0170	Láng Térkép I	Térkép	D-rang	3300	0	Láng Térkép I: D-rang térkép, amelyet a(z) láng ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0171	Láng Kő I	Különleges	D-rang	3700	0	Láng Kő I: D-rang különleges, amelyet a(z) láng ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0172	Láng Szobor I	Relikvia	C-rang	22100	0	Láng Szobor I: C-rang relikvia, amelyet a(z) láng ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0173	Láng Gyűrű I	Ékszer	C-rang	18000	0	Láng Gyűrű I: C-rang ékszer, amelyet a(z) láng ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0174	Láng Tekercs I	Tekercs	C-rang	13900	0	Láng Tekercs I: C-rang tekercs, amelyet a(z) láng ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0175	Láng Kristály I	Kristály	B-rang	72900	0	Láng Kristály I: B-rang kristály, amelyet a(z) láng ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0176	Láng Méreg I	Méreg	B-rang	80800	0	Láng Méreg I: B-rang méreg, amelyet a(z) láng ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0177	Láng Csapda I	Csapda	B-rang	88700	0	Láng Csapda I: B-rang csapda, amelyet a(z) láng ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0178	Láng Kulcs I	Kulcs	A-rang	321600	0	Láng Kulcs I: A-rang kulcs, amelyet a(z) láng ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0179	Láng Könyv I	Könyv	A-rang	329500	0	Láng Könyv I: A-rang könyv, amelyet a(z) láng ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0180	Láng Kard II	Fegyver	S-rang	767500	0	Láng Kard II: S-rang fegyver, amelyet a(z) láng ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0181	Láng Páncél II	Páncél	D-rang	2900	0	Láng Páncél II: D-rang páncél, amelyet a(z) láng ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0182	Láng Amulett II	Kiegészítő	D-rang	3300	0	Láng Amulett II: D-rang kiegészítő, amelyet a(z) láng ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0183	Láng Főzet II	Fogyóeszköz	D-rang	3700	0	Láng Főzet II: D-rang fogyóeszköz, amelyet a(z) láng ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0184	Láng Pikkely II	Anyag	C-rang	21100	0	Láng Pikkely II: C-rang anyag, amelyet a(z) láng ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0185	Láng Térkép II	Térkép	C-rang	17000	0	Láng Térkép II: C-rang térkép, amelyet a(z) láng ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0186	Láng Kő II	Különleges	C-rang	13000	0	Láng Kő II: C-rang különleges, amelyet a(z) láng ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0187	Láng Szobor II	Relikvia	B-rang	77900	0	Láng Szobor II: B-rang relikvia, amelyet a(z) láng ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0188	Láng Gyűrű II	Ékszer	B-rang	85800	0	Láng Gyűrű II: B-rang ékszer, amelyet a(z) láng ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0189	Láng Tekercs II	Tekercs	B-rang	48700	0	Láng Tekercs II: B-rang tekercs, amelyet a(z) láng ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0190	Láng Kristály II	Kristály	A-rang	236600	0	Láng Kristály II: A-rang kristály, amelyet a(z) láng ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0191	Láng Méreg II	Méreg	A-rang	244600	0	Láng Méreg II: A-rang méreg, amelyet a(z) láng ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0192	Láng Csapda II	Csapda	S-rang	862500	0	Láng Csapda II: S-rang csapda, amelyet a(z) láng ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0193	Láng Kulcs II	Kulcs	D-rang	2900	0	Láng Kulcs II: D-rang kulcs, amelyet a(z) láng ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0194	Láng Könyv II	Könyv	D-rang	3300	0	Láng Könyv II: D-rang könyv, amelyet a(z) láng ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0195	Láng Kard III	Fegyver	D-rang	3700	0	Láng Kard III: D-rang fegyver, amelyet a(z) láng ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0196	Láng Páncél III	Páncél	C-rang	20200	0	Láng Páncél III: C-rang páncél, amelyet a(z) láng ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0197	Láng Amulett III	Kiegészítő	C-rang	16100	0	Láng Amulett III: C-rang kiegészítő, amelyet a(z) láng ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0198	Láng Főzet III	Fogyóeszköz	C-rang	12000	0	Láng Főzet III: C-rang fogyóeszköz, amelyet a(z) láng ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0199	Láng Pikkely III	Anyag	B-rang	82900	0	Láng Pikkely III: B-rang anyag, amelyet a(z) láng ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0200	Láng Térkép III	Térkép	B-rang	45800	0	Láng Térkép III: B-rang térkép, amelyet a(z) láng ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0201	Láng Kő III	Különleges	B-rang	53800	0	Láng Kő III: B-rang különleges, amelyet a(z) láng ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0202	Láng Szobor III	Relikvia	A-rang	331700	0	Láng Szobor III: A-rang relikvia, amelyet a(z) láng ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0203	Láng Gyűrű III	Ékszer	A-rang	339600	0	Láng Gyűrű III: A-rang ékszer, amelyet a(z) láng ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0204	Láng Tekercs III	Tekercs	S-rang	957500	0	Láng Tekercs III: S-rang tekercs, amelyet a(z) láng ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0205	Láng Kristály III	Kristály	D-rang	2900	0	Láng Kristály III: D-rang kristály, amelyet a(z) láng ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0206	Láng Méreg III	Méreg	D-rang	3300	0	Láng Méreg III: D-rang méreg, amelyet a(z) láng ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0207	Láng Csapda III	Csapda	D-rang	3800	0	Láng Csapda III: D-rang csapda, amelyet a(z) láng ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0208	Láng Kulcs III	Kulcs	C-rang	19200	0	Láng Kulcs III: C-rang kulcs, amelyet a(z) láng ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0209	Láng Könyv III	Könyv	C-rang	15100	0	Láng Könyv III: C-rang könyv, amelyet a(z) láng ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0210	Láng Kard IV	Fegyver	C-rang	23000	0	Láng Kard IV: C-rang fegyver, amelyet a(z) láng ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0211	Láng Páncél IV	Páncél	B-rang	87900	0	Láng Páncél IV: B-rang páncél, amelyet a(z) láng ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0212	Láng Amulett IV	Kiegészítő	B-rang	50900	0	Láng Amulett IV: B-rang kiegészítő, amelyet a(z) láng ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0213	Láng Főzet IV	Fogyóeszköz	B-rang	58800	0	Láng Főzet IV: B-rang fogyóeszköz, amelyet a(z) láng ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0214	Láng Pikkely IV	Anyag	A-rang	246700	0	Láng Pikkely IV: A-rang anyag, amelyet a(z) láng ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0215	Láng Térkép IV	Térkép	A-rang	254600	0	Láng Térkép IV: A-rang térkép, amelyet a(z) láng ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0216	Láng Kő IV	Különleges	S-rang	1052500	0	Láng Kő IV: S-rang különleges, amelyet a(z) láng ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0217	Láng Szobor IV	Relikvia	D-rang	3000	0	Láng Szobor IV: D-rang relikvia, amelyet a(z) láng ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0218	Láng Gyűrű IV	Ékszer	D-rang	3400	0	Láng Gyűrű IV: D-rang ékszer, amelyet a(z) láng ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0219	Láng Tekercs IV	Tekercs	D-rang	3800	0	Láng Tekercs IV: D-rang tekercs, amelyet a(z) láng ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0220	Láng Kristály IV	Kristály	C-rang	18200	0	Láng Kristály IV: C-rang kristály, amelyet a(z) láng ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0221	Láng Méreg IV	Méreg	C-rang	14100	0	Láng Méreg IV: C-rang méreg, amelyet a(z) láng ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0222	Láng Csapda IV	Csapda	C-rang	22000	0	Láng Csapda IV: C-rang csapda, amelyet a(z) láng ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0223	Láng Kulcs IV	Kulcs	B-rang	48000	0	Láng Kulcs IV: B-rang kulcs, amelyet a(z) láng ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0224	Láng Könyv IV	Könyv	B-rang	55900	0	Láng Könyv IV: B-rang könyv, amelyet a(z) láng ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0225	Láng Kard V	Fegyver	B-rang	63800	0	Láng Kard V: B-rang fegyver, amelyet a(z) láng ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0226	Láng Páncél V	Páncél	A-rang	341700	0	Láng Páncél V: A-rang páncél, amelyet a(z) láng ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0227	Láng Amulett V	Kiegészítő	A-rang	349600	0	Láng Amulett V: A-rang kiegészítő, amelyet a(z) láng ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0228	Láng Főzet V	Fogyóeszköz	S-rang	1147600	0	Láng Főzet V: S-rang fogyóeszköz, amelyet a(z) láng ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0229	Láng Pikkely V	Anyag	D-rang	3000	0	Láng Pikkely V: D-rang anyag, amelyet a(z) láng ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0230	Láng Térkép V	Térkép	D-rang	3400	0	Láng Térkép V: D-rang térkép, amelyet a(z) láng ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0231	Láng Kő V	Különleges	D-rang	3800	0	Láng Kő V: D-rang különleges, amelyet a(z) láng ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0232	Láng Szobor V	Relikvia	C-rang	17200	0	Láng Szobor V: C-rang relikvia, amelyet a(z) láng ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0233	Láng Gyűrű V	Ékszer	C-rang	13200	0	Láng Gyűrű V: C-rang ékszer, amelyet a(z) láng ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0234	Láng Tekercs V	Tekercs	C-rang	21100	0	Láng Tekercs V: C-rang tekercs, amelyet a(z) láng ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0235	Láng Kristály V	Kristály	B-rang	53000	0	Láng Kristály V: B-rang kristály, amelyet a(z) láng ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0236	Láng Méreg V	Méreg	B-rang	60900	0	Láng Méreg V: B-rang méreg, amelyet a(z) láng ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0237	Láng Csapda V	Csapda	B-rang	68800	0	Láng Csapda V: B-rang csapda, amelyet a(z) láng ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0238	Láng Kulcs V	Kulcs	A-rang	256800	0	Láng Kulcs V: A-rang kulcs, amelyet a(z) láng ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0239	Láng Könyv V	Könyv	A-rang	264700	0	Láng Könyv V: A-rang könyv, amelyet a(z) láng ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0240	Láng Kard VI	Fegyver	S-rang	1242600	0	Láng Kard VI: S-rang fegyver, amelyet a(z) láng ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0241	Láng Páncél VI	Páncél	D-rang	3000	0	Láng Páncél VI: D-rang páncél, amelyet a(z) láng ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0242	Láng Amulett VI	Kiegészítő	D-rang	3400	0	Láng Amulett VI: D-rang kiegészítő, amelyet a(z) láng ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0243	Láng Főzet VI	Fogyóeszköz	D-rang	3800	0	Láng Főzet VI: D-rang fogyóeszköz, amelyet a(z) láng ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0244	Láng Pikkely VI	Anyag	C-rang	16300	0	Láng Pikkely VI: C-rang anyag, amelyet a(z) láng ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0245	Láng Térkép VI	Térkép	C-rang	12200	0	Láng Térkép VI: C-rang térkép, amelyet a(z) láng ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0246	Láng Kő VI	Különleges	C-rang	20100	0	Láng Kő VI: C-rang különleges, amelyet a(z) láng ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0247	Láng Szobor VI	Relikvia	B-rang	58000	0	Láng Szobor VI: B-rang relikvia, amelyet a(z) láng ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0248	Láng Gyűrű VI	Ékszer	B-rang	65900	0	Láng Gyűrű VI: B-rang ékszer, amelyet a(z) láng ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0249	Láng Tekercs VI	Tekercs	B-rang	73900	0	Láng Tekercs VI: B-rang tekercs, amelyet a(z) láng ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0250	Láng Kristály VI	Kristály	A-rang	351800	0	Láng Kristály VI: A-rang kristály, amelyet a(z) láng ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0251	Láng Méreg VI	Méreg	A-rang	359700	0	Láng Méreg VI: A-rang méreg, amelyet a(z) láng ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0252	Láng Csapda VI	Csapda	S-rang	687600	0	Láng Csapda VI: S-rang csapda, amelyet a(z) láng ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0253	Láng Kulcs VI	Kulcs	D-rang	3000	0	Láng Kulcs VI: D-rang kulcs, amelyet a(z) láng ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0254	Láng Könyv VI	Könyv	D-rang	3500	0	Láng Könyv VI: D-rang könyv, amelyet a(z) láng ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0255	Láng Kard VII	Fegyver	D-rang	3900	0	Láng Kard VII: D-rang fegyver, amelyet a(z) láng ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0256	Láng Páncél VII	Páncél	C-rang	15300	0	Láng Páncél VII: C-rang páncél, amelyet a(z) láng ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0257	Láng Amulett VII	Kiegészítő	C-rang	23200	0	Láng Amulett VII: C-rang kiegészítő, amelyet a(z) láng ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0258	Láng Főzet VII	Fogyóeszköz	C-rang	19100	0	Láng Főzet VII: C-rang fogyóeszköz, amelyet a(z) láng ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0259	Láng Pikkely VII	Anyag	B-rang	63100	0	Láng Pikkely VII: B-rang anyag, amelyet a(z) láng ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0260	Láng Térkép VII	Térkép	B-rang	71000	0	Láng Térkép VII: B-rang térkép, amelyet a(z) láng ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0261	Láng Kő VII	Különleges	B-rang	78900	0	Láng Kő VII: B-rang különleges, amelyet a(z) láng ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0262	Láng Szobor VII	Relikvia	A-rang	266800	0	Láng Szobor VII: A-rang relikvia, amelyet a(z) láng ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0263	Láng Gyűrű VII	Ékszer	A-rang	274700	0	Láng Gyűrű VII: A-rang ékszer, amelyet a(z) láng ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0264	Láng Tekercs VII	Tekercs	S-rang	782600	0	Láng Tekercs VII: S-rang tekercs, amelyet a(z) láng ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0265	Láng Kristály VII	Kristály	D-rang	3100	0	Láng Kristály VII: D-rang kristály, amelyet a(z) láng ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0266	Láng Méreg VII	Méreg	D-rang	3500	0	Láng Méreg VII: D-rang méreg, amelyet a(z) láng ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0267	Láng Csapda VII	Csapda	D-rang	3900	0	Láng Csapda VII: D-rang csapda, amelyet a(z) láng ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0268	Láng Kulcs VII	Kulcs	C-rang	14300	0	Láng Kulcs VII: C-rang kulcs, amelyet a(z) láng ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0269	Láng Könyv VII	Könyv	C-rang	22200	0	Láng Könyv VII: C-rang könyv, amelyet a(z) láng ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0270	Láng Kard VIII	Fegyver	C-rang	18200	0	Láng Kard VIII: C-rang fegyver, amelyet a(z) láng ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0271	Láng Páncél VIII	Páncél	B-rang	68100	0	Láng Páncél VIII: B-rang páncél, amelyet a(z) láng ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0272	Láng Amulett VIII	Kiegészítő	B-rang	76000	0	Láng Amulett VIII: B-rang kiegészítő, amelyet a(z) láng ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0273	Láng Főzet VIII	Fogyóeszköz	B-rang	83900	0	Láng Főzet VIII: B-rang fogyóeszköz, amelyet a(z) láng ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0274	Láng Pikkely VIII	Anyag	A-rang	181800	0	Láng Pikkely VIII: A-rang anyag, amelyet a(z) láng ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0275	Láng Térkép VIII	Térkép	A-rang	189800	0	Láng Térkép VIII: A-rang térkép, amelyet a(z) láng ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0276	Láng Kő VIII	Különleges	S-rang	877700	0	Láng Kő VIII: S-rang különleges, amelyet a(z) láng ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0277	Láng Szobor VIII	Relikvia	D-rang	3100	0	Láng Szobor VIII: D-rang relikvia, amelyet a(z) láng ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0278	Láng Gyűrű VIII	Ékszer	D-rang	3500	0	Láng Gyűrű VIII: D-rang ékszer, amelyet a(z) láng ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0279	Láng Tekercs VIII	Tekercs	D-rang	3900	0	Láng Tekercs VIII: D-rang tekercs, amelyet a(z) láng ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0280	Láng Kristály VIII	Kristály	C-rang	13400	0	Láng Kristály VIII: C-rang kristály, amelyet a(z) láng ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0281	Láng Méreg VIII	Méreg	C-rang	21300	0	Láng Méreg VIII: C-rang méreg, amelyet a(z) láng ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0282	Láng Csapda VIII	Csapda	C-rang	17200	0	Láng Csapda VIII: C-rang csapda, amelyet a(z) láng ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0283	Láng Kulcs VIII	Kulcs	B-rang	73100	0	Láng Kulcs VIII: B-rang kulcs, amelyet a(z) láng ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0284	Láng Könyv VIII	Könyv	B-rang	81000	0	Láng Könyv VIII: B-rang könyv, amelyet a(z) láng ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0285	Láng Kard IX	Fegyver	B-rang	88900	0	Láng Kard IX: B-rang fegyver, amelyet a(z) láng ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0286	Láng Páncél IX	Páncél	A-rang	276900	0	Láng Páncél IX: A-rang páncél, amelyet a(z) láng ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0287	Láng Amulett IX	Kiegészítő	A-rang	284800	0	Láng Amulett IX: A-rang kiegészítő, amelyet a(z) láng ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0288	Láng Főzet IX	Fogyóeszköz	S-rang	972700	0	Láng Főzet IX: S-rang fogyóeszköz, amelyet a(z) láng ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0289	Láng Pikkely IX	Anyag	D-rang	3100	0	Láng Pikkely IX: D-rang anyag, amelyet a(z) láng ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0290	Láng Térkép IX	Térkép	D-rang	3500	0	Láng Térkép IX: D-rang térkép, amelyet a(z) láng ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0291	Láng Kő IX	Különleges	D-rang	4000	0	Láng Kő IX: D-rang különleges, amelyet a(z) láng ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0292	Láng Szobor IX	Relikvia	C-rang	12400	0	Láng Szobor IX: C-rang relikvia, amelyet a(z) láng ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0293	Láng Gyűrű IX	Ékszer	C-rang	20300	0	Láng Gyűrű IX: C-rang ékszer, amelyet a(z) láng ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0294	Láng Tekercs IX	Tekercs	C-rang	16200	0	Láng Tekercs IX: C-rang tekercs, amelyet a(z) láng ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0295	Láng Kristály IX	Kristály	B-rang	78100	0	Láng Kristály IX: B-rang kristály, amelyet a(z) láng ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0296	Láng Méreg IX	Méreg	B-rang	86100	0	Láng Méreg IX: B-rang méreg, amelyet a(z) láng ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0297	Láng Csapda IX	Csapda	B-rang	49000	0	Láng Csapda IX: B-rang csapda, amelyet a(z) láng ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0298	Láng Kulcs IX	Kulcs	A-rang	191900	0	Láng Kulcs IX: A-rang kulcs, amelyet a(z) láng ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0299	Láng Könyv IX	Könyv	A-rang	199800	0	Láng Könyv IX: A-rang könyv, amelyet a(z) láng ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0300	Láng Kard X	Fegyver	S-rang	1067700	0	Láng Kard X: S-rang fegyver, amelyet a(z) láng ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0301	Láng Páncél X	Páncél	D-rang	3200	0	Láng Páncél X: D-rang páncél, amelyet a(z) láng ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0302	Láng Amulett X	Kiegészítő	D-rang	3600	0	Láng Amulett X: D-rang kiegészítő, amelyet a(z) láng ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0303	Láng Főzet X	Fogyóeszköz	D-rang	4000	0	Láng Főzet X: D-rang fogyóeszköz, amelyet a(z) láng ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0304	Láng Pikkely X	Anyag	C-rang	23400	0	Láng Pikkely X: C-rang anyag, amelyet a(z) láng ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0305	Láng Térkép X	Térkép	C-rang	19300	0	Láng Térkép X: C-rang térkép, amelyet a(z) láng ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0306	Láng Kő X	Különleges	C-rang	15200	0	Láng Kő X: C-rang különleges, amelyet a(z) láng ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0307	Láng Szobor X	Relikvia	B-rang	83200	0	Láng Szobor X: B-rang relikvia, amelyet a(z) láng ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0308	Láng Gyűrű X	Ékszer	B-rang	46100	0	Láng Gyűrű X: B-rang ékszer, amelyet a(z) láng ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0309	Láng Tekercs X	Tekercs	B-rang	54000	0	Láng Tekercs X: B-rang tekercs, amelyet a(z) láng ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0310	Láng Kristály X	Kristály	A-rang	286900	0	Láng Kristály X: A-rang kristály, amelyet a(z) láng ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0311	Láng Méreg X	Méreg	A-rang	294800	0	Láng Méreg X: A-rang méreg, amelyet a(z) láng ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0312	Láng Csapda X	Csapda	S-rang	1162800	0	Láng Csapda X: S-rang csapda, amelyet a(z) láng ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0313	Láng Kulcs X	Kulcs	D-rang	3200	0	Láng Kulcs X: D-rang kulcs, amelyet a(z) láng ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0314	Láng Könyv X	Könyv	D-rang	3600	0	Láng Könyv X: D-rang könyv, amelyet a(z) láng ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0315	Jég Kard I	Fegyver	D-rang	4000	0	Jég Kard I: D-rang fegyver, amelyet a(z) jég ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0316	Jég Páncél I	Páncél	C-rang	22400	0	Jég Páncél I: C-rang páncél, amelyet a(z) jég ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0317	Jég Amulett I	Kiegészítő	C-rang	18400	0	Jég Amulett I: C-rang kiegészítő, amelyet a(z) jég ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0318	Jég Főzet I	Fogyóeszköz	C-rang	14300	0	Jég Főzet I: C-rang fogyóeszköz, amelyet a(z) jég ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0319	Jég Pikkely I	Anyag	B-rang	88200	0	Jég Pikkely I: B-rang anyag, amelyet a(z) jég ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0320	Jég Térkép I	Térkép	B-rang	51100	0	Jég Térkép I: B-rang térkép, amelyet a(z) jég ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0321	Jég Kő I	Különleges	B-rang	59000	0	Jég Kő I: B-rang különleges, amelyet a(z) jég ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0322	Jég Szobor I	Relikvia	A-rang	201900	0	Jég Szobor I: A-rang relikvia, amelyet a(z) jég ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0323	Jég Gyűrű I	Ékszer	A-rang	209900	0	Jég Gyűrű I: A-rang ékszer, amelyet a(z) jég ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0324	Jég Tekercs I	Tekercs	S-rang	1257800	0	Jég Tekercs I: S-rang tekercs, amelyet a(z) jég ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0325	Jég Kristály I	Kristály	D-rang	3200	0	Jég Kristály I: D-rang kristály, amelyet a(z) jég ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0326	Jég Méreg I	Méreg	D-rang	3600	0	Jég Méreg I: D-rang méreg, amelyet a(z) jég ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0327	Jég Csapda I	Csapda	D-rang	4000	0	Jég Csapda I: D-rang csapda, amelyet a(z) jég ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0328	Jég Kulcs I	Kulcs	C-rang	21500	0	Jég Kulcs I: C-rang kulcs, amelyet a(z) jég ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0329	Jég Könyv I	Könyv	C-rang	17400	0	Jég Könyv I: C-rang könyv, amelyet a(z) jég ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0330	Jég Kard II	Fegyver	C-rang	13300	0	Jég Kard II: C-rang fegyver, amelyet a(z) jég ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0331	Jég Páncél II	Páncél	B-rang	48200	0	Jég Páncél II: B-rang páncél, amelyet a(z) jég ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0332	Jég Amulett II	Kiegészítő	B-rang	56100	0	Jég Amulett II: B-rang kiegészítő, amelyet a(z) jég ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0333	Jég Főzet II	Fogyóeszköz	B-rang	64100	0	Jég Főzet II: B-rang fogyóeszköz, amelyet a(z) jég ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0334	Jég Pikkely II	Anyag	A-rang	297000	0	Jég Pikkely II: A-rang anyag, amelyet a(z) jég ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0335	Jég Térkép II	Térkép	A-rang	304900	0	Jég Térkép II: A-rang térkép, amelyet a(z) jég ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0336	Jég Kő II	Különleges	S-rang	702800	0	Jég Kő II: S-rang különleges, amelyet a(z) jég ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0337	Jég Szobor II	Relikvia	D-rang	3200	0	Jég Szobor II: D-rang relikvia, amelyet a(z) jég ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0338	Jég Gyűrű II	Ékszer	D-rang	3700	0	Jég Gyűrű II: D-rang ékszer, amelyet a(z) jég ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0339	Jég Tekercs II	Tekercs	D-rang	4100	0	Jég Tekercs II: D-rang tekercs, amelyet a(z) jég ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0340	Jég Kristály II	Kristály	C-rang	20500	0	Jég Kristály II: C-rang kristály, amelyet a(z) jég ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0341	Jég Méreg II	Méreg	C-rang	16400	0	Jég Méreg II: C-rang méreg, amelyet a(z) jég ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0342	Jég Csapda II	Csapda	C-rang	12300	0	Jég Csapda II: C-rang csapda, amelyet a(z) jég ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0343	Jég Kulcs II	Kulcs	B-rang	53200	0	Jég Kulcs II: B-rang kulcs, amelyet a(z) jég ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0344	Jég Könyv II	Könyv	B-rang	61200	0	Jég Könyv II: B-rang könyv, amelyet a(z) jég ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0345	Jég Kard III	Fegyver	B-rang	69100	0	Jég Kard III: B-rang fegyver, amelyet a(z) jég ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0346	Jég Páncél III	Páncél	A-rang	212000	0	Jég Páncél III: A-rang páncél, amelyet a(z) jég ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0347	Jég Amulett III	Kiegészítő	A-rang	219900	0	Jég Amulett III: A-rang kiegészítő, amelyet a(z) jég ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0348	Jég Főzet III	Fogyóeszköz	S-rang	797800	0	Jég Főzet III: S-rang fogyóeszköz, amelyet a(z) jég ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0349	Jég Pikkely III	Anyag	D-rang	3300	0	Jég Pikkely III: D-rang anyag, amelyet a(z) jég ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0350	Jég Térkép III	Térkép	D-rang	3700	0	Jég Térkép III: D-rang térkép, amelyet a(z) jég ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0351	Jég Kő III	Különleges	D-rang	4100	0	Jég Kő III: D-rang különleges, amelyet a(z) jég ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0352	Jég Szobor III	Relikvia	C-rang	19500	0	Jég Szobor III: C-rang relikvia, amelyet a(z) jég ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0353	Jég Gyűrű III	Ékszer	C-rang	15400	0	Jég Gyűrű III: C-rang ékszer, amelyet a(z) jég ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0354	Jég Tekercs III	Tekercs	C-rang	23400	0	Jég Tekercs III: C-rang tekercs, amelyet a(z) jég ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0355	Jég Kristály III	Kristály	B-rang	58300	0	Jég Kristály III: B-rang kristály, amelyet a(z) jég ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0356	Jég Méreg III	Méreg	B-rang	66200	0	Jég Méreg III: B-rang méreg, amelyet a(z) jég ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0357	Jég Csapda III	Csapda	B-rang	74100	0	Jég Csapda III: B-rang csapda, amelyet a(z) jég ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0358	Jég Kulcs III	Kulcs	A-rang	307000	0	Jég Kulcs III: A-rang kulcs, amelyet a(z) jég ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0359	Jég Könyv III	Könyv	A-rang	315000	0	Jég Könyv III: A-rang könyv, amelyet a(z) jég ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0360	Jég Kard IV	Fegyver	S-rang	892900	0	Jég Kard IV: S-rang fegyver, amelyet a(z) jég ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0361	Jég Páncél IV	Páncél	D-rang	3300	0	Jég Páncél IV: D-rang páncél, amelyet a(z) jég ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0362	Jég Amulett IV	Kiegészítő	D-rang	3700	0	Jég Amulett IV: D-rang kiegészítő, amelyet a(z) jég ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0363	Jég Főzet IV	Fogyóeszköz	D-rang	4100	0	Jég Főzet IV: D-rang fogyóeszköz, amelyet a(z) jég ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0364	Jég Pikkely IV	Anyag	C-rang	18500	0	Jég Pikkely IV: C-rang anyag, amelyet a(z) jég ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0365	Jég Térkép IV	Térkép	C-rang	14500	0	Jég Térkép IV: C-rang térkép, amelyet a(z) jég ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0366	Jég Kő IV	Különleges	C-rang	22400	0	Jég Kő IV: C-rang különleges, amelyet a(z) jég ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0367	Jég Szobor IV	Relikvia	B-rang	63300	0	Jég Szobor IV: B-rang relikvia, amelyet a(z) jég ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0368	Jég Gyűrű IV	Ékszer	B-rang	71200	0	Jég Gyűrű IV: B-rang ékszer, amelyet a(z) jég ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0369	Jég Tekercs IV	Tekercs	B-rang	79100	0	Jég Tekercs IV: B-rang tekercs, amelyet a(z) jég ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0370	Jég Kristály IV	Kristály	A-rang	222100	0	Jég Kristály IV: A-rang kristály, amelyet a(z) jég ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0371	Jég Méreg IV	Méreg	A-rang	230000	0	Jég Méreg IV: A-rang méreg, amelyet a(z) jég ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0372	Jég Csapda IV	Csapda	S-rang	987900	0	Jég Csapda IV: S-rang csapda, amelyet a(z) jég ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0373	Jég Kulcs IV	Kulcs	D-rang	3300	0	Jég Kulcs IV: D-rang kulcs, amelyet a(z) jég ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0374	Jég Könyv IV	Könyv	D-rang	3700	0	Jég Könyv IV: D-rang könyv, amelyet a(z) jég ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0375	Jég Kard V	Fegyver	D-rang	4200	0	Jég Kard V: D-rang fegyver, amelyet a(z) jég ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0376	Jég Páncél V	Páncél	C-rang	17600	0	Jég Páncél V: C-rang páncél, amelyet a(z) jég ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0377	Jég Amulett V	Kiegészítő	C-rang	13500	0	Jég Amulett V: C-rang kiegészítő, amelyet a(z) jég ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0378	Jég Főzet V	Fogyóeszköz	C-rang	21400	0	Jég Főzet V: C-rang fogyóeszköz, amelyet a(z) jég ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0379	Jég Pikkely V	Anyag	B-rang	68300	0	Jég Pikkely V: B-rang anyag, amelyet a(z) jég ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0380	Jég Térkép V	Térkép	B-rang	76300	0	Jég Térkép V: B-rang térkép, amelyet a(z) jég ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0381	Jég Kő V	Különleges	B-rang	84200	0	Jég Kő V: B-rang különleges, amelyet a(z) jég ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0382	Jég Szobor V	Relikvia	A-rang	317100	0	Jég Szobor V: A-rang relikvia, amelyet a(z) jég ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0383	Jég Gyűrű V	Ékszer	A-rang	325000	0	Jég Gyűrű V: A-rang ékszer, amelyet a(z) jég ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0384	Jég Tekercs V	Tekercs	S-rang	1082900	0	Jég Tekercs V: S-rang tekercs, amelyet a(z) jég ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0385	Jég Kristály V	Kristály	D-rang	3300	0	Jég Kristály V: D-rang kristály, amelyet a(z) jég ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0386	Jég Méreg V	Méreg	D-rang	3800	0	Jég Méreg V: D-rang méreg, amelyet a(z) jég ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0387	Jég Csapda V	Csapda	D-rang	4200	0	Jég Csapda V: D-rang csapda, amelyet a(z) jég ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0388	Jég Kulcs V	Kulcs	C-rang	16600	0	Jég Kulcs V: C-rang kulcs, amelyet a(z) jég ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0389	Jég Könyv V	Könyv	C-rang	12500	0	Jég Könyv V: C-rang könyv, amelyet a(z) jég ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0390	Jég Kard VI	Fegyver	C-rang	20400	0	Jég Kard VI: C-rang fegyver, amelyet a(z) jég ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0391	Jég Páncél VI	Páncél	B-rang	73400	0	Jég Páncél VI: B-rang páncél, amelyet a(z) jég ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0392	Jég Amulett VI	Kiegészítő	B-rang	81300	0	Jég Amulett VI: B-rang kiegészítő, amelyet a(z) jég ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0393	Jég Főzet VI	Fogyóeszköz	B-rang	89200	0	Jég Főzet VI: B-rang fogyóeszköz, amelyet a(z) jég ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0394	Jég Pikkely VI	Anyag	A-rang	232100	0	Jég Pikkely VI: A-rang anyag, amelyet a(z) jég ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0395	Jég Térkép VI	Térkép	A-rang	240000	0	Jég Térkép VI: A-rang térkép, amelyet a(z) jég ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0396	Jég Kő VI	Különleges	S-rang	1178000	0	Jég Kő VI: S-rang különleges, amelyet a(z) jég ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0397	Jég Szobor VI	Relikvia	D-rang	3400	0	Jég Szobor VI: D-rang relikvia, amelyet a(z) jég ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0398	Jég Gyűrű VI	Ékszer	D-rang	3800	0	Jég Gyűrű VI: D-rang ékszer, amelyet a(z) jég ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0399	Jég Tekercs VI	Tekercs	D-rang	4200	0	Jég Tekercs VI: D-rang tekercs, amelyet a(z) jég ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0400	Jég Kristály VI	Kristály	C-rang	15600	0	Jég Kristály VI: C-rang kristály, amelyet a(z) jég ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0401	Jég Méreg VI	Méreg	C-rang	23600	0	Jég Méreg VI: C-rang méreg, amelyet a(z) jég ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0402	Jég Csapda VI	Csapda	C-rang	19500	0	Jég Csapda VI: C-rang csapda, amelyet a(z) jég ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0403	Jég Kulcs VI	Kulcs	B-rang	78400	0	Jég Kulcs VI: B-rang kulcs, amelyet a(z) jég ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0404	Jég Könyv VI	Könyv	B-rang	86300	0	Jég Könyv VI: B-rang könyv, amelyet a(z) jég ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0405	Jég Kard VII	Fegyver	B-rang	49200	0	Jég Kard VII: B-rang fegyver, amelyet a(z) jég ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0406	Jég Páncél VII	Páncél	A-rang	327100	0	Jég Páncél VII: A-rang páncél, amelyet a(z) jég ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0407	Jég Amulett VII	Kiegészítő	A-rang	335100	0	Jég Amulett VII: A-rang kiegészítő, amelyet a(z) jég ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0408	Jég Főzet VII	Fogyóeszköz	S-rang	1273000	0	Jég Főzet VII: S-rang fogyóeszköz, amelyet a(z) jég ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0409	Jég Pikkely VII	Anyag	D-rang	3400	0	Jég Pikkely VII: D-rang anyag, amelyet a(z) jég ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0410	Jég Térkép VII	Térkép	D-rang	3800	0	Jég Térkép VII: D-rang térkép, amelyet a(z) jég ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0411	Jég Kő VII	Különleges	D-rang	4200	0	Jég Kő VII: D-rang különleges, amelyet a(z) jég ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0412	Jég Szobor VII	Relikvia	C-rang	14700	0	Jég Szobor VII: C-rang relikvia, amelyet a(z) jég ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0413	Jég Gyűrű VII	Ékszer	C-rang	22600	0	Jég Gyűrű VII: C-rang ékszer, amelyet a(z) jég ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0414	Jég Tekercs VII	Tekercs	C-rang	18500	0	Jég Tekercs VII: C-rang tekercs, amelyet a(z) jég ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0415	Jég Kristály VII	Kristály	B-rang	83400	0	Jég Kristály VII: B-rang kristály, amelyet a(z) jég ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0416	Jég Méreg VII	Méreg	B-rang	46300	0	Jég Méreg VII: B-rang méreg, amelyet a(z) jég ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0417	Jég Csapda VII	Csapda	B-rang	54300	0	Jég Csapda VII: B-rang csapda, amelyet a(z) jég ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0418	Jég Kulcs VII	Kulcs	A-rang	242200	0	Jég Kulcs VII: A-rang kulcs, amelyet a(z) jég ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0419	Jég Könyv VII	Könyv	A-rang	250100	0	Jég Könyv VII: A-rang könyv, amelyet a(z) jég ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0420	Jég Kard VIII	Fegyver	S-rang	718000	0	Jég Kard VIII: S-rang fegyver, amelyet a(z) jég ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0421	Jég Páncél VIII	Páncél	D-rang	3400	0	Jég Páncél VIII: D-rang páncél, amelyet a(z) jég ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0422	Jég Amulett VIII	Kiegészítő	D-rang	3800	0	Jég Amulett VIII: D-rang kiegészítő, amelyet a(z) jég ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0423	Jég Főzet VIII	Fogyóeszköz	D-rang	4300	0	Jég Főzet VIII: D-rang fogyóeszköz, amelyet a(z) jég ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0424	Jég Pikkely VIII	Anyag	C-rang	13700	0	Jég Pikkely VIII: C-rang anyag, amelyet a(z) jég ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0425	Jég Térkép VIII	Térkép	C-rang	21600	0	Jég Térkép VIII: C-rang térkép, amelyet a(z) jég ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0426	Jég Kő VIII	Különleges	C-rang	17500	0	Jég Kő VIII: C-rang különleges, amelyet a(z) jég ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0427	Jég Szobor VIII	Relikvia	B-rang	88400	0	Jég Szobor VIII: B-rang relikvia, amelyet a(z) jég ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0428	Jég Gyűrű VIII	Ékszer	B-rang	51400	0	Jég Gyűrű VIII: B-rang ékszer, amelyet a(z) jég ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0429	Jég Tekercs VIII	Tekercs	B-rang	59300	0	Jég Tekercs VIII: B-rang tekercs, amelyet a(z) jég ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0430	Jég Kristály VIII	Kristály	A-rang	337200	0	Jég Kristály VIII: A-rang kristály, amelyet a(z) jég ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0431	Jég Méreg VIII	Méreg	A-rang	345100	0	Jég Méreg VIII: A-rang méreg, amelyet a(z) jég ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0432	Jég Csapda VIII	Csapda	S-rang	813000	0	Jég Csapda VIII: S-rang csapda, amelyet a(z) jég ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0433	Jég Kulcs VIII	Kulcs	D-rang	3500	0	Jég Kulcs VIII: D-rang kulcs, amelyet a(z) jég ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0434	Jég Könyv VIII	Könyv	D-rang	3900	0	Jég Könyv VIII: D-rang könyv, amelyet a(z) jég ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0435	Jég Kard IX	Fegyver	D-rang	4300	0	Jég Kard IX: D-rang fegyver, amelyet a(z) jég ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0436	Jég Páncél IX	Páncél	C-rang	12700	0	Jég Páncél IX: C-rang páncél, amelyet a(z) jég ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0437	Jég Amulett IX	Kiegészítő	C-rang	20600	0	Jég Amulett IX: C-rang kiegészítő, amelyet a(z) jég ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0438	Jég Főzet IX	Fogyóeszköz	C-rang	16600	0	Jég Főzet IX: C-rang fogyóeszköz, amelyet a(z) jég ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0439	Jég Pikkely IX	Anyag	B-rang	48500	0	Jég Pikkely IX: B-rang anyag, amelyet a(z) jég ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0440	Jég Térkép IX	Térkép	B-rang	56400	0	Jég Térkép IX: B-rang térkép, amelyet a(z) jég ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0441	Jég Kő IX	Különleges	B-rang	64300	0	Jég Kő IX: B-rang különleges, amelyet a(z) jég ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0442	Jég Szobor IX	Relikvia	A-rang	252200	0	Jég Szobor IX: A-rang relikvia, amelyet a(z) jég ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0443	Jég Gyűrű IX	Ékszer	A-rang	260100	0	Jég Gyűrű IX: A-rang ékszer, amelyet a(z) jég ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0444	Jég Tekercs IX	Tekercs	S-rang	908100	0	Jég Tekercs IX: S-rang tekercs, amelyet a(z) jég ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0445	Jég Kristály IX	Kristály	D-rang	3500	0	Jég Kristály IX: D-rang kristály, amelyet a(z) jég ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0446	Jég Méreg IX	Méreg	D-rang	3900	0	Jég Méreg IX: D-rang méreg, amelyet a(z) jég ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0447	Jég Csapda IX	Csapda	D-rang	4300	0	Jég Csapda IX: D-rang csapda, amelyet a(z) jég ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0448	Jég Kulcs IX	Kulcs	C-rang	23700	0	Jég Kulcs IX: C-rang kulcs, amelyet a(z) jég ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0449	Jég Könyv IX	Könyv	C-rang	19700	0	Jég Könyv IX: C-rang könyv, amelyet a(z) jég ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0450	Jég Kard X	Fegyver	C-rang	15600	0	Jég Kard X: C-rang fegyver, amelyet a(z) jég ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0451	Jég Páncél X	Páncél	B-rang	53500	0	Jég Páncél X: B-rang páncél, amelyet a(z) jég ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0452	Jég Amulett X	Kiegészítő	B-rang	61400	0	Jég Amulett X: B-rang kiegészítő, amelyet a(z) jég ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0453	Jég Főzet X	Fogyóeszköz	B-rang	69300	0	Jég Főzet X: B-rang fogyóeszköz, amelyet a(z) jég ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0454	Jég Pikkely X	Anyag	A-rang	347300	0	Jég Pikkely X: A-rang anyag, amelyet a(z) jég ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0455	Jég Térkép X	Térkép	A-rang	355200	0	Jég Térkép X: A-rang térkép, amelyet a(z) jég ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0456	Jég Kő X	Különleges	S-rang	1003100	0	Jég Kő X: S-rang különleges, amelyet a(z) jég ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0457	Jég Szobor X	Relikvia	D-rang	3500	0	Jég Szobor X: D-rang relikvia, amelyet a(z) jég ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0458	Jég Gyűrű X	Ékszer	D-rang	3900	0	Jég Gyűrű X: D-rang ékszer, amelyet a(z) jég ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0459	Jég Tekercs X	Tekercs	D-rang	4400	0	Jég Tekercs X: D-rang tekercs, amelyet a(z) jég ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0460	Jég Kristály X	Kristály	C-rang	22800	0	Jég Kristály X: C-rang kristály, amelyet a(z) jég ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0461	Jég Méreg X	Méreg	C-rang	18700	0	Jég Méreg X: C-rang méreg, amelyet a(z) jég ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0462	Jég Csapda X	Csapda	C-rang	14600	0	Jég Csapda X: C-rang csapda, amelyet a(z) jég ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0463	Jég Kulcs X	Kulcs	B-rang	58500	0	Jég Kulcs X: B-rang kulcs, amelyet a(z) jég ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0464	Jég Könyv X	Könyv	B-rang	66400	0	Jég Könyv X: B-rang könyv, amelyet a(z) jég ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0465	Villám Kard I	Fegyver	B-rang	74400	0	Villám Kard I: B-rang fegyver, amelyet a(z) villám ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0466	Villám Páncél I	Páncél	A-rang	262300	0	Villám Páncél I: A-rang páncél, amelyet a(z) villám ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0467	Villám Amulett I	Kiegészítő	A-rang	270200	0	Villám Amulett I: A-rang kiegészítő, amelyet a(z) villám ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0468	Villám Főzet I	Fogyóeszköz	S-rang	1098100	0	Villám Főzet I: S-rang fogyóeszköz, amelyet a(z) villám ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0469	Villám Pikkely I	Anyag	D-rang	3500	0	Villám Pikkely I: D-rang anyag, amelyet a(z) villám ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0470	Villám Térkép I	Térkép	D-rang	4000	0	Villám Térkép I: D-rang térkép, amelyet a(z) villám ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0471	Villám Kő I	Különleges	D-rang	4400	0	Villám Kő I: D-rang különleges, amelyet a(z) villám ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0472	Villám Szobor I	Relikvia	C-rang	21800	0	Villám Szobor I: C-rang relikvia, amelyet a(z) villám ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0473	Villám Gyűrű I	Ékszer	C-rang	17700	0	Villám Gyűrű I: C-rang ékszer, amelyet a(z) villám ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0474	Villám Tekercs I	Tekercs	C-rang	13600	0	Villám Tekercs I: C-rang tekercs, amelyet a(z) villám ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0475	Villám Kristály I	Kristály	B-rang	63600	0	Villám Kristály I: B-rang kristály, amelyet a(z) villám ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0476	Villám Méreg I	Méreg	B-rang	71500	0	Villám Méreg I: B-rang méreg, amelyet a(z) villám ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0477	Villám Csapda I	Csapda	B-rang	79400	0	Villám Csapda I: B-rang csapda, amelyet a(z) villám ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0478	Villám Kulcs I	Kulcs	A-rang	357300	0	Villám Kulcs I: A-rang kulcs, amelyet a(z) villám ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0479	Villám Könyv I	Könyv	A-rang	185200	0	Villám Könyv I: A-rang könyv, amelyet a(z) villám ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0480	Villám Kard II	Fegyver	S-rang	1193200	0	Villám Kard II: S-rang fegyver, amelyet a(z) villám ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0481	Villám Páncél II	Páncél	D-rang	3600	0	Villám Páncél II: D-rang páncél, amelyet a(z) villám ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0482	Villám Amulett II	Kiegészítő	D-rang	4000	0	Villám Amulett II: D-rang kiegészítő, amelyet a(z) villám ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0483	Villám Főzet II	Fogyóeszköz	D-rang	4400	0	Villám Főzet II: D-rang fogyóeszköz, amelyet a(z) villám ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0484	Villám Pikkely II	Anyag	C-rang	20800	0	Villám Pikkely II: C-rang anyag, amelyet a(z) villám ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0485	Villám Térkép II	Térkép	C-rang	16700	0	Villám Térkép II: C-rang térkép, amelyet a(z) villám ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0486	Villám Kő II	Különleges	C-rang	12700	0	Villám Kő II: C-rang különleges, amelyet a(z) villám ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0487	Villám Szobor II	Relikvia	B-rang	68600	0	Villám Szobor II: B-rang relikvia, amelyet a(z) villám ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0488	Villám Gyűrű II	Ékszer	B-rang	76500	0	Villám Gyűrű II: B-rang ékszer, amelyet a(z) villám ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0489	Villám Tekercs II	Tekercs	B-rang	84400	0	Villám Tekercs II: B-rang tekercs, amelyet a(z) villám ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0490	Villám Kristály II	Kristály	A-rang	272300	0	Villám Kristály II: A-rang kristály, amelyet a(z) villám ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0491	Villám Méreg II	Méreg	A-rang	280300	0	Villám Méreg II: A-rang méreg, amelyet a(z) villám ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0492	Villám Csapda II	Csapda	S-rang	1288200	0	Villám Csapda II: S-rang csapda, amelyet a(z) villám ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0493	Villám Kulcs II	Kulcs	D-rang	3600	0	Villám Kulcs II: D-rang kulcs, amelyet a(z) villám ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0494	Villám Könyv II	Könyv	D-rang	4000	0	Villám Könyv II: D-rang könyv, amelyet a(z) villám ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0495	Villám Kard III	Fegyver	D-rang	4400	0	Villám Kard III: D-rang fegyver, amelyet a(z) villám ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0496	Villám Páncél III	Páncél	C-rang	19900	0	Villám Páncél III: C-rang páncél, amelyet a(z) villám ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0497	Villám Amulett III	Kiegészítő	C-rang	15800	0	Villám Amulett III: C-rang kiegészítő, amelyet a(z) villám ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0498	Villám Főzet III	Fogyóeszköz	C-rang	23700	0	Villám Főzet III: C-rang fogyóeszköz, amelyet a(z) villám ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0499	Villám Pikkely III	Anyag	B-rang	73600	0	Villám Pikkely III: B-rang anyag, amelyet a(z) villám ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0500	Villám Térkép III	Térkép	B-rang	81500	0	Villám Térkép III: B-rang térkép, amelyet a(z) villám ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0501	Villám Kő III	Különleges	B-rang	89500	0	Villám Kő III: B-rang különleges, amelyet a(z) villám ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0502	Villám Szobor III	Relikvia	A-rang	187400	0	Villám Szobor III: A-rang relikvia, amelyet a(z) villám ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0503	Villám Gyűrű III	Ékszer	A-rang	195300	0	Villám Gyűrű III: A-rang ékszer, amelyet a(z) villám ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0504	Villám Tekercs III	Tekercs	S-rang	733200	0	Villám Tekercs III: S-rang tekercs, amelyet a(z) villám ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0505	Villám Kristály III	Kristály	D-rang	3600	0	Villám Kristály III: D-rang kristály, amelyet a(z) villám ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0506	Villám Méreg III	Méreg	D-rang	4000	0	Villám Méreg III: D-rang méreg, amelyet a(z) villám ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0507	Villám Csapda III	Csapda	D-rang	4500	0	Villám Csapda III: D-rang csapda, amelyet a(z) villám ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0508	Villám Kulcs III	Kulcs	C-rang	18900	0	Villám Kulcs III: C-rang kulcs, amelyet a(z) villám ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0509	Villám Könyv III	Könyv	C-rang	14800	0	Villám Könyv III: C-rang könyv, amelyet a(z) villám ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0510	Villám Kard IV	Fegyver	C-rang	22700	0	Villám Kard IV: C-rang fegyver, amelyet a(z) villám ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0511	Villám Páncél IV	Páncél	B-rang	78600	0	Villám Páncél IV: B-rang páncél, amelyet a(z) villám ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0512	Villám Amulett IV	Kiegészítő	B-rang	86600	0	Villám Amulett IV: B-rang kiegészítő, amelyet a(z) villám ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0513	Villám Főzet IV	Fogyóeszköz	B-rang	49500	0	Villám Főzet IV: B-rang fogyóeszköz, amelyet a(z) villám ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0514	Villám Pikkely IV	Anyag	A-rang	282400	0	Villám Pikkely IV: A-rang anyag, amelyet a(z) villám ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0515	Villám Térkép IV	Térkép	A-rang	290300	0	Villám Térkép IV: A-rang térkép, amelyet a(z) villám ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0516	Villám Kő IV	Különleges	S-rang	828200	0	Villám Kő IV: S-rang különleges, amelyet a(z) villám ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0517	Villám Szobor IV	Relikvia	D-rang	3700	0	Villám Szobor IV: D-rang relikvia, amelyet a(z) villám ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0518	Villám Gyűrű IV	Ékszer	D-rang	4100	0	Villám Gyűrű IV: D-rang ékszer, amelyet a(z) villám ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0519	Villám Tekercs IV	Tekercs	D-rang	4500	0	Villám Tekercs IV: D-rang tekercs, amelyet a(z) villám ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0520	Villám Kristály IV	Kristály	C-rang	17900	0	Villám Kristály IV: C-rang kristály, amelyet a(z) villám ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0521	Villám Méreg IV	Méreg	C-rang	13800	0	Villám Méreg IV: C-rang méreg, amelyet a(z) villám ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0522	Villám Csapda IV	Csapda	C-rang	21700	0	Villám Csapda IV: C-rang csapda, amelyet a(z) villám ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0523	Villám Kulcs IV	Kulcs	B-rang	83700	0	Villám Kulcs IV: B-rang kulcs, amelyet a(z) villám ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0524	Villám Könyv IV	Könyv	B-rang	46600	0	Villám Könyv IV: B-rang könyv, amelyet a(z) villám ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0525	Villám Kard V	Fegyver	B-rang	54500	0	Villám Kard V: B-rang fegyver, amelyet a(z) villám ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0526	Villám Páncél V	Páncél	A-rang	197400	0	Villám Páncél V: A-rang páncél, amelyet a(z) villám ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0527	Villám Amulett V	Kiegészítő	A-rang	205300	0	Villám Amulett V: A-rang kiegészítő, amelyet a(z) villám ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0528	Villám Főzet V	Fogyóeszköz	S-rang	923300	0	Villám Főzet V: S-rang fogyóeszköz, amelyet a(z) villám ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0529	Villám Pikkely V	Anyag	D-rang	3700	0	Villám Pikkely V: D-rang anyag, amelyet a(z) villám ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0530	Villám Térkép V	Térkép	D-rang	4100	0	Villám Térkép V: D-rang térkép, amelyet a(z) villám ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0531	Villám Kő V	Különleges	D-rang	4500	0	Villám Kő V: D-rang különleges, amelyet a(z) villám ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0532	Villám Szobor V	Relikvia	C-rang	16900	0	Villám Szobor V: C-rang relikvia, amelyet a(z) villám ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0533	Villám Gyűrű V	Ékszer	C-rang	12900	0	Villám Gyűrű V: C-rang ékszer, amelyet a(z) villám ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0534	Villám Tekercs V	Tekercs	C-rang	20800	0	Villám Tekercs V: C-rang tekercs, amelyet a(z) villám ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0535	Villám Kristály V	Kristály	B-rang	88700	0	Villám Kristály V: B-rang kristály, amelyet a(z) villám ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0536	Villám Méreg V	Méreg	B-rang	51600	0	Villám Méreg V: B-rang méreg, amelyet a(z) villám ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0537	Villám Csapda V	Csapda	B-rang	59500	0	Villám Csapda V: B-rang csapda, amelyet a(z) villám ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0538	Villám Kulcs V	Kulcs	A-rang	292500	0	Villám Kulcs V: A-rang kulcs, amelyet a(z) villám ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0539	Villám Könyv V	Könyv	A-rang	300400	0	Villám Könyv V: A-rang könyv, amelyet a(z) villám ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0540	Villám Kard VI	Fegyver	S-rang	1018300	0	Villám Kard VI: S-rang fegyver, amelyet a(z) villám ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0541	Villám Páncél VI	Páncél	D-rang	3700	0	Villám Páncél VI: D-rang páncél, amelyet a(z) villám ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0542	Villám Amulett VI	Kiegészítő	D-rang	4100	0	Villám Amulett VI: D-rang kiegészítő, amelyet a(z) villám ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0543	Villám Főzet VI	Fogyóeszköz	D-rang	4500	0	Villám Főzet VI: D-rang fogyóeszköz, amelyet a(z) villám ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0544	Villám Pikkely VI	Anyag	C-rang	16000	0	Villám Pikkely VI: C-rang anyag, amelyet a(z) villám ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0545	Villám Térkép VI	Térkép	C-rang	23900	0	Villám Térkép VI: C-rang térkép, amelyet a(z) villám ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0546	Villám Kő VI	Különleges	C-rang	19800	0	Villám Kő VI: C-rang különleges, amelyet a(z) villám ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0547	Villám Szobor VI	Relikvia	B-rang	48700	0	Villám Szobor VI: B-rang relikvia, amelyet a(z) villám ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0548	Villám Gyűrű VI	Ékszer	B-rang	56600	0	Villám Gyűrű VI: B-rang ékszer, amelyet a(z) villám ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0549	Villám Tekercs VI	Tekercs	B-rang	64600	0	Villám Tekercs VI: B-rang tekercs, amelyet a(z) villám ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0550	Villám Kristály VI	Kristály	A-rang	207500	0	Villám Kristály VI: A-rang kristály, amelyet a(z) villám ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0551	Villám Méreg VI	Méreg	A-rang	215400	0	Villám Méreg VI: A-rang méreg, amelyet a(z) villám ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0552	Villám Csapda VI	Csapda	S-rang	1113300	0	Villám Csapda VI: S-rang csapda, amelyet a(z) villám ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0553	Villám Kulcs VI	Kulcs	D-rang	3700	0	Villám Kulcs VI: D-rang kulcs, amelyet a(z) villám ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0554	Villám Könyv VI	Könyv	D-rang	4200	0	Villám Könyv VI: D-rang könyv, amelyet a(z) villám ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0555	Villám Kard VII	Fegyver	D-rang	4600	0	Villám Kard VII: D-rang fegyver, amelyet a(z) villám ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0556	Villám Páncél VII	Páncél	C-rang	15000	0	Villám Páncél VII: C-rang páncél, amelyet a(z) villám ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0557	Villám Amulett VII	Kiegészítő	C-rang	22900	0	Villám Amulett VII: C-rang kiegészítő, amelyet a(z) villám ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0558	Villám Főzet VII	Fogyóeszköz	C-rang	18800	0	Villám Főzet VII: C-rang fogyóeszköz, amelyet a(z) villám ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0559	Villám Pikkely VII	Anyag	B-rang	53800	0	Villám Pikkely VII: B-rang anyag, amelyet a(z) villám ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0560	Villám Térkép VII	Térkép	B-rang	61700	0	Villám Térkép VII: B-rang térkép, amelyet a(z) villám ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0561	Villám Kő VII	Különleges	B-rang	69600	0	Villám Kő VII: B-rang különleges, amelyet a(z) villám ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0562	Villám Szobor VII	Relikvia	A-rang	302500	0	Villám Szobor VII: A-rang relikvia, amelyet a(z) villám ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0563	Villám Gyűrű VII	Ékszer	A-rang	310400	0	Villám Gyűrű VII: A-rang ékszer, amelyet a(z) villám ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0564	Villám Tekercs VII	Tekercs	S-rang	1208300	0	Villám Tekercs VII: S-rang tekercs, amelyet a(z) villám ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0565	Villám Kristály VII	Kristály	D-rang	3800	0	Villám Kristály VII: D-rang kristály, amelyet a(z) villám ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0566	Villám Méreg VII	Méreg	D-rang	4200	0	Villám Méreg VII: D-rang méreg, amelyet a(z) villám ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0567	Villám Csapda VII	Csapda	D-rang	4600	0	Villám Csapda VII: D-rang csapda, amelyet a(z) villám ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0568	Villám Kulcs VII	Kulcs	C-rang	14000	0	Villám Kulcs VII: C-rang kulcs, amelyet a(z) villám ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0569	Villám Könyv VII	Könyv	C-rang	21900	0	Villám Könyv VII: C-rang könyv, amelyet a(z) villám ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0570	Villám Kard VIII	Fegyver	C-rang	17900	0	Villám Kard VIII: C-rang fegyver, amelyet a(z) villám ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0571	Villám Páncél VIII	Páncél	B-rang	58800	0	Villám Páncél VIII: B-rang páncél, amelyet a(z) villám ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0572	Villám Amulett VIII	Kiegészítő	B-rang	66700	0	Villám Amulett VIII: B-rang kiegészítő, amelyet a(z) villám ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0573	Villám Főzet VIII	Fogyóeszköz	B-rang	74600	0	Villám Főzet VIII: B-rang fogyóeszköz, amelyet a(z) villám ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0574	Villám Pikkely VIII	Anyag	A-rang	217500	0	Villám Pikkely VIII: A-rang anyag, amelyet a(z) villám ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0575	Villám Térkép VIII	Térkép	A-rang	225500	0	Villám Térkép VIII: A-rang térkép, amelyet a(z) villám ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0576	Villám Kő VIII	Különleges	S-rang	653400	0	Villám Kő VIII: S-rang különleges, amelyet a(z) villám ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0577	Villám Szobor VIII	Relikvia	D-rang	3800	0	Villám Szobor VIII: D-rang relikvia, amelyet a(z) villám ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0578	Villám Gyűrű VIII	Ékszer	D-rang	4200	0	Villám Gyűrű VIII: D-rang ékszer, amelyet a(z) villám ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0579	Villám Tekercs VIII	Tekercs	D-rang	4600	0	Villám Tekercs VIII: D-rang tekercs, amelyet a(z) villám ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0580	Villám Kristály VIII	Kristály	C-rang	13100	0	Villám Kristály VIII: C-rang kristály, amelyet a(z) villám ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0581	Villám Méreg VIII	Méreg	C-rang	21000	0	Villám Méreg VIII: C-rang méreg, amelyet a(z) villám ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0582	Villám Csapda VIII	Csapda	C-rang	16900	0	Villám Csapda VIII: C-rang csapda, amelyet a(z) villám ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0583	Villám Kulcs VIII	Kulcs	B-rang	63800	0	Villám Kulcs VIII: B-rang kulcs, amelyet a(z) villám ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0584	Villám Könyv VIII	Könyv	B-rang	71700	0	Villám Könyv VIII: B-rang könyv, amelyet a(z) villám ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0585	Villám Kard IX	Fegyver	B-rang	79600	0	Villám Kard IX: B-rang fegyver, amelyet a(z) villám ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0586	Villám Páncél IX	Páncél	A-rang	312600	0	Villám Páncél IX: A-rang páncél, amelyet a(z) villám ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0587	Villám Amulett IX	Kiegészítő	A-rang	320500	0	Villám Amulett IX: A-rang kiegészítő, amelyet a(z) villám ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0588	Villám Főzet IX	Fogyóeszköz	S-rang	748400	0	Villám Főzet IX: S-rang fogyóeszköz, amelyet a(z) villám ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0589	Villám Pikkely IX	Anyag	D-rang	3800	0	Villám Pikkely IX: D-rang anyag, amelyet a(z) villám ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0590	Villám Térkép IX	Térkép	D-rang	4200	0	Villám Térkép IX: D-rang térkép, amelyet a(z) villám ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0591	Villám Kő IX	Különleges	D-rang	4700	0	Villám Kő IX: D-rang különleges, amelyet a(z) villám ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0592	Villám Szobor IX	Relikvia	C-rang	12100	0	Villám Szobor IX: C-rang relikvia, amelyet a(z) villám ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0593	Villám Gyűrű IX	Ékszer	C-rang	20000	0	Villám Gyűrű IX: C-rang ékszer, amelyet a(z) villám ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0594	Villám Tekercs IX	Tekercs	C-rang	15900	0	Villám Tekercs IX: C-rang tekercs, amelyet a(z) villám ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0595	Villám Kristály IX	Kristály	B-rang	68800	0	Villám Kristály IX: B-rang kristály, amelyet a(z) villám ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0596	Villám Méreg IX	Méreg	B-rang	76800	0	Villám Méreg IX: B-rang méreg, amelyet a(z) villám ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0597	Villám Csapda IX	Csapda	B-rang	84700	0	Villám Csapda IX: B-rang csapda, amelyet a(z) villám ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0598	Villám Kulcs IX	Kulcs	A-rang	227600	0	Villám Kulcs IX: A-rang kulcs, amelyet a(z) villám ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0599	Villám Könyv IX	Könyv	A-rang	235500	0	Villám Könyv IX: A-rang könyv, amelyet a(z) villám ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0600	Villám Kard X	Fegyver	S-rang	843400	0	Villám Kard X: S-rang fegyver, amelyet a(z) villám ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0601	Villám Páncél X	Páncél	D-rang	3900	0	Villám Páncél X: D-rang páncél, amelyet a(z) villám ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0602	Villám Amulett X	Kiegészítő	D-rang	4300	0	Villám Amulett X: D-rang kiegészítő, amelyet a(z) villám ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0603	Villám Főzet X	Fogyóeszköz	D-rang	4700	0	Villám Főzet X: D-rang fogyóeszköz, amelyet a(z) villám ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0604	Villám Pikkely X	Anyag	C-rang	23100	0	Villám Pikkely X: C-rang anyag, amelyet a(z) villám ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0605	Villám Térkép X	Térkép	C-rang	19000	0	Villám Térkép X: C-rang térkép, amelyet a(z) villám ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0606	Villám Kő X	Különleges	C-rang	14900	0	Villám Kő X: C-rang különleges, amelyet a(z) villám ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0607	Villám Szobor X	Relikvia	B-rang	73900	0	Villám Szobor X: B-rang relikvia, amelyet a(z) villám ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0608	Villám Gyűrű X	Ékszer	B-rang	81800	0	Villám Gyűrű X: B-rang ékszer, amelyet a(z) villám ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0609	Villám Tekercs X	Tekercs	B-rang	89700	0	Villám Tekercs X: B-rang tekercs, amelyet a(z) villám ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0610	Villám Kristály X	Kristály	A-rang	322600	0	Villám Kristály X: A-rang kristály, amelyet a(z) villám ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0611	Villám Méreg X	Méreg	A-rang	330500	0	Villám Méreg X: A-rang méreg, amelyet a(z) villám ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0612	Villám Csapda X	Csapda	S-rang	938500	0	Villám Csapda X: S-rang csapda, amelyet a(z) villám ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0613	Villám Kulcs X	Kulcs	D-rang	3900	0	Villám Kulcs X: D-rang kulcs, amelyet a(z) villám ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0614	Villám Könyv X	Könyv	D-rang	4300	0	Villám Könyv X: D-rang könyv, amelyet a(z) villám ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0615	Vér Kard I	Fegyver	D-rang	4700	0	Vér Kard I: D-rang fegyver, amelyet a(z) vér ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0616	Vér Páncél I	Páncél	C-rang	22100	0	Vér Páncél I: C-rang páncél, amelyet a(z) vér ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0617	Vér Amulett I	Kiegészítő	C-rang	18100	0	Vér Amulett I: C-rang kiegészítő, amelyet a(z) vér ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0618	Vér Főzet I	Fogyóeszköz	C-rang	14000	0	Vér Főzet I: C-rang fogyóeszköz, amelyet a(z) vér ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0619	Vér Pikkely I	Anyag	B-rang	78900	0	Vér Pikkely I: B-rang anyag, amelyet a(z) vér ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0620	Vér Térkép I	Térkép	B-rang	86800	0	Vér Térkép I: B-rang térkép, amelyet a(z) vér ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0621	Vér Kő I	Különleges	B-rang	49700	0	Vér Kő I: B-rang különleges, amelyet a(z) vér ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0622	Vér Szobor I	Relikvia	A-rang	237600	0	Vér Szobor I: A-rang relikvia, amelyet a(z) vér ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0623	Vér Gyűrű I	Ékszer	A-rang	245600	0	Vér Gyűrű I: A-rang ékszer, amelyet a(z) vér ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0624	Vér Tekercs I	Tekercs	S-rang	1033500	0	Vér Tekercs I: S-rang tekercs, amelyet a(z) vér ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0625	Vér Kristály I	Kristály	D-rang	3900	0	Vér Kristály I: D-rang kristály, amelyet a(z) vér ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0626	Vér Méreg I	Méreg	D-rang	4300	0	Vér Méreg I: D-rang méreg, amelyet a(z) vér ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0627	Vér Csapda I	Csapda	D-rang	4700	0	Vér Csapda I: D-rang csapda, amelyet a(z) vér ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0628	Vér Kulcs I	Kulcs	C-rang	21200	0	Vér Kulcs I: C-rang kulcs, amelyet a(z) vér ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0629	Vér Könyv I	Könyv	C-rang	17100	0	Vér Könyv I: C-rang könyv, amelyet a(z) vér ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0630	Vér Kard II	Fegyver	C-rang	13000	0	Vér Kard II: C-rang fegyver, amelyet a(z) vér ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0631	Vér Páncél II	Páncél	B-rang	83900	0	Vér Páncél II: B-rang páncél, amelyet a(z) vér ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0632	Vér Amulett II	Kiegészítő	B-rang	46800	0	Vér Amulett II: B-rang kiegészítő, amelyet a(z) vér ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0633	Vér Főzet II	Fogyóeszköz	B-rang	54800	0	Vér Főzet II: B-rang fogyóeszköz, amelyet a(z) vér ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0634	Vér Pikkely II	Anyag	A-rang	332700	0	Vér Pikkely II: A-rang anyag, amelyet a(z) vér ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0635	Vér Térkép II	Térkép	A-rang	340600	0	Vér Térkép II: A-rang térkép, amelyet a(z) vér ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0636	Vér Kő II	Különleges	S-rang	1128500	0	Vér Kő II: S-rang különleges, amelyet a(z) vér ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0637	Vér Szobor II	Relikvia	D-rang	3900	0	Vér Szobor II: D-rang relikvia, amelyet a(z) vér ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0638	Vér Gyűrű II	Ékszer	D-rang	4400	0	Vér Gyűrű II: D-rang ékszer, amelyet a(z) vér ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0639	Vér Tekercs II	Tekercs	D-rang	4800	0	Vér Tekercs II: D-rang tekercs, amelyet a(z) vér ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0640	Vér Kristály II	Kristály	C-rang	20200	0	Vér Kristály II: C-rang kristály, amelyet a(z) vér ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0641	Vér Méreg II	Méreg	C-rang	16100	0	Vér Méreg II: C-rang méreg, amelyet a(z) vér ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0642	Vér Csapda II	Csapda	C-rang	12000	0	Vér Csapda II: C-rang csapda, amelyet a(z) vér ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0643	Vér Kulcs II	Kulcs	B-rang	88900	0	Vér Kulcs II: B-rang kulcs, amelyet a(z) vér ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0644	Vér Könyv II	Könyv	B-rang	51900	0	Vér Könyv II: B-rang könyv, amelyet a(z) vér ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0645	Vér Kard III	Fegyver	B-rang	59800	0	Vér Kard III: B-rang fegyver, amelyet a(z) vér ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0646	Vér Páncél III	Páncél	A-rang	247700	0	Vér Páncél III: A-rang páncél, amelyet a(z) vér ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0647	Vér Amulett III	Kiegészítő	A-rang	255600	0	Vér Amulett III: A-rang kiegészítő, amelyet a(z) vér ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0648	Vér Főzet III	Fogyóeszköz	S-rang	1223500	0	Vér Főzet III: S-rang fogyóeszköz, amelyet a(z) vér ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0649	Vér Pikkely III	Anyag	D-rang	4000	0	Vér Pikkely III: D-rang anyag, amelyet a(z) vér ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0650	Vér Térkép III	Térkép	D-rang	4400	0	Vér Térkép III: D-rang térkép, amelyet a(z) vér ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0651	Vér Kő III	Különleges	D-rang	4800	0	Vér Kő III: D-rang különleges, amelyet a(z) vér ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0652	Vér Szobor III	Relikvia	C-rang	19200	0	Vér Szobor III: C-rang relikvia, amelyet a(z) vér ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0653	Vér Gyűrű III	Ékszer	C-rang	15100	0	Vér Gyűrű III: C-rang ékszer, amelyet a(z) vér ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0654	Vér Tekercs III	Tekercs	C-rang	23100	0	Vér Tekercs III: C-rang tekercs, amelyet a(z) vér ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0655	Vér Kristály III	Kristály	B-rang	49000	0	Vér Kristály III: B-rang kristály, amelyet a(z) vér ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0656	Vér Méreg III	Méreg	B-rang	56900	0	Vér Méreg III: B-rang méreg, amelyet a(z) vér ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0657	Vér Csapda III	Csapda	B-rang	64800	0	Vér Csapda III: B-rang csapda, amelyet a(z) vér ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0658	Vér Kulcs III	Kulcs	A-rang	342700	0	Vér Kulcs III: A-rang kulcs, amelyet a(z) vér ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0659	Vér Könyv III	Könyv	A-rang	350700	0	Vér Könyv III: A-rang könyv, amelyet a(z) vér ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0660	Vér Kard IV	Fegyver	S-rang	668600	0	Vér Kard IV: S-rang fegyver, amelyet a(z) vér ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0661	Vér Páncél IV	Páncél	D-rang	4000	0	Vér Páncél IV: D-rang páncél, amelyet a(z) vér ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0662	Vér Amulett IV	Kiegészítő	D-rang	4400	0	Vér Amulett IV: D-rang kiegészítő, amelyet a(z) vér ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0663	Vér Főzet IV	Fogyóeszköz	D-rang	4800	0	Vér Főzet IV: D-rang fogyóeszköz, amelyet a(z) vér ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0664	Vér Pikkely IV	Anyag	C-rang	18200	0	Vér Pikkely IV: C-rang anyag, amelyet a(z) vér ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0665	Vér Térkép IV	Térkép	C-rang	14200	0	Vér Térkép IV: C-rang térkép, amelyet a(z) vér ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0666	Vér Kő IV	Különleges	C-rang	22100	0	Vér Kő IV: C-rang különleges, amelyet a(z) vér ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0667	Vér Szobor IV	Relikvia	B-rang	54000	0	Vér Szobor IV: B-rang relikvia, amelyet a(z) vér ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0668	Vér Gyűrű IV	Ékszer	B-rang	61900	0	Vér Gyűrű IV: B-rang ékszer, amelyet a(z) vér ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0669	Vér Tekercs IV	Tekercs	B-rang	69800	0	Vér Tekercs IV: B-rang tekercs, amelyet a(z) vér ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0670	Vér Kristály IV	Kristály	A-rang	257800	0	Vér Kristály IV: A-rang kristály, amelyet a(z) vér ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0671	Vér Méreg IV	Méreg	A-rang	265700	0	Vér Méreg IV: A-rang méreg, amelyet a(z) vér ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0672	Vér Csapda IV	Csapda	S-rang	763600	0	Vér Csapda IV: S-rang csapda, amelyet a(z) vér ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0673	Vér Kulcs IV	Kulcs	D-rang	4000	0	Vér Kulcs IV: D-rang kulcs, amelyet a(z) vér ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0674	Vér Könyv IV	Könyv	D-rang	4400	0	Vér Könyv IV: D-rang könyv, amelyet a(z) vér ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0675	Vér Kard V	Fegyver	D-rang	4900	0	Vér Kard V: D-rang fegyver, amelyet a(z) vér ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0676	Vér Páncél V	Páncél	C-rang	17300	0	Vér Páncél V: C-rang páncél, amelyet a(z) vér ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0677	Vér Amulett V	Kiegészítő	C-rang	13200	0	Vér Amulett V: C-rang kiegészítő, amelyet a(z) vér ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0678	Vér Főzet V	Fogyóeszköz	C-rang	21100	0	Vér Főzet V: C-rang fogyóeszköz, amelyet a(z) vér ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0679	Vér Pikkely V	Anyag	B-rang	59000	0	Vér Pikkely V: B-rang anyag, amelyet a(z) vér ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0680	Vér Térkép V	Térkép	B-rang	67000	0	Vér Térkép V: B-rang térkép, amelyet a(z) vér ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0681	Vér Kő V	Különleges	B-rang	74900	0	Vér Kő V: B-rang különleges, amelyet a(z) vér ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0682	Vér Szobor V	Relikvia	A-rang	352800	0	Vér Szobor V: A-rang relikvia, amelyet a(z) vér ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0683	Vér Gyűrű V	Ékszer	A-rang	180700	0	Vér Gyűrű V: A-rang ékszer, amelyet a(z) vér ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0684	Vér Tekercs V	Tekercs	S-rang	858600	0	Vér Tekercs V: S-rang tekercs, amelyet a(z) vér ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0685	Vér Kristály V	Kristály	D-rang	4000	0	Vér Kristály V: D-rang kristály, amelyet a(z) vér ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0686	Vér Méreg V	Méreg	D-rang	4500	0	Vér Méreg V: D-rang méreg, amelyet a(z) vér ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0687	Vér Csapda V	Csapda	D-rang	4900	0	Vér Csapda V: D-rang csapda, amelyet a(z) vér ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0688	Vér Kulcs V	Kulcs	C-rang	16300	0	Vér Kulcs V: C-rang kulcs, amelyet a(z) vér ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0689	Vér Könyv V	Könyv	C-rang	12200	0	Vér Könyv V: C-rang könyv, amelyet a(z) vér ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0690	Vér Kard VI	Fegyver	C-rang	20100	0	Vér Kard VI: C-rang fegyver, amelyet a(z) vér ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0691	Vér Páncél VI	Páncél	B-rang	64100	0	Vér Páncél VI: B-rang páncél, amelyet a(z) vér ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0692	Vér Amulett VI	Kiegészítő	B-rang	72000	0	Vér Amulett VI: B-rang kiegészítő, amelyet a(z) vér ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0693	Vér Főzet VI	Fogyóeszköz	B-rang	79900	0	Vér Főzet VI: B-rang fogyóeszköz, amelyet a(z) vér ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0694	Vér Pikkely VI	Anyag	A-rang	267800	0	Vér Pikkely VI: A-rang anyag, amelyet a(z) vér ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0695	Vér Térkép VI	Térkép	A-rang	275700	0	Vér Térkép VI: A-rang térkép, amelyet a(z) vér ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0696	Vér Kő VI	Különleges	S-rang	953700	0	Vér Kő VI: S-rang különleges, amelyet a(z) vér ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0697	Vér Szobor VI	Relikvia	D-rang	4100	0	Vér Szobor VI: D-rang relikvia, amelyet a(z) vér ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0698	Vér Gyűrű VI	Ékszer	D-rang	4500	0	Vér Gyűrű VI: D-rang ékszer, amelyet a(z) vér ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0699	Vér Tekercs VI	Tekercs	D-rang	4900	0	Vér Tekercs VI: D-rang tekercs, amelyet a(z) vér ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0700	Vér Kristály VI	Kristály	C-rang	15300	0	Vér Kristály VI: C-rang kristály, amelyet a(z) vér ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0701	Vér Méreg VI	Méreg	C-rang	23300	0	Vér Méreg VI: C-rang méreg, amelyet a(z) vér ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0702	Vér Csapda VI	Csapda	C-rang	19200	0	Vér Csapda VI: C-rang csapda, amelyet a(z) vér ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0703	Vér Kulcs VI	Kulcs	B-rang	69100	0	Vér Kulcs VI: B-rang kulcs, amelyet a(z) vér ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0704	Vér Könyv VI	Könyv	B-rang	77000	0	Vér Könyv VI: B-rang könyv, amelyet a(z) vér ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0705	Vér Kard VII	Fegyver	B-rang	84900	0	Vér Kard VII: B-rang fegyver, amelyet a(z) vér ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0706	Vér Páncél VII	Páncél	A-rang	182800	0	Vér Páncél VII: A-rang páncél, amelyet a(z) vér ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0707	Vér Amulett VII	Kiegészítő	A-rang	190800	0	Vér Amulett VII: A-rang kiegészítő, amelyet a(z) vér ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0708	Vér Főzet VII	Fogyóeszköz	S-rang	1048700	0	Vér Főzet VII: S-rang fogyóeszköz, amelyet a(z) vér ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0709	Vér Pikkely VII	Anyag	D-rang	4100	0	Vér Pikkely VII: D-rang anyag, amelyet a(z) vér ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0710	Vér Térkép VII	Térkép	D-rang	4500	0	Vér Térkép VII: D-rang térkép, amelyet a(z) vér ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0711	Vér Kő VII	Különleges	D-rang	4900	0	Vér Kő VII: D-rang különleges, amelyet a(z) vér ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0712	Vér Szobor VII	Relikvia	C-rang	14400	0	Vér Szobor VII: C-rang relikvia, amelyet a(z) vér ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0713	Vér Gyűrű VII	Ékszer	C-rang	22300	0	Vér Gyűrű VII: C-rang ékszer, amelyet a(z) vér ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0714	Vér Tekercs VII	Tekercs	C-rang	18200	0	Vér Tekercs VII: C-rang tekercs, amelyet a(z) vér ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0715	Vér Kristály VII	Kristály	B-rang	74100	0	Vér Kristály VII: B-rang kristály, amelyet a(z) vér ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0716	Vér Méreg VII	Méreg	B-rang	82000	0	Vér Méreg VII: B-rang méreg, amelyet a(z) vér ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0717	Vér Csapda VII	Csapda	B-rang	45000	0	Vér Csapda VII: B-rang csapda, amelyet a(z) vér ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0718	Vér Kulcs VII	Kulcs	A-rang	277900	0	Vér Kulcs VII: A-rang kulcs, amelyet a(z) vér ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0719	Vér Könyv VII	Könyv	A-rang	285800	0	Vér Könyv VII: A-rang könyv, amelyet a(z) vér ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0720	Vér Kard VIII	Fegyver	S-rang	1143700	0	Vér Kard VIII: S-rang fegyver, amelyet a(z) vér ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0721	Vér Páncél VIII	Páncél	D-rang	4100	0	Vér Páncél VIII: D-rang páncél, amelyet a(z) vér ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0722	Vér Amulett VIII	Kiegészítő	D-rang	4500	0	Vér Amulett VIII: D-rang kiegészítő, amelyet a(z) vér ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0723	Vér Főzet VIII	Fogyóeszköz	D-rang	2500	0	Vér Főzet VIII: D-rang fogyóeszköz, amelyet a(z) vér ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0724	Vér Pikkely VIII	Anyag	C-rang	13400	0	Vér Pikkely VIII: C-rang anyag, amelyet a(z) vér ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0725	Vér Térkép VIII	Térkép	C-rang	21300	0	Vér Térkép VIII: C-rang térkép, amelyet a(z) vér ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0726	Vér Kő VIII	Különleges	C-rang	17200	0	Vér Kő VIII: C-rang különleges, amelyet a(z) vér ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0727	Vér Szobor VIII	Relikvia	B-rang	79100	0	Vér Szobor VIII: B-rang relikvia, amelyet a(z) vér ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0728	Vér Gyűrű VIII	Ékszer	B-rang	87100	0	Vér Gyűrű VIII: B-rang ékszer, amelyet a(z) vér ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0729	Vér Tekercs VIII	Tekercs	B-rang	50000	0	Vér Tekercs VIII: B-rang tekercs, amelyet a(z) vér ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0730	Vér Kristály VIII	Kristály	A-rang	192900	0	Vér Kristály VIII: A-rang kristály, amelyet a(z) vér ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0731	Vér Méreg VIII	Méreg	A-rang	200800	0	Vér Méreg VIII: A-rang méreg, amelyet a(z) vér ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0732	Vér Csapda VIII	Csapda	S-rang	1238700	0	Vér Csapda VIII: S-rang csapda, amelyet a(z) vér ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0733	Vér Kulcs VIII	Kulcs	D-rang	4200	0	Vér Kulcs VIII: D-rang kulcs, amelyet a(z) vér ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0734	Vér Könyv VIII	Könyv	D-rang	4600	0	Vér Könyv VIII: D-rang könyv, amelyet a(z) vér ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0735	Vér Kard IX	Fegyver	D-rang	2500	0	Vér Kard IX: D-rang fegyver, amelyet a(z) vér ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0736	Vér Páncél IX	Páncél	C-rang	12400	0	Vér Páncél IX: C-rang páncél, amelyet a(z) vér ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0737	Vér Amulett IX	Kiegészítő	C-rang	20300	0	Vér Amulett IX: C-rang kiegészítő, amelyet a(z) vér ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0738	Vér Főzet IX	Fogyóeszköz	C-rang	16300	0	Vér Főzet IX: C-rang fogyóeszköz, amelyet a(z) vér ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0739	Vér Pikkely IX	Anyag	B-rang	84200	0	Vér Pikkely IX: B-rang anyag, amelyet a(z) vér ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0740	Vér Térkép IX	Térkép	B-rang	47100	0	Vér Térkép IX: B-rang térkép, amelyet a(z) vér ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0741	Vér Kő IX	Különleges	B-rang	55000	0	Vér Kő IX: B-rang különleges, amelyet a(z) vér ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0742	Vér Szobor IX	Relikvia	A-rang	287900	0	Vér Szobor IX: A-rang relikvia, amelyet a(z) vér ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0743	Vér Gyűrű IX	Ékszer	A-rang	295800	0	Vér Gyűrű IX: A-rang ékszer, amelyet a(z) vér ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0744	Vér Tekercs IX	Tekercs	S-rang	683800	0	Vér Tekercs IX: S-rang tekercs, amelyet a(z) vér ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0745	Vér Kristály IX	Kristály	D-rang	4200	0	Vér Kristály IX: D-rang kristály, amelyet a(z) vér ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0746	Vér Méreg IX	Méreg	D-rang	4600	0	Vér Méreg IX: D-rang méreg, amelyet a(z) vér ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0747	Vér Csapda IX	Csapda	D-rang	2500	0	Vér Csapda IX: D-rang csapda, amelyet a(z) vér ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0748	Vér Kulcs IX	Kulcs	C-rang	23400	0	Vér Kulcs IX: C-rang kulcs, amelyet a(z) vér ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0749	Vér Könyv IX	Könyv	C-rang	19400	0	Vér Könyv IX: C-rang könyv, amelyet a(z) vér ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0750	Vér Kard X	Fegyver	C-rang	15300	0	Vér Kard X: C-rang fegyver, amelyet a(z) vér ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0751	Vér Páncél X	Páncél	B-rang	89200	0	Vér Páncél X: B-rang páncél, amelyet a(z) vér ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0752	Vér Amulett X	Kiegészítő	B-rang	52100	0	Vér Amulett X: B-rang kiegészítő, amelyet a(z) vér ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0753	Vér Főzet X	Fogyóeszköz	B-rang	60000	0	Vér Főzet X: B-rang fogyóeszköz, amelyet a(z) vér ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0754	Vér Pikkely X	Anyag	A-rang	203000	0	Vér Pikkely X: A-rang anyag, amelyet a(z) vér ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0755	Vér Térkép X	Térkép	A-rang	210900	0	Vér Térkép X: A-rang térkép, amelyet a(z) vér ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0756	Vér Kő X	Különleges	S-rang	778800	0	Vér Kő X: S-rang különleges, amelyet a(z) vér ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0757	Vér Szobor X	Relikvia	D-rang	4200	0	Vér Szobor X: D-rang relikvia, amelyet a(z) vér ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0758	Vér Gyűrű X	Ékszer	D-rang	4600	0	Vér Gyűrű X: D-rang ékszer, amelyet a(z) vér ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0759	Vér Tekercs X	Tekercs	D-rang	2600	0	Vér Tekercs X: D-rang tekercs, amelyet a(z) vér ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0760	Vér Kristály X	Kristály	C-rang	22500	0	Vér Kristály X: C-rang kristály, amelyet a(z) vér ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0761	Vér Méreg X	Méreg	C-rang	18400	0	Vér Méreg X: C-rang méreg, amelyet a(z) vér ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0762	Vér Csapda X	Csapda	C-rang	14300	0	Vér Csapda X: C-rang csapda, amelyet a(z) vér ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0763	Vér Kulcs X	Kulcs	B-rang	49200	0	Vér Kulcs X: B-rang kulcs, amelyet a(z) vér ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0764	Vér Könyv X	Könyv	B-rang	57100	0	Vér Könyv X: B-rang könyv, amelyet a(z) vér ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0765	Méreg Kard I	Fegyver	B-rang	65100	0	Méreg Kard I: B-rang fegyver, amelyet a(z) méreg ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0766	Méreg Páncél I	Páncél	A-rang	298000	0	Méreg Páncél I: A-rang páncél, amelyet a(z) méreg ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0767	Méreg Amulett I	Kiegészítő	A-rang	305900	0	Méreg Amulett I: A-rang kiegészítő, amelyet a(z) méreg ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0768	Méreg Főzet I	Fogyóeszköz	S-rang	873800	0	Méreg Főzet I: S-rang fogyóeszköz, amelyet a(z) méreg ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0769	Méreg Pikkely I	Anyag	D-rang	4200	0	Méreg Pikkely I: D-rang anyag, amelyet a(z) méreg ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0770	Méreg Térkép I	Térkép	D-rang	4700	0	Méreg Térkép I: D-rang térkép, amelyet a(z) méreg ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0771	Méreg Kő I	Különleges	D-rang	2600	0	Méreg Kő I: D-rang különleges, amelyet a(z) méreg ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0772	Méreg Szobor I	Relikvia	C-rang	21500	0	Méreg Szobor I: C-rang relikvia, amelyet a(z) méreg ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0773	Méreg Gyűrű I	Ékszer	C-rang	17400	0	Méreg Gyűrű I: C-rang ékszer, amelyet a(z) méreg ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0774	Méreg Tekercs I	Tekercs	C-rang	13300	0	Méreg Tekercs I: C-rang tekercs, amelyet a(z) méreg ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0775	Méreg Kristály I	Kristály	B-rang	54300	0	Méreg Kristály I: B-rang kristály, amelyet a(z) méreg ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0776	Méreg Méreg I	Méreg	B-rang	62200	0	Méreg Méreg I: B-rang méreg, amelyet a(z) méreg ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0777	Méreg Csapda I	Csapda	B-rang	70100	0	Méreg Csapda I: B-rang csapda, amelyet a(z) méreg ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0778	Méreg Kulcs I	Kulcs	A-rang	213000	0	Méreg Kulcs I: A-rang kulcs, amelyet a(z) méreg ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0779	Méreg Könyv I	Könyv	A-rang	220900	0	Méreg Könyv I: A-rang könyv, amelyet a(z) méreg ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0780	Méreg Kard II	Fegyver	S-rang	968900	0	Méreg Kard II: S-rang fegyver, amelyet a(z) méreg ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0781	Méreg Páncél II	Páncél	D-rang	4300	0	Méreg Páncél II: D-rang páncél, amelyet a(z) méreg ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0782	Méreg Amulett II	Kiegészítő	D-rang	4700	0	Méreg Amulett II: D-rang kiegészítő, amelyet a(z) méreg ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0783	Méreg Főzet II	Fogyóeszköz	D-rang	2600	0	Méreg Főzet II: D-rang fogyóeszköz, amelyet a(z) méreg ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0784	Méreg Pikkely II	Anyag	C-rang	20500	0	Méreg Pikkely II: C-rang anyag, amelyet a(z) méreg ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0785	Méreg Térkép II	Térkép	C-rang	16400	0	Méreg Térkép II: C-rang térkép, amelyet a(z) méreg ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0786	Méreg Kő II	Különleges	C-rang	12400	0	Méreg Kő II: C-rang különleges, amelyet a(z) méreg ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0787	Méreg Szobor II	Relikvia	B-rang	59300	0	Méreg Szobor II: B-rang relikvia, amelyet a(z) méreg ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0788	Méreg Gyűrű II	Ékszer	B-rang	67200	0	Méreg Gyűrű II: B-rang ékszer, amelyet a(z) méreg ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0789	Méreg Tekercs II	Tekercs	B-rang	75100	0	Méreg Tekercs II: B-rang tekercs, amelyet a(z) méreg ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0790	Méreg Kristály II	Kristály	A-rang	308000	0	Méreg Kristály II: A-rang kristály, amelyet a(z) méreg ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0791	Méreg Méreg II	Méreg	A-rang	316000	0	Méreg Méreg II: A-rang méreg, amelyet a(z) méreg ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0792	Méreg Csapda II	Csapda	S-rang	1063900	0	Méreg Csapda II: S-rang csapda, amelyet a(z) méreg ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0793	Méreg Kulcs II	Kulcs	D-rang	4300	0	Méreg Kulcs II: D-rang kulcs, amelyet a(z) méreg ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0794	Méreg Könyv II	Könyv	D-rang	4700	0	Méreg Könyv II: D-rang könyv, amelyet a(z) méreg ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0795	Méreg Kard III	Fegyver	D-rang	2600	0	Méreg Kard III: D-rang fegyver, amelyet a(z) méreg ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0796	Méreg Páncél III	Páncél	C-rang	19600	0	Méreg Páncél III: C-rang páncél, amelyet a(z) méreg ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0797	Méreg Amulett III	Kiegészítő	C-rang	15500	0	Méreg Amulett III: C-rang kiegészítő, amelyet a(z) méreg ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0798	Méreg Főzet III	Fogyóeszköz	C-rang	23400	0	Méreg Főzet III: C-rang fogyóeszköz, amelyet a(z) méreg ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0799	Méreg Pikkely III	Anyag	B-rang	64300	0	Méreg Pikkely III: B-rang anyag, amelyet a(z) méreg ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0800	Méreg Térkép III	Térkép	B-rang	72200	0	Méreg Térkép III: B-rang térkép, amelyet a(z) méreg ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0801	Méreg Kő III	Különleges	B-rang	80200	0	Méreg Kő III: B-rang különleges, amelyet a(z) méreg ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0802	Méreg Szobor III	Relikvia	A-rang	223100	0	Méreg Szobor III: A-rang relikvia, amelyet a(z) méreg ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0803	Méreg Gyűrű III	Ékszer	A-rang	231000	0	Méreg Gyűrű III: A-rang ékszer, amelyet a(z) méreg ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0804	Méreg Tekercs III	Tekercs	S-rang	1158900	0	Méreg Tekercs III: S-rang tekercs, amelyet a(z) méreg ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0805	Méreg Kristály III	Kristály	D-rang	4300	0	Méreg Kristály III: D-rang kristály, amelyet a(z) méreg ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0806	Méreg Méreg III	Méreg	D-rang	4700	0	Méreg Méreg III: D-rang méreg, amelyet a(z) méreg ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0807	Méreg Csapda III	Csapda	D-rang	2700	0	Méreg Csapda III: D-rang csapda, amelyet a(z) méreg ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0808	Méreg Kulcs III	Kulcs	C-rang	18600	0	Méreg Kulcs III: C-rang kulcs, amelyet a(z) méreg ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0809	Méreg Könyv III	Könyv	C-rang	14500	0	Méreg Könyv III: C-rang könyv, amelyet a(z) méreg ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0810	Méreg Kard IV	Fegyver	C-rang	22400	0	Méreg Kard IV: C-rang fegyver, amelyet a(z) méreg ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0811	Méreg Páncél IV	Páncél	B-rang	69300	0	Méreg Páncél IV: B-rang páncél, amelyet a(z) méreg ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0812	Méreg Amulett IV	Kiegészítő	B-rang	77300	0	Méreg Amulett IV: B-rang kiegészítő, amelyet a(z) méreg ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0813	Méreg Főzet IV	Fogyóeszköz	B-rang	85200	0	Méreg Főzet IV: B-rang fogyóeszköz, amelyet a(z) méreg ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0814	Méreg Pikkely IV	Anyag	A-rang	318100	0	Méreg Pikkely IV: A-rang anyag, amelyet a(z) méreg ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0815	Méreg Térkép IV	Térkép	A-rang	326000	0	Méreg Térkép IV: A-rang térkép, amelyet a(z) méreg ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0816	Méreg Kő IV	Különleges	S-rang	1253900	0	Méreg Kő IV: S-rang különleges, amelyet a(z) méreg ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0817	Méreg Szobor IV	Relikvia	D-rang	4400	0	Méreg Szobor IV: D-rang relikvia, amelyet a(z) méreg ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0818	Méreg Gyűrű IV	Ékszer	D-rang	4800	0	Méreg Gyűrű IV: D-rang ékszer, amelyet a(z) méreg ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0819	Méreg Tekercs IV	Tekercs	D-rang	2700	0	Méreg Tekercs IV: D-rang tekercs, amelyet a(z) méreg ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0820	Méreg Kristály IV	Kristály	C-rang	17600	0	Méreg Kristály IV: C-rang kristály, amelyet a(z) méreg ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0821	Méreg Méreg IV	Méreg	C-rang	13500	0	Méreg Méreg IV: C-rang méreg, amelyet a(z) méreg ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0822	Méreg Csapda IV	Csapda	C-rang	21400	0	Méreg Csapda IV: C-rang csapda, amelyet a(z) méreg ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0823	Méreg Kulcs IV	Kulcs	B-rang	74400	0	Méreg Kulcs IV: B-rang kulcs, amelyet a(z) méreg ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0824	Méreg Könyv IV	Könyv	B-rang	82300	0	Méreg Könyv IV: B-rang könyv, amelyet a(z) méreg ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0825	Méreg Kard V	Fegyver	B-rang	45200	0	Méreg Kard V: B-rang fegyver, amelyet a(z) méreg ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0826	Méreg Páncél V	Páncél	A-rang	233100	0	Méreg Páncél V: A-rang páncél, amelyet a(z) méreg ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0827	Méreg Amulett V	Kiegészítő	A-rang	241000	0	Méreg Amulett V: A-rang kiegészítő, amelyet a(z) méreg ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0828	Méreg Főzet V	Fogyóeszköz	S-rang	699000	0	Méreg Főzet V: S-rang fogyóeszköz, amelyet a(z) méreg ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0829	Méreg Pikkely V	Anyag	D-rang	4400	0	Méreg Pikkely V: D-rang anyag, amelyet a(z) méreg ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0830	Méreg Térkép V	Térkép	D-rang	4800	0	Méreg Térkép V: D-rang térkép, amelyet a(z) méreg ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0831	Méreg Kő V	Különleges	D-rang	2700	0	Méreg Kő V: D-rang különleges, amelyet a(z) méreg ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0832	Méreg Szobor V	Relikvia	C-rang	16600	0	Méreg Szobor V: C-rang relikvia, amelyet a(z) méreg ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0833	Méreg Gyűrű V	Ékszer	C-rang	12600	0	Méreg Gyűrű V: C-rang ékszer, amelyet a(z) méreg ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0834	Méreg Tekercs V	Tekercs	C-rang	20500	0	Méreg Tekercs V: C-rang tekercs, amelyet a(z) méreg ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0835	Méreg Kristály V	Kristály	B-rang	79400	0	Méreg Kristály V: B-rang kristály, amelyet a(z) méreg ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0836	Méreg Méreg V	Méreg	B-rang	87300	0	Méreg Méreg V: B-rang méreg, amelyet a(z) méreg ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0837	Méreg Csapda V	Csapda	B-rang	50200	0	Méreg Csapda V: B-rang csapda, amelyet a(z) méreg ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0838	Méreg Kulcs V	Kulcs	A-rang	328200	0	Méreg Kulcs V: A-rang kulcs, amelyet a(z) méreg ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0839	Méreg Könyv V	Könyv	A-rang	336100	0	Méreg Könyv V: A-rang könyv, amelyet a(z) méreg ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0840	Méreg Kard VI	Fegyver	S-rang	794000	0	Méreg Kard VI: S-rang fegyver, amelyet a(z) méreg ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0841	Méreg Páncél VI	Páncél	D-rang	4400	0	Méreg Páncél VI: D-rang páncél, amelyet a(z) méreg ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0842	Méreg Amulett VI	Kiegészítő	D-rang	4800	0	Méreg Amulett VI: D-rang kiegészítő, amelyet a(z) méreg ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0843	Méreg Főzet VI	Fogyóeszköz	D-rang	2700	0	Méreg Főzet VI: D-rang fogyóeszköz, amelyet a(z) méreg ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0844	Méreg Pikkely VI	Anyag	C-rang	15700	0	Méreg Pikkely VI: C-rang anyag, amelyet a(z) méreg ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0845	Méreg Térkép VI	Térkép	C-rang	23600	0	Méreg Térkép VI: C-rang térkép, amelyet a(z) méreg ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0846	Méreg Kő VI	Különleges	C-rang	19500	0	Méreg Kő VI: C-rang különleges, amelyet a(z) méreg ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0847	Méreg Szobor VI	Relikvia	B-rang	84400	0	Méreg Szobor VI: B-rang relikvia, amelyet a(z) méreg ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0848	Méreg Gyűrű VI	Ékszer	B-rang	47300	0	Méreg Gyűrű VI: B-rang ékszer, amelyet a(z) méreg ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0849	Méreg Tekercs VI	Tekercs	B-rang	55300	0	Méreg Tekercs VI: B-rang tekercs, amelyet a(z) méreg ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0850	Méreg Kristály VI	Kristály	A-rang	243200	0	Méreg Kristály VI: A-rang kristály, amelyet a(z) méreg ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0851	Méreg Méreg VI	Méreg	A-rang	251100	0	Méreg Méreg VI: A-rang méreg, amelyet a(z) méreg ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0852	Méreg Csapda VI	Csapda	S-rang	889000	0	Méreg Csapda VI: S-rang csapda, amelyet a(z) méreg ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0853	Méreg Kulcs VI	Kulcs	D-rang	4400	0	Méreg Kulcs VI: D-rang kulcs, amelyet a(z) méreg ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0854	Méreg Könyv VI	Könyv	D-rang	4900	0	Méreg Könyv VI: D-rang könyv, amelyet a(z) méreg ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0855	Méreg Kard VII	Fegyver	D-rang	2800	0	Méreg Kard VII: D-rang fegyver, amelyet a(z) méreg ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0856	Méreg Páncél VII	Páncél	C-rang	14700	0	Méreg Páncél VII: C-rang páncél, amelyet a(z) méreg ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0857	Méreg Amulett VII	Kiegészítő	C-rang	22600	0	Méreg Amulett VII: C-rang kiegészítő, amelyet a(z) méreg ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0858	Méreg Főzet VII	Fogyóeszköz	C-rang	18500	0	Méreg Főzet VII: C-rang fogyóeszköz, amelyet a(z) méreg ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0859	Méreg Pikkely VII	Anyag	B-rang	89500	0	Méreg Pikkely VII: B-rang anyag, amelyet a(z) méreg ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0860	Méreg Térkép VII	Térkép	B-rang	52400	0	Méreg Térkép VII: B-rang térkép, amelyet a(z) méreg ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0861	Méreg Kő VII	Különleges	B-rang	60300	0	Méreg Kő VII: B-rang különleges, amelyet a(z) méreg ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0862	Méreg Szobor VII	Relikvia	A-rang	338200	0	Méreg Szobor VII: A-rang relikvia, amelyet a(z) méreg ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0863	Méreg Gyűrű VII	Ékszer	A-rang	346100	0	Méreg Gyűrű VII: A-rang ékszer, amelyet a(z) méreg ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0864	Méreg Tekercs VII	Tekercs	S-rang	984000	0	Méreg Tekercs VII: S-rang tekercs, amelyet a(z) méreg ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0865	Méreg Kristály VII	Kristály	D-rang	4500	0	Méreg Kristály VII: D-rang kristály, amelyet a(z) méreg ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0866	Méreg Méreg VII	Méreg	D-rang	4900	0	Méreg Méreg VII: D-rang méreg, amelyet a(z) méreg ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0867	Méreg Csapda VII	Csapda	D-rang	2800	0	Méreg Csapda VII: D-rang csapda, amelyet a(z) méreg ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0868	Méreg Kulcs VII	Kulcs	C-rang	13700	0	Méreg Kulcs VII: C-rang kulcs, amelyet a(z) méreg ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0869	Méreg Könyv VII	Könyv	C-rang	21600	0	Méreg Könyv VII: C-rang könyv, amelyet a(z) méreg ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0870	Méreg Kard VIII	Fegyver	C-rang	17600	0	Méreg Kard VIII: C-rang fegyver, amelyet a(z) méreg ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0871	Méreg Páncél VIII	Páncél	B-rang	49500	0	Méreg Páncél VIII: B-rang páncél, amelyet a(z) méreg ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0872	Méreg Amulett VIII	Kiegészítő	B-rang	57400	0	Méreg Amulett VIII: B-rang kiegészítő, amelyet a(z) méreg ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0873	Méreg Főzet VIII	Fogyóeszköz	B-rang	65300	0	Méreg Főzet VIII: B-rang fogyóeszköz, amelyet a(z) méreg ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0874	Méreg Pikkely VIII	Anyag	A-rang	253200	0	Méreg Pikkely VIII: A-rang anyag, amelyet a(z) méreg ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0875	Méreg Térkép VIII	Térkép	A-rang	261200	0	Méreg Térkép VIII: A-rang térkép, amelyet a(z) méreg ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0876	Méreg Kő VIII	Különleges	S-rang	1079100	0	Méreg Kő VIII: S-rang különleges, amelyet a(z) méreg ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0877	Méreg Szobor VIII	Relikvia	D-rang	4500	0	Méreg Szobor VIII: D-rang relikvia, amelyet a(z) méreg ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0878	Méreg Gyűrű VIII	Ékszer	D-rang	4900	0	Méreg Gyűrű VIII: D-rang ékszer, amelyet a(z) méreg ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0879	Méreg Tekercs VIII	Tekercs	D-rang	2800	0	Méreg Tekercs VIII: D-rang tekercs, amelyet a(z) méreg ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0880	Méreg Kristály VIII	Kristály	C-rang	12800	0	Méreg Kristály VIII: C-rang kristály, amelyet a(z) méreg ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0881	Méreg Méreg VIII	Méreg	C-rang	20700	0	Méreg Méreg VIII: C-rang méreg, amelyet a(z) méreg ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0882	Méreg Csapda VIII	Csapda	C-rang	16600	0	Méreg Csapda VIII: C-rang csapda, amelyet a(z) méreg ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0883	Méreg Kulcs VIII	Kulcs	B-rang	54500	0	Méreg Kulcs VIII: B-rang kulcs, amelyet a(z) méreg ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0884	Méreg Könyv VIII	Könyv	B-rang	62400	0	Méreg Könyv VIII: B-rang könyv, amelyet a(z) méreg ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0885	Méreg Kard IX	Fegyver	B-rang	70300	0	Méreg Kard IX: B-rang fegyver, amelyet a(z) méreg ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0886	Méreg Páncél IX	Páncél	A-rang	348300	0	Méreg Páncél IX: A-rang páncél, amelyet a(z) méreg ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0887	Méreg Amulett IX	Kiegészítő	A-rang	356200	0	Méreg Amulett IX: A-rang kiegészítő, amelyet a(z) méreg ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0888	Méreg Főzet IX	Fogyóeszköz	S-rang	1174100	0	Méreg Főzet IX: S-rang fogyóeszköz, amelyet a(z) méreg ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0889	Méreg Pikkely IX	Anyag	D-rang	4500	0	Méreg Pikkely IX: D-rang anyag, amelyet a(z) méreg ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0890	Méreg Térkép IX	Térkép	D-rang	4900	0	Méreg Térkép IX: D-rang térkép, amelyet a(z) méreg ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0891	Méreg Kő IX	Különleges	D-rang	2900	0	Méreg Kő IX: D-rang különleges, amelyet a(z) méreg ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0892	Méreg Szobor IX	Relikvia	C-rang	23800	0	Méreg Szobor IX: C-rang relikvia, amelyet a(z) méreg ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0893	Méreg Gyűrű IX	Ékszer	C-rang	19700	0	Méreg Gyűrű IX: C-rang ékszer, amelyet a(z) méreg ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0894	Méreg Tekercs IX	Tekercs	C-rang	15600	0	Méreg Tekercs IX: C-rang tekercs, amelyet a(z) méreg ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0895	Méreg Kristály IX	Kristály	B-rang	59500	0	Méreg Kristály IX: B-rang kristály, amelyet a(z) méreg ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0896	Méreg Méreg IX	Méreg	B-rang	67500	0	Méreg Méreg IX: B-rang méreg, amelyet a(z) méreg ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0897	Méreg Csapda IX	Csapda	B-rang	75400	0	Méreg Csapda IX: B-rang csapda, amelyet a(z) méreg ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0898	Méreg Kulcs IX	Kulcs	A-rang	263300	0	Méreg Kulcs IX: A-rang kulcs, amelyet a(z) méreg ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0899	Méreg Könyv IX	Könyv	A-rang	271200	0	Méreg Könyv IX: A-rang könyv, amelyet a(z) méreg ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0900	Méreg Kard X	Fegyver	S-rang	1269100	0	Méreg Kard X: S-rang fegyver, amelyet a(z) méreg ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0901	Méreg Páncél X	Páncél	D-rang	4600	0	Méreg Páncél X: D-rang páncél, amelyet a(z) méreg ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0902	Méreg Amulett X	Kiegészítő	D-rang	2500	0	Méreg Amulett X: D-rang kiegészítő, amelyet a(z) méreg ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0903	Méreg Főzet X	Fogyóeszköz	D-rang	2900	0	Méreg Főzet X: D-rang fogyóeszköz, amelyet a(z) méreg ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0904	Méreg Pikkely X	Anyag	C-rang	22800	0	Méreg Pikkely X: C-rang anyag, amelyet a(z) méreg ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0905	Méreg Térkép X	Térkép	C-rang	18700	0	Méreg Térkép X: C-rang térkép, amelyet a(z) méreg ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0906	Méreg Kő X	Különleges	C-rang	14600	0	Méreg Kő X: C-rang különleges, amelyet a(z) méreg ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0907	Méreg Szobor X	Relikvia	B-rang	64600	0	Méreg Szobor X: B-rang relikvia, amelyet a(z) méreg ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0908	Méreg Gyűrű X	Ékszer	B-rang	72500	0	Méreg Gyűrű X: B-rang ékszer, amelyet a(z) méreg ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0909	Méreg Tekercs X	Tekercs	B-rang	80400	0	Méreg Tekercs X: B-rang tekercs, amelyet a(z) méreg ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0910	Méreg Kristály X	Kristály	A-rang	358300	0	Méreg Kristály X: A-rang kristály, amelyet a(z) méreg ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0911	Méreg Méreg X	Méreg	A-rang	186200	0	Méreg Méreg X: A-rang méreg, amelyet a(z) méreg ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0912	Méreg Csapda X	Csapda	S-rang	714200	0	Méreg Csapda X: S-rang csapda, amelyet a(z) méreg ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0913	Méreg Kulcs X	Kulcs	D-rang	4600	0	Méreg Kulcs X: D-rang kulcs, amelyet a(z) méreg ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0914	Méreg Könyv X	Könyv	D-rang	2500	0	Méreg Könyv X: D-rang könyv, amelyet a(z) méreg ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0915	Fény Kard I	Fegyver	D-rang	2900	0	Fény Kard I: D-rang fegyver, amelyet a(z) fény ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0916	Fény Páncél I	Páncél	C-rang	21800	0	Fény Páncél I: C-rang páncél, amelyet a(z) fény ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0917	Fény Amulett I	Kiegészítő	C-rang	17800	0	Fény Amulett I: C-rang kiegészítő, amelyet a(z) fény ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0918	Fény Főzet I	Fogyóeszköz	C-rang	13700	0	Fény Főzet I: C-rang fogyóeszköz, amelyet a(z) fény ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0919	Fény Pikkely I	Anyag	B-rang	69600	0	Fény Pikkely I: B-rang anyag, amelyet a(z) fény ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0920	Fény Térkép I	Térkép	B-rang	77500	0	Fény Térkép I: B-rang térkép, amelyet a(z) fény ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0921	Fény Kő I	Különleges	B-rang	85400	0	Fény Kő I: B-rang különleges, amelyet a(z) fény ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0922	Fény Szobor I	Relikvia	A-rang	273300	0	Fény Szobor I: A-rang relikvia, amelyet a(z) fény ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0923	Fény Gyűrű I	Ékszer	A-rang	281300	0	Fény Gyűrű I: A-rang ékszer, amelyet a(z) fény ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0924	Fény Tekercs I	Tekercs	S-rang	809200	0	Fény Tekercs I: S-rang tekercs, amelyet a(z) fény ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0925	Fény Kristály I	Kristály	D-rang	4600	0	Fény Kristály I: D-rang kristály, amelyet a(z) fény ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0926	Fény Méreg I	Méreg	D-rang	2500	0	Fény Méreg I: D-rang méreg, amelyet a(z) fény ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0927	Fény Csapda I	Csapda	D-rang	2900	0	Fény Csapda I: D-rang csapda, amelyet a(z) fény ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0928	Fény Kulcs I	Kulcs	C-rang	20900	0	Fény Kulcs I: C-rang kulcs, amelyet a(z) fény ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0929	Fény Könyv I	Könyv	C-rang	16800	0	Fény Könyv I: C-rang könyv, amelyet a(z) fény ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0930	Fény Kard II	Fegyver	C-rang	12700	0	Fény Kard II: C-rang fegyver, amelyet a(z) fény ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0931	Fény Páncél II	Páncél	B-rang	74600	0	Fény Páncél II: B-rang páncél, amelyet a(z) fény ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0932	Fény Amulett II	Kiegészítő	B-rang	82500	0	Fény Amulett II: B-rang kiegészítő, amelyet a(z) fény ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0933	Fény Főzet II	Fogyóeszköz	B-rang	45500	0	Fény Főzet II: B-rang fogyóeszköz, amelyet a(z) fény ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0934	Fény Pikkely II	Anyag	A-rang	188400	0	Fény Pikkely II: A-rang anyag, amelyet a(z) fény ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0935	Fény Térkép II	Térkép	A-rang	196300	0	Fény Térkép II: A-rang térkép, amelyet a(z) fény ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0936	Fény Kő II	Különleges	S-rang	904200	0	Fény Kő II: S-rang különleges, amelyet a(z) fény ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0937	Fény Szobor II	Relikvia	D-rang	4600	0	Fény Szobor II: D-rang relikvia, amelyet a(z) fény ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0938	Fény Gyűrű II	Ékszer	D-rang	2600	0	Fény Gyűrű II: D-rang ékszer, amelyet a(z) fény ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0939	Fény Tekercs II	Tekercs	D-rang	3000	0	Fény Tekercs II: D-rang tekercs, amelyet a(z) fény ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-0940	Fény Kristály II	Kristály	C-rang	19900	0	Fény Kristály II: C-rang kristály, amelyet a(z) fény ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-0941	Fény Méreg II	Méreg	C-rang	15800	0	Fény Méreg II: C-rang méreg, amelyet a(z) fény ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-0942	Fény Csapda II	Csapda	C-rang	23700	0	Fény Csapda II: C-rang csapda, amelyet a(z) fény ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-0943	Fény Kulcs II	Kulcs	B-rang	79600	0	Fény Kulcs II: B-rang kulcs, amelyet a(z) fény ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0944	Fény Könyv II	Könyv	B-rang	87600	0	Fény Könyv II: B-rang könyv, amelyet a(z) fény ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-0945	Fény Kard III	Fegyver	B-rang	50500	0	Fény Kard III: B-rang fegyver, amelyet a(z) fény ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-0946	Fény Páncél III	Páncél	A-rang	283400	0	Fény Páncél III: A-rang páncél, amelyet a(z) fény ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-0947	Fény Amulett III	Kiegészítő	A-rang	291300	0	Fény Amulett III: A-rang kiegészítő, amelyet a(z) fény ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-0948	Fény Főzet III	Fogyóeszköz	S-rang	999200	0	Fény Főzet III: S-rang fogyóeszköz, amelyet a(z) fény ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-0949	Fény Pikkely III	Anyag	D-rang	4700	0	Fény Pikkely III: D-rang anyag, amelyet a(z) fény ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0950	Fény Térkép III	Térkép	D-rang	2600	0	Fény Térkép III: D-rang térkép, amelyet a(z) fény ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0951	Fény Kő III	Különleges	D-rang	3000	0	Fény Kő III: D-rang különleges, amelyet a(z) fény ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-0952	Fény Szobor III	Relikvia	C-rang	18900	0	Fény Szobor III: C-rang relikvia, amelyet a(z) fény ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-0953	Fény Gyűrű III	Ékszer	C-rang	14800	0	Fény Gyűrű III: C-rang ékszer, amelyet a(z) fény ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-0954	Fény Tekercs III	Tekercs	C-rang	22800	0	Fény Tekercs III: C-rang tekercs, amelyet a(z) fény ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-0955	Fény Kristály III	Kristály	B-rang	84700	0	Fény Kristály III: B-rang kristály, amelyet a(z) fény ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-0956	Fény Méreg III	Méreg	B-rang	47600	0	Fény Méreg III: B-rang méreg, amelyet a(z) fény ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-0957	Fény Csapda III	Csapda	B-rang	55500	0	Fény Csapda III: B-rang csapda, amelyet a(z) fény ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-0958	Fény Kulcs III	Kulcs	A-rang	198400	0	Fény Kulcs III: A-rang kulcs, amelyet a(z) fény ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0959	Fény Könyv III	Könyv	A-rang	206400	0	Fény Könyv III: A-rang könyv, amelyet a(z) fény ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-0960	Fény Kard IV	Fegyver	S-rang	1094300	0	Fény Kard IV: S-rang fegyver, amelyet a(z) fény ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-0961	Fény Páncél IV	Páncél	D-rang	4700	0	Fény Páncél IV: D-rang páncél, amelyet a(z) fény ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-0962	Fény Amulett IV	Kiegészítő	D-rang	2600	0	Fény Amulett IV: D-rang kiegészítő, amelyet a(z) fény ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-0963	Fény Főzet IV	Fogyóeszköz	D-rang	3000	0	Fény Főzet IV: D-rang fogyóeszköz, amelyet a(z) fény ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-0964	Fény Pikkely IV	Anyag	C-rang	17900	0	Fény Pikkely IV: C-rang anyag, amelyet a(z) fény ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0965	Fény Térkép IV	Térkép	C-rang	13900	0	Fény Térkép IV: C-rang térkép, amelyet a(z) fény ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0966	Fény Kő IV	Különleges	C-rang	21800	0	Fény Kő IV: C-rang különleges, amelyet a(z) fény ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-0967	Fény Szobor IV	Relikvia	B-rang	89700	0	Fény Szobor IV: B-rang relikvia, amelyet a(z) fény ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-0968	Fény Gyűrű IV	Ékszer	B-rang	52600	0	Fény Gyűrű IV: B-rang ékszer, amelyet a(z) fény ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-0969	Fény Tekercs IV	Tekercs	B-rang	60500	0	Fény Tekercs IV: B-rang tekercs, amelyet a(z) fény ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-0970	Fény Kristály IV	Kristály	A-rang	293500	0	Fény Kristály IV: A-rang kristály, amelyet a(z) fény ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-0971	Fény Méreg IV	Méreg	A-rang	301400	0	Fény Méreg IV: A-rang méreg, amelyet a(z) fény ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-0972	Fény Csapda IV	Csapda	S-rang	1189300	0	Fény Csapda IV: S-rang csapda, amelyet a(z) fény ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-0973	Fény Kulcs IV	Kulcs	D-rang	4700	0	Fény Kulcs IV: D-rang kulcs, amelyet a(z) fény ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0974	Fény Könyv IV	Könyv	D-rang	2600	0	Fény Könyv IV: D-rang könyv, amelyet a(z) fény ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-0975	Fény Kard V	Fegyver	D-rang	3100	0	Fény Kard V: D-rang fegyver, amelyet a(z) fény ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-0976	Fény Páncél V	Páncél	C-rang	17000	0	Fény Páncél V: C-rang páncél, amelyet a(z) fény ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-0977	Fény Amulett V	Kiegészítő	C-rang	12900	0	Fény Amulett V: C-rang kiegészítő, amelyet a(z) fény ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-0978	Fény Főzet V	Fogyóeszköz	C-rang	20800	0	Fény Főzet V: C-rang fogyóeszköz, amelyet a(z) fény ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-0979	Fény Pikkely V	Anyag	B-rang	49700	0	Fény Pikkely V: B-rang anyag, amelyet a(z) fény ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0980	Fény Térkép V	Térkép	B-rang	57700	0	Fény Térkép V: B-rang térkép, amelyet a(z) fény ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0981	Fény Kő V	Különleges	B-rang	65600	0	Fény Kő V: B-rang különleges, amelyet a(z) fény ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-0982	Fény Szobor V	Relikvia	A-rang	208500	0	Fény Szobor V: A-rang relikvia, amelyet a(z) fény ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-0983	Fény Gyűrű V	Ékszer	A-rang	216400	0	Fény Gyűrű V: A-rang ékszer, amelyet a(z) fény ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-0984	Fény Tekercs V	Tekercs	S-rang	1284300	0	Fény Tekercs V: S-rang tekercs, amelyet a(z) fény ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-0985	Fény Kristály V	Kristály	D-rang	4700	0	Fény Kristály V: D-rang kristály, amelyet a(z) fény ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-0986	Fény Méreg V	Méreg	D-rang	2700	0	Fény Méreg V: D-rang méreg, amelyet a(z) fény ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-0987	Fény Csapda V	Csapda	D-rang	3100	0	Fény Csapda V: D-rang csapda, amelyet a(z) fény ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-0988	Fény Kulcs V	Kulcs	C-rang	16000	0	Fény Kulcs V: C-rang kulcs, amelyet a(z) fény ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-0989	Fény Könyv V	Könyv	C-rang	23900	0	Fény Könyv V: C-rang könyv, amelyet a(z) fény ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-0990	Fény Kard VI	Fegyver	C-rang	19800	0	Fény Kard VI: C-rang fegyver, amelyet a(z) fény ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-0991	Fény Páncél VI	Páncél	B-rang	54800	0	Fény Páncél VI: B-rang páncél, amelyet a(z) fény ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-0992	Fény Amulett VI	Kiegészítő	B-rang	62700	0	Fény Amulett VI: B-rang kiegészítő, amelyet a(z) fény ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-0993	Fény Főzet VI	Fogyóeszköz	B-rang	70600	0	Fény Főzet VI: B-rang fogyóeszköz, amelyet a(z) fény ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-0994	Fény Pikkely VI	Anyag	A-rang	303500	0	Fény Pikkely VI: A-rang anyag, amelyet a(z) fény ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-0995	Fény Térkép VI	Térkép	A-rang	311400	0	Fény Térkép VI: A-rang térkép, amelyet a(z) fény ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-0996	Fény Kő VI	Különleges	S-rang	729400	0	Fény Kő VI: S-rang különleges, amelyet a(z) fény ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-0997	Fény Szobor VI	Relikvia	D-rang	4800	0	Fény Szobor VI: D-rang relikvia, amelyet a(z) fény ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-0998	Fény Gyűrű VI	Ékszer	D-rang	2700	0	Fény Gyűrű VI: D-rang ékszer, amelyet a(z) fény ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-0999	Fény Tekercs VI	Tekercs	D-rang	3100	0	Fény Tekercs VI: D-rang tekercs, amelyet a(z) fény ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-1000	Fény Kristály VI	Kristály	C-rang	15000	0	Fény Kristály VI: C-rang kristály, amelyet a(z) fény ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-1001	Fény Méreg VI	Méreg	C-rang	23000	0	Fény Méreg VI: C-rang méreg, amelyet a(z) fény ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-1002	Fény Csapda VI	Csapda	C-rang	18900	0	Fény Csapda VI: C-rang csapda, amelyet a(z) fény ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-1003	Fény Kulcs VI	Kulcs	B-rang	59800	0	Fény Kulcs VI: B-rang kulcs, amelyet a(z) fény ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-1004	Fény Könyv VI	Könyv	B-rang	67700	0	Fény Könyv VI: B-rang könyv, amelyet a(z) fény ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-1005	Fény Kard VII	Fegyver	B-rang	75600	0	Fény Kard VII: B-rang fegyver, amelyet a(z) fény ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-1006	Fény Páncél VII	Páncél	A-rang	218500	0	Fény Páncél VII: A-rang páncél, amelyet a(z) fény ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-1007	Fény Amulett VII	Kiegészítő	A-rang	226500	0	Fény Amulett VII: A-rang kiegészítő, amelyet a(z) fény ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-1008	Fény Főzet VII	Fogyóeszköz	S-rang	824400	0	Fény Főzet VII: S-rang fogyóeszköz, amelyet a(z) fény ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-1009	Fény Pikkely VII	Anyag	D-rang	4800	0	Fény Pikkely VII: D-rang anyag, amelyet a(z) fény ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-1010	Fény Térkép VII	Térkép	D-rang	2700	0	Fény Térkép VII: D-rang térkép, amelyet a(z) fény ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-1011	Fény Kő VII	Különleges	D-rang	3100	0	Fény Kő VII: D-rang különleges, amelyet a(z) fény ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-1012	Fény Szobor VII	Relikvia	C-rang	14100	0	Fény Szobor VII: C-rang relikvia, amelyet a(z) fény ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-1013	Fény Gyűrű VII	Ékszer	C-rang	22000	0	Fény Gyűrű VII: C-rang ékszer, amelyet a(z) fény ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-1014	Fény Tekercs VII	Tekercs	C-rang	17900	0	Fény Tekercs VII: C-rang tekercs, amelyet a(z) fény ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-1015	Fény Kristály VII	Kristály	B-rang	64800	0	Fény Kristály VII: B-rang kristály, amelyet a(z) fény ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-1016	Fény Méreg VII	Méreg	B-rang	72700	0	Fény Méreg VII: B-rang méreg, amelyet a(z) fény ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-1017	Fény Csapda VII	Csapda	B-rang	80700	0	Fény Csapda VII: B-rang csapda, amelyet a(z) fény ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-1018	Fény Kulcs VII	Kulcs	A-rang	313600	0	Fény Kulcs VII: A-rang kulcs, amelyet a(z) fény ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-1019	Fény Könyv VII	Könyv	A-rang	321500	0	Fény Könyv VII: A-rang könyv, amelyet a(z) fény ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-1020	Fény Kard VIII	Fegyver	S-rang	919400	0	Fény Kard VIII: S-rang fegyver, amelyet a(z) fény ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-1021	Fény Páncél VIII	Páncél	D-rang	4800	0	Fény Páncél VIII: D-rang páncél, amelyet a(z) fény ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-1022	Fény Amulett VIII	Kiegészítő	D-rang	2700	0	Fény Amulett VIII: D-rang kiegészítő, amelyet a(z) fény ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-1023	Fény Főzet VIII	Fogyóeszköz	D-rang	3200	0	Fény Főzet VIII: D-rang fogyóeszköz, amelyet a(z) fény ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-1024	Fény Pikkely VIII	Anyag	C-rang	13100	0	Fény Pikkely VIII: C-rang anyag, amelyet a(z) fény ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-1025	Fény Térkép VIII	Térkép	C-rang	21000	0	Fény Térkép VIII: C-rang térkép, amelyet a(z) fény ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-1026	Fény Kő VIII	Különleges	C-rang	16900	0	Fény Kő VIII: C-rang különleges, amelyet a(z) fény ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-1027	Fény Szobor VIII	Relikvia	B-rang	69800	0	Fény Szobor VIII: B-rang relikvia, amelyet a(z) fény ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-1028	Fény Gyűrű VIII	Ékszer	B-rang	77800	0	Fény Gyűrű VIII: B-rang ékszer, amelyet a(z) fény ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-1029	Fény Tekercs VIII	Tekercs	B-rang	85700	0	Fény Tekercs VIII: B-rang tekercs, amelyet a(z) fény ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-1030	Fény Kristály VIII	Kristály	A-rang	228600	0	Fény Kristály VIII: A-rang kristály, amelyet a(z) fény ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-1031	Fény Méreg VIII	Méreg	A-rang	236500	0	Fény Méreg VIII: A-rang méreg, amelyet a(z) fény ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-1032	Fény Csapda VIII	Csapda	S-rang	1014400	0	Fény Csapda VIII: S-rang csapda, amelyet a(z) fény ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-1033	Fény Kulcs VIII	Kulcs	D-rang	4900	0	Fény Kulcs VIII: D-rang kulcs, amelyet a(z) fény ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-1034	Fény Könyv VIII	Könyv	D-rang	2800	0	Fény Könyv VIII: D-rang könyv, amelyet a(z) fény ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-1035	Fény Kard IX	Fegyver	D-rang	3200	0	Fény Kard IX: D-rang fegyver, amelyet a(z) fény ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-1036	Fény Páncél IX	Páncél	C-rang	12100	0	Fény Páncél IX: C-rang páncél, amelyet a(z) fény ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-1037	Fény Amulett IX	Kiegészítő	C-rang	20000	0	Fény Amulett IX: C-rang kiegészítő, amelyet a(z) fény ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-1038	Fény Főzet IX	Fogyóeszköz	C-rang	16000	0	Fény Főzet IX: C-rang fogyóeszköz, amelyet a(z) fény ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-1039	Fény Pikkely IX	Anyag	B-rang	74900	0	Fény Pikkely IX: B-rang anyag, amelyet a(z) fény ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-1040	Fény Térkép IX	Térkép	B-rang	82800	0	Fény Térkép IX: B-rang térkép, amelyet a(z) fény ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-1041	Fény Kő IX	Különleges	B-rang	45700	0	Fény Kő IX: B-rang különleges, amelyet a(z) fény ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-1042	Fény Szobor IX	Relikvia	A-rang	323600	0	Fény Szobor IX: A-rang relikvia, amelyet a(z) fény ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-1043	Fény Gyűrű IX	Ékszer	A-rang	331500	0	Fény Gyűrű IX: A-rang ékszer, amelyet a(z) fény ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-1044	Fény Tekercs IX	Tekercs	S-rang	1109500	0	Fény Tekercs IX: S-rang tekercs, amelyet a(z) fény ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-1045	Fény Kristály IX	Kristály	D-rang	4900	0	Fény Kristály IX: D-rang kristály, amelyet a(z) fény ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-1046	Fény Méreg IX	Méreg	D-rang	2800	0	Fény Méreg IX: D-rang méreg, amelyet a(z) fény ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-1047	Fény Csapda IX	Csapda	D-rang	3200	0	Fény Csapda IX: D-rang csapda, amelyet a(z) fény ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-1048	Fény Kulcs IX	Kulcs	C-rang	23100	0	Fény Kulcs IX: C-rang kulcs, amelyet a(z) fény ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-1049	Fény Könyv IX	Könyv	C-rang	19100	0	Fény Könyv IX: C-rang könyv, amelyet a(z) fény ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-1050	Fény Kard X	Fegyver	C-rang	15000	0	Fény Kard X: C-rang fegyver, amelyet a(z) fény ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-1051	Fény Páncél X	Páncél	B-rang	79900	0	Fény Páncél X: B-rang páncél, amelyet a(z) fény ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125
+IT-1052	Fény Amulett X	Kiegészítő	B-rang	87800	0	Fény Amulett X: B-rang kiegészítő, amelyet a(z) fény ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +4, Ügyesség +4
+IT-1053	Fény Főzet X	Fogyóeszköz	B-rang	50700	0	Fény Főzet X: B-rang fogyóeszköz, amelyet a(z) fény ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +30% azonnal
+IT-1054	Fény Pikkely X	Anyag	A-rang	238700	0	Fény Pikkely X: A-rang anyag, amelyet a(z) fény ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-1055	Fény Térkép X	Térkép	A-rang	246600	0	Fény Térkép X: A-rang térkép, amelyet a(z) fény ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-1056	Fény Kő X	Különleges	S-rang	1204500	0	Fény Kő X: S-rang különleges, amelyet a(z) fény ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +100
+IT-1057	Fény Szobor X	Relikvia	D-rang	4900	0	Fény Szobor X: D-rang relikvia, amelyet a(z) fény ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +5, XP +15
+IT-1058	Fény Gyűrű X	Ékszer	D-rang	2800	0	Fény Gyűrű X: D-rang ékszer, amelyet a(z) fény ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +20, Intelligencia +3
+IT-1059	Fény Tekercs X	Tekercs	D-rang	3300	0	Fény Tekercs X: D-rang tekercs, amelyet a(z) fény ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +10
+IT-1060	Fény Kristály X	Kristály	C-rang	22200	0	Fény Kristály X: C-rang kristály, amelyet a(z) fény ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +36
+IT-1061	Fény Méreg X	Méreg	C-rang	18100	0	Fény Méreg X: C-rang méreg, amelyet a(z) fény ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 15 mp-ig
+IT-1062	Fény Csapda X	Csapda	C-rang	14000	0	Fény Csapda X: C-rang csapda, amelyet a(z) fény ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +24
+IT-1063	Fény Kulcs X	Kulcs	B-rang	84900	0	Fény Kulcs X: B-rang kulcs, amelyet a(z) fény ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-1064	Fény Könyv X	Könyv	B-rang	47800	0	Fény Könyv X: B-rang könyv, amelyet a(z) fény ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +100 olvasáskor
+IT-1065	Sötét Kard I	Fegyver	B-rang	55800	0	Sötét Kard I: B-rang fegyver, amelyet a(z) sötét ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +50, Kritikus esély +6%
+IT-1066	Sötét Páncél I	Páncél	A-rang	333700	0	Sötét Páncél I: A-rang páncél, amelyet a(z) sötét ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +50, Életerő +250
+IT-1067	Sötét Amulett I	Kiegészítő	A-rang	341600	0	Sötét Amulett I: A-rang kiegészítő, amelyet a(z) sötét ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +5, Ügyesség +5
+IT-1068	Sötét Főzet I	Fogyóeszköz	S-rang	1299500	0	Sötét Főzet I: S-rang fogyóeszköz, amelyet a(z) sötét ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +50% azonnal
+IT-1069	Sötét Pikkely I	Anyag	D-rang	4900	0	Sötét Pikkely I: D-rang anyag, amelyet a(z) sötét ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-1070	Sötét Térkép I	Térkép	D-rang	2900	0	Sötét Térkép I: D-rang térkép, amelyet a(z) sötét ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-1071	Sötét Kő I	Különleges	D-rang	3300	0	Sötét Kő I: D-rang különleges, amelyet a(z) sötét ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +5
+IT-1072	Sötét Szobor I	Relikvia	C-rang	21200	0	Sötét Szobor I: C-rang relikvia, amelyet a(z) sötét ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +12, XP +36
+IT-1073	Sötét Gyűrű I	Ékszer	C-rang	17100	0	Sötét Gyűrű I: C-rang ékszer, amelyet a(z) sötét ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +48, Intelligencia +4
+IT-1074	Sötét Tekercs I	Tekercs	C-rang	13000	0	Sötét Tekercs I: C-rang tekercs, amelyet a(z) sötét ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +24
+IT-1075	Sötét Kristály I	Kristály	B-rang	45000	0	Sötét Kristály I: B-rang kristály, amelyet a(z) sötét ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +75
+IT-1076	Sötét Méreg I	Méreg	B-rang	52900	0	Sötét Méreg I: B-rang méreg, amelyet a(z) sötét ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 20 mp-ig
+IT-1077	Sötét Csapda I	Csapda	B-rang	60800	0	Sötét Csapda I: B-rang csapda, amelyet a(z) sötét ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +50
+IT-1078	Sötét Kulcs I	Kulcs	A-rang	248700	0	Sötét Kulcs I: A-rang kulcs, amelyet a(z) sötét ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-1079	Sötét Könyv I	Könyv	A-rang	256600	0	Sötét Könyv I: A-rang könyv, amelyet a(z) sötét ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +200 olvasáskor
+IT-1080	Sötét Kard II	Fegyver	S-rang	744600	0	Sötét Kard II: S-rang fegyver, amelyet a(z) sötét ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +200, Kritikus esély +10%
+IT-1081	Sötét Páncél II	Páncél	D-rang	2500	0	Sötét Páncél II: D-rang páncél, amelyet a(z) sötét ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +5, Életerő +25
+IT-1082	Sötét Amulett II	Kiegészítő	D-rang	2900	0	Sötét Amulett II: D-rang kiegészítő, amelyet a(z) sötét ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +2, Ügyesség +2
+IT-1083	Sötét Főzet II	Fogyóeszköz	D-rang	3300	0	Sötét Főzet II: D-rang fogyóeszköz, amelyet a(z) sötét ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +10% azonnal
+IT-1084	Sötét Pikkely II	Anyag	C-rang	20200	0	Sötét Pikkely II: C-rang anyag, amelyet a(z) sötét ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-1085	Sötét Térkép II	Térkép	C-rang	16100	0	Sötét Térkép II: C-rang térkép, amelyet a(z) sötét ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-1086	Sötét Kő II	Különleges	C-rang	12100	0	Sötét Kő II: C-rang különleges, amelyet a(z) sötét ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +12
+IT-1087	Sötét Szobor II	Relikvia	B-rang	50000	0	Sötét Szobor II: B-rang relikvia, amelyet a(z) sötét ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +25, XP +75
+IT-1088	Sötét Gyűrű II	Ékszer	B-rang	57900	0	Sötét Gyűrű II: B-rang ékszer, amelyet a(z) sötét ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +100, Intelligencia +5
+IT-1089	Sötét Tekercs II	Tekercs	B-rang	65800	0	Sötét Tekercs II: B-rang tekercs, amelyet a(z) sötét ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +50
+IT-1090	Sötét Kristály II	Kristály	A-rang	343700	0	Sötét Kristály II: A-rang kristály, amelyet a(z) sötét ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +150
+IT-1091	Sötét Méreg II	Méreg	A-rang	351700	0	Sötét Méreg II: A-rang méreg, amelyet a(z) sötét ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 25 mp-ig
+IT-1092	Sötét Csapda II	Csapda	S-rang	839600	0	Sötét Csapda II: S-rang csapda, amelyet a(z) sötét ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +200
+IT-1093	Sötét Kulcs II	Kulcs	D-rang	2500	0	Sötét Kulcs II: D-rang kulcs, amelyet a(z) sötét ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-1094	Sötét Könyv II	Könyv	D-rang	2900	0	Sötét Könyv II: D-rang könyv, amelyet a(z) sötét ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +20 olvasáskor
+IT-1095	Sötét Kard III	Fegyver	D-rang	3300	0	Sötét Kard III: D-rang fegyver, amelyet a(z) sötét ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +10, Kritikus esély +2%
+IT-1096	Sötét Páncél III	Páncél	C-rang	19300	0	Sötét Páncél III: C-rang páncél, amelyet a(z) sötét ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +12, Életerő +60
+IT-1097	Sötét Amulett III	Kiegészítő	C-rang	15200	0	Sötét Amulett III: C-rang kiegészítő, amelyet a(z) sötét ereje hat át. Apró, de annál hasznosabb erővel ruházza fel viselőjét.	Erő +3, Ügyesség +3
+IT-1098	Sötét Főzet III	Fogyóeszköz	C-rang	23100	0	Sötét Főzet III: C-rang fogyóeszköz, amelyet a(z) sötét ereje hat át. Használatkor azonnal kifejti hatását.	Életerő +20% azonnal
+IT-1099	Sötét Pikkely III	Anyag	B-rang	55000	0	Sötét Pikkely III: B-rang anyag, amelyet a(z) sötét ereje hat át. Kovácsok és mesterek számára értékes alapanyag.	Kovácsolási alapanyag
+IT-1100	Sötét Térkép III	Térkép	B-rang	62900	0	Sötét Térkép III: B-rang térkép, amelyet a(z) sötét ereje hat át. Segít eligazodni a kapuk és romok útvesztőjében.	Útvonal felfedve
+IT-1101	Sötét Kő III	Különleges	B-rang	70900	0	Sötét Kő III: B-rang különleges, amelyet a(z) sötét ereje hat át. Ritka és szokatlan tulajdonságokkal bír.	Különleges hatás +25
+IT-1102	Sötét Szobor III	Relikvia	A-rang	258800	0	Sötét Szobor III: A-rang relikvia, amelyet a(z) sötét ereje hat át. Ősi mesterek keze munkáját dicséri.	Ősi erő +50, XP +150
+IT-1103	Sötét Gyűrű III	Ékszer	A-rang	266700	0	Sötét Gyűrű III: A-rang ékszer, amelyet a(z) sötét ereje hat át. Finoman megmunkált darab, amely a manát és a szellemet erősíti.	Mana +200, Intelligencia +6
+IT-1104	Sötét Tekercs III	Tekercs	S-rang	934600	0	Sötét Tekercs III: S-rang tekercs, amelyet a(z) sötét ereje hat át. Olvasása új tudást és erőt ad.	Varázserő +200
+IT-1105	Sötét Kristály III	Kristály	D-rang	2500	0	Sötét Kristály III: D-rang kristály, amelyet a(z) sötét ereje hat át. A benne rejlő energia a mana áramlását segíti.	Mana +15
+IT-1106	Sötét Méreg III	Méreg	D-rang	2900	0	Sötét Méreg III: D-rang méreg, amelyet a(z) sötét ereje hat át. Óvatosan kezelendő, erős hatású szer.	Méreg sebzés 10 mp-ig
+IT-1107	Sötét Csapda III	Csapda	D-rang	3400	0	Sötét Csapda III: D-rang csapda, amelyet a(z) sötét ereje hat át. Harcban vagy védelemben egyaránt bevethető.	Csapdasebzés +10
+IT-1108	Sötét Kulcs III	Kulcs	C-rang	18300	0	Sötét Kulcs III: C-rang kulcs, amelyet a(z) sötét ereje hat át. Egy bizonyos zárat vagy kaput nyit.	Zárat nyit
+IT-1109	Sötét Könyv III	Könyv	C-rang	14200	0	Sötét Könyv III: C-rang könyv, amelyet a(z) sötét ereje hat át. Olvasása tapasztalatot és tudást ad.	XP +48 olvasáskor
+IT-1110	Sötét Kard IV	Fegyver	C-rang	22100	0	Sötét Kard IV: C-rang fegyver, amelyet a(z) sötét ereje hat át. Éles pengéje és kiegyensúlyozott markolata miatt kedvelt a vadászok körében.	Támadás +24, Kritikus esély +4%
+IT-1111	Sötét Páncél IV	Páncél	B-rang	60000	0	Sötét Páncél IV: B-rang páncél, amelyet a(z) sötét ereje hat át. Viselőjének védelmet és magabiztosságot ad a harcban.	Védelem +25, Életerő +125

@@ -10,3 +10,21 @@ GATE-09	Dupla Kapu	E-RANG	120	60	Isten szobra (S) x1; Kőszobor (D) x4	A lezárt
 GATE-10	Démon Kastély	A-RANG	45	120	Démon őr (A) x12; Gargoyle (B) x6; Démon Király (A) x1	A kastély termeiben a gyógyítóital receptje és a Démon Király vár. Ajánlott szint: 23-35.
 GATE-11	Jeju-sziget	S-RANG	-40	240	Hangya katona (A) x300; Hangya királynő (S) x1; A Hangyák Királya (S) x1	A sziget hangyabolyai ellepik a partot; a királynő és Beru uralja a fészket. Ajánlott szint: 36-50.
 GATE-12	Antares Barlangja	MONARCHA	-90	300	Antares (MONARCHA) x1; Lángwyvern (S) x6	A Pusztítás Monarchájának barlangja; a levegő is lángol. Ajánlott szint: 51+.
+GATE-13	Ködös Erdő	E-RANG	8	50	Erdei farkas (E) x5; Goblin felderítő (E) x8; Óriás pók (E) x2	Sűrű ködbe burkolt erdő, ahol a vadak lesből támadnak. Ajánlott szint: 1-4.
+GATE-14	Kristálybánya	D-RANG	30	70	Kristály őr (D) x6; Kőgólem (D) x2; Bányadenevér (E) x10	Csillogó kristályok között őrködő gólemek védik a járatokat. Ajánlott szint: 4-9.
+GATE-15	Elátkozott Temető	D-RANG	-15	60	Csontváz harcos (D) x15; Síri kísértet (D) x5	Éjjelente feltámadó holtak temetője; a kísértetek hideg érintése veszélyes. Ajánlott szint: 4-10.
+GATE-16	Mocsárvár	C-RANG	65	85	Mocsári troll (C) x8; Méregkígyó (C) x12; Lidérc (D) x4	Süppedős mocsár közepén álló omladozó vár, tele mérges lénnyel. Ajánlott szint: 10-15.
+GATE-17	Jégbarlang	C-RANG	5	75	Jégfarkas (C) x10; Jégtündér harcos (C) x6	Csontig hatoló hideg barlang; a jégtündérek nyilai halálosak. Ajánlott szint: 9-14.
+GATE-18	Homokvihar Kapu	B-RANG	-35	95	Sivatagi skorpió (B) x14; Homokdémon (B) x4	Forgó homokvihar mögött nyíló kapu; a skorpiók mérge lassít. Ajánlott szint: 16-23.
+GATE-19	Vasbánya	B-RANG	100	110	Vasőr (B) x12; Bányaszellem (C) x18	Elhagyatott vasbánya, ahol a szellemek és a páncélos őrök uralják a tárnákat. Ajánlott szint: 17-24.
+GATE-20	Vérhold Torony	A-RANG	15	130	Vérfarkas nemes (A) x6; Vámpír őr (A) x8; Denevérraj (B) x20	Vörös holdfényben úszó torony, ahol a vámpírok udvara gyűlik össze. Ajánlott szint: 24-33.
+GATE-21	Tűzvulkán	A-RANG	-55	140	Lávagólem (A) x5; Tűzmágus démon (A) x3; Magmaszellem (B) x8	Működő vulkán gyomrában nyíló kapu; a levegő perzsel és a talaj beszakad. Ajánlott szint: 25-34.
+GATE-22	Fagyos Csúcs	S-RANG	50	200	Jégóriás (S) x1; Fagyvihar szellem (A) x6; Hópárduc (A) x4	Hófödte hegycsúcs, ahol az örök fagy és a jégóriás uralkodik. Ajánlott szint: 34-46.
+GATE-23	Árnyék Labirintus	S-RANG	-70	180	Árnyék lovag (S) x2; Sötét árny (A) x10; Labirintus őr (S) x1	Folyton változó falú labirintus; az árnyak a sötétben ébrednek. Ajánlott szint: 35-47.
+GATE-24	Csillagkapu	A-RANG	140	100	Csillagőr (A) x6; Fényelem (B) x10; Csillaglény (A) x3	Már lezárt, ragyogó kapu; a csillagok ereje még sokáig ott lebeg a romok felett. Ajánlott szint: 26-36.
+GATE-25	Földmélyi Erőd	C-RANG	-5	80	Földgólem (C) x7; Kőkatona (D) x14; Agyagőr (C) x4	A föld alatt húzódó erőd, amelynek falait maguk a gólemek építették. Ajánlott szint: 10-16.
+GATE-26	Szellemhajó	D-RANG	25	55	Kalóz szellem (D) x12; Vízkísértet (D) x6	A partra vetett roncs, ahol a halott legénység még mindig őrzi a kincset. Ajánlott szint: 5-10.
+GATE-27	Sárkánytemető	S-RANG	110	160	Csontsárkány (S) x1; Sárkányfióka (A) x5; Sárkányőr (A) x4	Óriási csontvázak között nyíló kapu; a csontsárkány lehelete még halálában is pusztít. Ajánlott szint: 37-48.
+GATE-28	Ördög Kapuja	B-RANG	0	100	Ördög harcos (B) x16; Pokolkutya (B) x8; Ördög kapitány (A) x1	Most nyíló kapu; az ördögök rendszeres portyákra indulnak a másik oldalról. Ajánlott szint: 18-26.
+GATE-29	Égi Romok	A-RANG	-10	135	Égi szobor (A) x4; Fényőrző (A) x7; Szféra őr (S) x1	Lebegő romok az égen; a fényőrzők minden mozgást észlelnek. Ajánlott szint: 27-38.
+GATE-30	A Semmi Kapuja	MONARCHA	75	280	A Semmi Ura (MONARCHA) x1; Üresség szelleme (S) x4; Káosz őr (S) x2	A világ peremén tátongó kapu; belül a Semmi Ura és a káosz erői várnak. Ajánlott szint: 52+.

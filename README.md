@@ -9,13 +9,13 @@ A `sdc1/System` SCP-s Rendszer projektjének mintájára készült, anime témá
 - **Játékosok / Bounty**: új **JÁTÉKOSOK** fül a Friend / Enemy / Nemesis / Bot kategóriákkal. Minden játékoshoz tartozik rang, szint, státusz, leírás, képességek és **Bounty** érték (`₩`). A kategóriák között bal/jobb nyíllal lehet váltani, a lista kereshető és görgethető; a fejlécben a szűrt lista összesített bounty-ja, a főoldalon a kitűzött (Enemy + Nemesis) bounty látszik. Az adatok a `players.tsv` fájlból töltődnek (20 minta játékos: 6 Friend, 4 Enemy, 5 Nemesis, 5 Bot).
 - **Küldetések / Kapuk**: 12 Solo Leveling ihletésű küldetés (E-rangú kaputól a Jeju-szigeten át a végső csatáig). Teljesítésért XP és stat pont jár, az XP-ből szintlépés és további +3 pont. Szintlépésnél Rendszer-üzenet (toast) jelenik meg.
 - **Anime adatbázis (1051 bejegyzés)**: az `anime_archive.tsv` 51 kézzel írt bejegyzése (árnyak, vadászok, szörnyek, monarchák, világ elemek, 10 manga), valamint az `anime_manga_1000.txt` 1000 tételes anime + manga listája. Utóbbi három kategóriába rendezve jelenik meg: **ANIMÉK – MANGA ALAPÚ** (882), **ANIMÉK – EREDETI** (92), **ANIMÉK – EGYÉB FORRÁS** (26). Kereséssel (cím, kód, év, forrás), kategóriaszűréssel, görgethető listával és részletes adatlappal (év, státusz, manga forrás) böngészhető.
-- **Dungeonok / Kapuk (lista + élő időzítő)**: a **DUNGEON** fülön a 12 dungeon listája látható élő állapottal (**NYITVA / KÖZELGŐ / ZÁRVA**), és minden kapunál: rang, mióta van nyitva (megnyílás időpontja), mikor zár, eltelt idő, zárásig hátralévő idő, folyamatjelző sáv, valamint az ellenfelek listája rangokkal és darabszámmal. A kiválasztott dungeon szerkeszthető (**SZERKESZTÉS** / `E`): név, rang, nyitás percekben (+ már nyitva / - még nyitva lesz), időtartam és ellenfelek; mentés a `dungeons.tsv` fájlba. **ÚJRAINDÍTÁS** (`R`) és **ZÁRÁS** (`C`) gomb is van.
+- **Dungeonok / Kapuk (lista + élő időzítő)**: a **DUNGEON** fülön a 30 dungeon listája látható élő állapottal (**NYITVA / KÖZELGŐ / ZÁRVA**), és minden kapunál: rang, mióta van nyitva (megnyílás időpontja), mikor zár, eltelt idő, zárásig hátralévő idő, folyamatjelző sáv, valamint az ellenfelek listája rangokkal és darabszámmal. A kiválasztott dungeon szerkeszthető (**SZERKESZTÉS** / `E`): név, rang, nyitás percekben (+ már nyitva / - még nyitva lesz), időtartam és ellenfelek; mentés a `dungeons.tsv` fájlba. **ÚJRAINDÍTÁS** (`R`) és **ZÁRÁS** (`C`) gomb is van.
 - **Kasztok (1000 class)**: a **KASZTOK** ablak (`K` billentyű vagy az állapotlapon az `OSZTÁLY:` sorra kattintva) 1000 kasztot tartalmaz: 20 archetípus × 10 elem × 5 fokozat (Kezdő, Haladó, Mester, Nagymester, Legendás). Minden kaszthoz tartozik kód (`CL-0001`–`CL-1000`), archetípus, elem, ritkaság (KÖZÖNSÉGES / RITKA / EPIKUS / LEGENDÁS / MITIKUS), szükséges szint (1 / 3 / 5 / 8 / 12), stat bónusz és leírás. Kereséssel és archetípus-szűrővel böngészhető; a kiválasztott kaszt az `OSZTÁLY:` mezőben jelenik meg, bónuszai pedig hozzáadódnak a statokhoz és a harci értékekhez (Életerő, Mana, Támadás stb.). A szinthez nem elérhető kasztok zároltak („MÉG ZÁRT”). Az adatok a `classes.tsv` fájlból töltődnek.
 - **Barátok (add / remove friend)**: a **JÁTÉKOSOK** ablakban a kiválasztott játékosnál a **BARÁT HOZZÁADÁSA** / **BARÁT ELTÁVOLÍTÁSA** gombbal (`F` billentyű) kezelhető a barátlista. A barátok zölddel és `BARÁT` jelöléssel látszanak, a kategóriaváltóban külön **BARÁTAIM** szűrő van. A lista a `friends.txt` fájlban tárolódik.
 - **Lobbi / klán meghívás**: a **LOBBI / KLÁN** ablak (`L` billentyű, vagy a JÁTÉKOSOK ablak **LOBBI / KLÁN** gombja) klán létrehozását, játékosok meghívását és a beérkező meghívások elfogadását / elutasítását teszi lehetővé. Megadható a **klán név**, látszik a vezér, a tagok listája, a saját tagság `[TAG]` jelölése; a vezér törlése az egész klánt megszünteti. Az adatok a beépített szerveren (`/api/lobbies`, `/api/invites`) tárolódnak, és az `embedded_server_db.txt` fájlban maradnak meg.
 - **Pet / bot / farm bot / speckó feladatok**: a **PET / BOT / FARM** ablak (`P` billentyű, vagy az INVENTORY ablak **PET / BOT** gombja) petek, botok, farm botok és speckók létrehozását és feladatokkal való megbízását teszi lehetővé. Típusonként külön feladatok érhetők el (pl. Őrjárat, Kincs keresés, Piaci figyelő, XP gyűjtés, Arany farm, Tárgy farm, XP farm, Bounty vadászat, Boss farm, Klán erősítés). A feladat valós időben fut, folyamatjelző sávot mutat, majd **BESZEDÉS** gombbal (`SPACE`) a jutalom jóváíródik: arany (`₩`), tárgy a hátizsákba és/vagy XP (szintlépéssel, +3 stat ponttal). Maximum 12 pet / bot lehet.
 - **Online piac / csere (beépített web API)**: a **PIAC** ablakból az **ONLINE PIAC** gombbal vagy `O` billentyűvel nyitható meg (főoldalról szintén `O`). A HTTP REST API és a weboldal **az alkalmazásba van beépítve** (`EmbeddedServer.h`): induláskor automatikusan elindul a `8080`-as porton (ha foglalt, akkor `8081`-en stb.), és a weboldal a `http://localhost:<port>/` címen érhető el. A `SZERVER:` mezőben átírható külső szerver címe is. Saját hátizsák-tárgyat ajánlhatsz fel egy katalógusbeli tárgyért cserébe, az aktív ajánlatokat böngészheted, elfogadhatod (`ELFOGADÁS` / `Enter`), vagy törölheted a sajátodat (`TÖRLÉS` / `Delete`). A feladott tárgy a csere idejére zárolva van; elfogadáskor a vevő megkapja a felajánlott tárgyat, az eladó pedig jóváírásként kapja meg a kért tárgyat (a `KAPCSOLÓDÁS` / `FRISSÍTÉS` begyűjti). A szerver (`server/trade_server.py`) egy weboldalt is kiszolgál az aktív ajánlatokkal.
-- **Inventory és Piac / csere**: **INVENTORY** fül a hátizsákkal (tárgyak, darabszám, ritkaság, érték, leírás, hatás) és egyenleggel (`₩`). A **PIAC** fülön bal oldalon a hátizsák, jobb oldalon a piaci kínálat látható; **VÉTEL** (`V`), **ELADÁS** (`E`) és **CSERE** (`C`) műveletekkel. A csere a kiválasztott hátizsák-tárgyat cseréli a kiválasztott piaci tárgyra; ha az új tárgy drágább, a különbözetet az egyenlegből fizeti, ha olcsóbb, visszatéríti. Az adatok az `items.tsv` fájlból töltődnek (14 tárgy).
+- **Inventory és Piac / csere**: **INVENTORY** fül a hátizsákkal (tárgyak, darabszám, ritkaság, érték, leírás, hatás) és egyenleggel (`₩`). A **PIAC** fülön bal oldalon a hátizsák, jobb oldalon a piaci kínálat látható; **VÉTEL** (`V`), **ELADÁS** (`E`) és **CSERE** (`C`) műveletekkel. A csere a kiválasztott hátizsák-tárgyat cseréli a kiválasztott piaci tárgyra; ha az új tárgy drágább, a különbözetet az egyenlegből fizeti, ha olcsóbb, visszatéríti. Az adatok az `items.tsv` fájlból töltődnek (1111 tárgy).
 - **Képernyő mód**: ablakos 1200×900, Full HD 1920×1080, teljes képernyő (F11), szabad átméretezés.
 - Virtuális 800×600-as UI 2× rendereléssel, élesített DejaVuSans betűtípusokkal (magyar karakterekkel).
 
@@ -94,8 +94,8 @@ Első indításkor, ha a `users.tsv` nem létezik, a program automatikusan létr
 | `users.tsv` | Felhasználók (`felhasználónév<TAB>jelszó-hash`) |
 | `anime_manga_1000.txt` | 1000 tételes anime + manga lista (az eredeti `/home/mart/anime_manga_1000.txt` másolata) |
 | `gate.scr` | Régi kapu térkép script (legacy) |
-| `dungeons.tsv` | Dungeonok / kapuk (7 oszlop: kód, név, rang, nyitás percekben, időtartam perc, ellenfelek, leírás) |
-| `items.tsv` | Tárgyak és piac (8 oszlop: kód, név, típus, ritkaság, ár, darab, leírás, hatás) |
+| `dungeons.tsv` | Dungeonok / kapuk (7 oszlop, 30 kapu: kód, név, rang, nyitás percekben, időtartam perc, ellenfelek, leírás) |
+| `items.tsv` | Tárgyak és piac (8 oszlop, 1111 tárgy: kód, név, típus, ritkaság, ár, darab, leírás, hatás) |
 | `classes.tsv` | 1000 kaszt (12 oszlop: kód, név, archetípus, elem, ritkaság, szint, 5 stat bónusz, leírás) |
 | `DejaVuSans*.ttf` | Betűtípusok |
 | `Makefile` | Build, futtatás, selftest |
@@ -147,7 +147,7 @@ A részletes adatlap ezeknél `ÉV:` és `[FORRÁS]` mezőket mutat. Ha frissít
 
 ## Dungeonok / kapuk (`dungeons.tsv`)
 
-A `dungeons.tsv` sorai tabulátorral elválasztott 7 mezőt tartalmaznak:
+A `dungeons.tsv` 30 dungeon / kapu variánst tartalmaz, soronként tabulátorral elválasztott 7 mezővel:
 
 ```
 kód<TAB>név<TAB>rang<TAB>nyitás_perccel_ezelőtt<TAB>időtartam_perc<TAB>ellenfelek<TAB>leírás
@@ -160,7 +160,7 @@ kód<TAB>név<TAB>rang<TAB>nyitás_perccel_ezelőtt<TAB>időtartam_perc<TAB>elle
 
 ## Inventory és piac (`items.tsv`)
 
-Az `items.tsv` sorai 8 mezőt tartalmaznak:
+Az `items.tsv` 1111 tárgyat tartalmaz, soronként 8 mezővel:
 
 ```
 kód<TAB>név<TAB>típus<TAB>ritkaság<TAB>ár<TAB>darab<TAB>leírás<TAB>hatás

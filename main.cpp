@@ -68,10 +68,11 @@ static int RunSelfTest() {
 
     bool dungeonsOk = state.LoadDungeons("dungeons.tsv");
     std::cout << "Dungeonok: " << state.dungeons.size() << "\n";
-    dungeonsOk = dungeonsOk && state.dungeons.size() >= 12;
+    dungeonsOk = dungeonsOk && state.dungeons.size() >= 30;
 
     bool itemsOk = state.LoadItems("items.tsv");
     std::cout << "Tárgyak: " << state.items.size() << " | egyenleg: " << state.gold << "\n";
+    itemsOk = itemsOk && state.items.size() >= 1111;
     if (itemsOk) {
         int startGold = state.gold;
         std::string msg;
