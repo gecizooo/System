@@ -3,6 +3,7 @@
 #include "AnimeData.h"
 #include "DungeonScript.h"
 #include "Auth.h"
+#include "TradeClient.h"
 #include <string>
 #include <sstream>
 #include <fstream>
@@ -12,8 +13,24 @@
 #include <ctime>
 
 struct AnimeUI {
-    enum class Window { None, Players, Quests, Database, Dungeons, Inventory, Market, Classes, Display };
+    enum class Window { None, Players, Quests, Database, Dungeons, Inventory, Market, Online, Classes, Display };
     Window activeWindow = Window::None;
+
+    // Online piac / csere
+    std::string onlineServer = "http://127.0.0.1:8080";
+    bool onlineUrlFocused = false;
+    bool onlineConnected = false;
+    std::string onlineStatusText = "NINCS KAPCSOLAT";
+    int onlineFocus = 0; // 0 = hátizsák, 1 = kívánt tárgy, 2 = ajánlatok
+    int onlineSelectedInv = 0;
+    int onlineScrollInv = 0;
+    int onlineSelectedWant = 0;
+    int onlineScrollWant = 0;
+    int onlineSelectedListing = 0;
+    int onlineScrollListing = 0;
+    std::vector<TradeListing> onlineListings;
+    std::string onlineMessage;
+    bool onlineMessageGood = true;
 
     // Kasztok ablak
     int selectedClassEntry = 0;
@@ -165,6 +182,12 @@ struct AnimeUI {
         loginMessage.clear();
         loginMessageGood = false;
         dungeonEditing = false;
+        onlineUrlFocused = false;
+        onlineConnected = false;
+        onlineStatusText = "NINCS KAPCSOLAT";
+        onlineListings.clear();
+        onlineMessage.clear();
+        onlineFocus = 0;
         toastTimer = 0.0f;
         activeWindow = Window::None;
         searchFocused = false;
@@ -231,6 +254,7 @@ struct AnimeUI {
         return activeWindow == Window::Dungeons
             || activeWindow == Window::Market
             || activeWindow == Window::Inventory
+            || activeWindow == Window::Online
             || activeWindow == Window::Classes
             || (activeWindow == Window::Database && searchFocused)
             || (activeWindow == Window::Players && playerSearchFocused);
@@ -274,6 +298,7 @@ struct AnimeUI {
         virtualCamera.zoom = (float)RENDER_SCALE;
 
         InitDungeon();
+        LoadServerConfig();
     }
 
     ~AnimeUI() {
@@ -370,8 +395,24 @@ struct AnimeUI {
     static Rectangle MarketLeftListRect()  { return Rectangle{42, 104, 350, 364}; }
     static Rectangle MarketRightListRect() { return Rectangle{408, 104, 350, 364}; }
     static Rectangle MarketSellRect()      { return Rectangle{42, 490, 140, 30}; }
-    static Rectangle MarketTradeRect()     { return Rectangle{226, 490, 200, 30}; }
-    static Rectangle MarketBuyRect()       { return Rectangle{618, 490, 140, 30}; }
+    static Rectangle MarketTradeRect()     { return Rectangle{190, 490, 190, 30}; }
+    static Rectangle MarketBuyRect()       { return Rectangle{388, 490, 140, 30}; }
+    static Rectangle MarketOnlineRect()    { return Rectangle{534, 490, 224, 30}; }
+
+    // Online piac / csere
+    static constexpr int OnlineTopRowHeight = 24;
+    static constexpr int OnlineTopVisibleRows = 7;
+    static constexpr int OnlineListingRowHeight = 32;
+    static constexpr int OnlineListingVisibleRows = 3;
+    static Rectangle OnlineUrlRect()       { return Rectangle{118, 80, 340, 28}; }
+    static Rectangle OnlineConnectRect()   { return Rectangle{466, 80, 142, 28}; }
+    static Rectangle OnlineRefreshRect()   { return Rectangle{614, 80, 98, 28}; }
+    static Rectangle OnlineInvListRect()   { return Rectangle{42, 146, 350, 170}; }
+    static Rectangle OnlineWantListRect()  { return Rectangle{408, 146, 350, 170}; }
+    static Rectangle OnlineOfferRect()     { return Rectangle{42, 324, 190, 28}; }
+    static Rectangle OnlineListingsRect()  { return Rectangle{42, 380, 716, 96}; }
+    static Rectangle OnlineAcceptRect()    { return Rectangle{42, 500, 150, 30}; }
+    static Rectangle OnlineCancelRect()    { return Rectangle{200, 500, 120, 30}; }
 
     static Rectangle DungeonPanelRect()  { return Rectangle{40, 100, 720, 440}; }
     static Rectangle DungeonEditorRect() { return Rectangle{462, 184, 280, 270}; }
@@ -1049,6 +1090,251 @@ struct AnimeUI {
         ClampMarketSelection(state);
     }
 
+    // --------------------------------------------------- Online piac logika
+    void LoadServerConfig() {
+        std::string s = SystemState::TrimCopy(ReadTextFile("server_url.txt"));
+        if (s.empty()) s = SystemState::TrimCopy(ReadTextFile("server.txt"));
+        if (!s.empty()) onlineServer = s;
+    }
+
+    void SaveServerConfig() {
+        WriteTextFile("server_url.txt", onlineServer + "\n");
+    }
+
+    static int FindItemByCode(const SystemState& state, const std::string& code) {
+        for (int i = 0; i < (int)state.items.size(); i++) {
+            if (state.items[i].code == code) return i;
+        }
+        return -1;
+    }
+
+    void ClampOnlineSelections(const SystemState& state) {
+        auto inv = InventoryIndices(state);
+        int invN = (int)inv.size();
+        if (invN <= 0) {
+            onlineSelectedInv = 0;
+            onlineScrollInv = 0;
+        } else {
+            onlineSelectedInv = std::max(0, std::min(onlineSelectedInv, invN - 1));
+            int maxScroll = std::max(0, invN - OnlineTopVisibleRows);
+            onlineScrollInv = std::max(0, std::min(onlineScrollInv, maxScroll));
+            if (onlineSelectedInv < onlineScrollInv) onlineScrollInv = onlineSelectedInv;
+            if (onlineSelectedInv >= onlineScrollInv + OnlineTopVisibleRows)
+                onlineScrollInv = onlineSelectedInv - OnlineTopVisibleRows + 1;
+            onlineScrollInv = std::max(0, std::min(onlineScrollInv, maxScroll));
+        }
+        int wantN = (int)state.items.size();
+        if (wantN <= 0) {
+            onlineSelectedWant = 0;
+            onlineScrollWant = 0;
+        } else {
+            onlineSelectedWant = std::max(0, std::min(onlineSelectedWant, wantN - 1));
+            int maxScroll = std::max(0, wantN - OnlineTopVisibleRows);
+            onlineScrollWant = std::max(0, std::min(onlineScrollWant, maxScroll));
+            if (onlineSelectedWant < onlineScrollWant) onlineScrollWant = onlineSelectedWant;
+            if (onlineSelectedWant >= onlineScrollWant + OnlineTopVisibleRows)
+                onlineScrollWant = onlineSelectedWant - OnlineTopVisibleRows + 1;
+            onlineScrollWant = std::max(0, std::min(onlineScrollWant, maxScroll));
+        }
+        int listN = (int)onlineListings.size();
+        if (listN <= 0) {
+            onlineSelectedListing = 0;
+            onlineScrollListing = 0;
+        } else {
+            onlineSelectedListing = std::max(0, std::min(onlineSelectedListing, listN - 1));
+            int maxScroll = std::max(0, listN - OnlineListingVisibleRows);
+            onlineScrollListing = std::max(0, std::min(onlineScrollListing, maxScroll));
+            if (onlineSelectedListing < onlineScrollListing) onlineScrollListing = onlineSelectedListing;
+            if (onlineSelectedListing >= onlineScrollListing + OnlineListingVisibleRows)
+                onlineScrollListing = onlineSelectedListing - OnlineListingVisibleRows + 1;
+            onlineScrollListing = std::max(0, std::min(onlineScrollListing, maxScroll));
+        }
+    }
+
+    void OnlineSelectInv(const SystemState& state, int index) {
+        auto inv = InventoryIndices(state);
+        if (inv.empty()) return;
+        onlineSelectedInv = std::max(0, std::min(index, (int)inv.size() - 1));
+        ClampOnlineSelections(state);
+    }
+
+    void OnlineSelectWant(const SystemState& state, int index) {
+        if (state.items.empty()) return;
+        onlineSelectedWant = std::max(0, std::min(index, (int)state.items.size() - 1));
+        ClampOnlineSelections(state);
+    }
+
+    void OnlineSelectListing(const SystemState& state, int index) {
+        if (onlineListings.empty()) return;
+        onlineSelectedListing = std::max(0, std::min(index, (int)onlineListings.size() - 1));
+        ClampOnlineSelections(state);
+    }
+
+    void OpenOnline(SystemState& state) {
+        activeWindow = Window::Online;
+        onlineUrlFocused = false;
+        onlineFocus = 0;
+        onlineMessage.clear();
+        ClampOnlineSelections(state);
+    }
+
+    void OnlineFetch(SystemState& state) {
+        onlineServer = SystemState::TrimCopy(onlineServer);
+        SaveServerConfig();
+        std::string msg;
+        std::vector<TradeListing> fresh;
+        bool ok = TradeFetchListings(onlineServer, fresh, msg);
+        if (!ok) {
+            onlineConnected = false;
+            onlineStatusText = "NINCS KAPCSOLAT";
+            onlineMessage = msg;
+            onlineMessageGood = false;
+            return;
+        }
+
+        onlineListings = std::move(fresh);
+        onlineConnected = true;
+
+        std::string collectedInfo;
+        std::string user = loginUser.empty() ? "jatekos" : loginUser;
+        std::vector<TradeClaim> claims;
+        std::string claimMsg;
+        if (TradeCollectClaims(onlineServer, user, claims, claimMsg)) {
+            for (const auto& c : claims) {
+                int idx = FindItemByCode(state, c.itemCode);
+                if (idx >= 0) {
+                    state.items[idx].quantity += c.qty;
+                    if (!collectedInfo.empty()) collectedInfo += ", ";
+                    collectedInfo += "+" + std::to_string(c.qty) + " " +
+                                     (c.itemName.empty() ? state.items[idx].name : c.itemName);
+                }
+            }
+        }
+
+        onlineStatusText = "KAPCSOLATBAN · " + std::to_string(onlineListings.size()) + " aktív ajánlat";
+        onlineMessage = "SZERVER ELÉRVE";
+        if (!collectedInfo.empty()) onlineMessage += " · JÓVÁÍRÁS: " + collectedInfo;
+        onlineMessageGood = true;
+        ClampOnlineSelections(state);
+    }
+
+    void OnlineOffer(SystemState& state) {
+        if (onlineServer.empty()) {
+            onlineMessage = "NINCS MEGADVA SZERVER URL!";
+            onlineMessageGood = false;
+            return;
+        }
+        auto inv = InventoryIndices(state);
+        if (inv.empty() || onlineSelectedInv < 0 || onlineSelectedInv >= (int)inv.size()) {
+            onlineMessage = "NINCS FELAJÁNLHATÓ TÁRGY A HÁTIZSÁKBAN!";
+            onlineMessageGood = false;
+            return;
+        }
+        if (state.items.empty()) return;
+        int haveIdx = inv[std::max(0, std::min(onlineSelectedInv, (int)inv.size() - 1))];
+        int wantIdx = std::max(0, std::min(onlineSelectedWant, (int)state.items.size() - 1));
+        if (haveIdx == wantIdx) {
+            onlineMessage = "UGYANAZT A TÁRGYAT NEM AJÁNLHATOD FEL!";
+            onlineMessageGood = false;
+            return;
+        }
+        std::string user = loginUser.empty() ? "jatekos" : loginUser;
+        TradeListing created;
+        std::string msg;
+        bool ok = TradeCreateListing(onlineServer, user, state.items[haveIdx].code, 1,
+                                     state.items[wantIdx].code, 1, created, msg);
+        if (!ok) {
+            onlineMessage = msg;
+            onlineMessageGood = false;
+            return;
+        }
+        state.items[haveIdx].quantity--; // a felajánlott tárgy a csere idejére zárolva
+        onlineListings.push_back(created);
+        onlineConnected = true;
+        onlineSelectedListing = (int)onlineListings.size() - 1;
+        onlineFocus = 2;
+        onlineStatusText = "KAPCSOLATBAN · " + std::to_string(onlineListings.size()) + " aktív ajánlat";
+        onlineMessage = "AJÁNLAT FELADVA #" + std::to_string(created.id) + ": " +
+                        created.haveName + " -> " + created.wantName + " (tárgy zárolva)";
+        onlineMessageGood = true;
+        ClampOnlineSelections(state);
+    }
+
+    void OnlineAccept(SystemState& state) {
+        if (onlineListings.empty() || onlineSelectedListing < 0 ||
+            onlineSelectedListing >= (int)onlineListings.size()) {
+            onlineMessage = "NINCS KIVÁLASZTOTT AJÁNLAT!";
+            onlineMessageGood = false;
+            return;
+        }
+        const TradeListing listing = onlineListings[onlineSelectedListing];
+        std::string user = loginUser.empty() ? "jatekos" : loginUser;
+        if (listing.seller == user) {
+            onlineMessage = "A SAJÁT AJÁNLATODAT NEM FOGADHATOD EL!";
+            onlineMessageGood = false;
+            return;
+        }
+        int wantIdx = FindItemByCode(state, listing.wantCode);
+        int haveIdx = FindItemByCode(state, listing.haveCode);
+        if (wantIdx < 0 || haveIdx < 0) {
+            onlineMessage = "ISMERETLEN TÁRGY AZ AJÁNLATBAN!";
+            onlineMessageGood = false;
+            return;
+        }
+        if (state.items[wantIdx].quantity < listing.wantQty) {
+            onlineMessage = "NINCS ELÉG TÁRGYAD: " + state.items[wantIdx].name + " x" +
+                            std::to_string(listing.wantQty) + " KELL!";
+            onlineMessageGood = false;
+            return;
+        }
+        TradeListing accepted;
+        std::string msg;
+        bool ok = TradeAcceptListing(onlineServer, listing.id, user, accepted, msg);
+        if (!ok) {
+            onlineMessage = msg;
+            onlineMessageGood = false;
+            return;
+        }
+        state.items[wantIdx].quantity -= listing.wantQty;
+        state.items[haveIdx].quantity += listing.haveQty;
+        onlineListings.erase(onlineListings.begin() + onlineSelectedListing);
+        onlineMessage = "SIKERES CSERE #" + std::to_string(listing.id) + ": -" +
+                        std::to_string(listing.wantQty) + " " + listing.wantName + "  +" +
+                        std::to_string(listing.haveQty) + " " + listing.haveName;
+        onlineMessageGood = true;
+        onlineStatusText = "KAPCSOLATBAN · " + std::to_string(onlineListings.size()) + " aktív ajánlat";
+        ClampOnlineSelections(state);
+    }
+
+    void OnlineCancel(SystemState& state) {
+        if (onlineListings.empty() || onlineSelectedListing < 0 ||
+            onlineSelectedListing >= (int)onlineListings.size()) {
+            onlineMessage = "NINCS KIVÁLASZTOTT AJÁNLAT!";
+            onlineMessageGood = false;
+            return;
+        }
+        const TradeListing listing = onlineListings[onlineSelectedListing];
+        std::string user = loginUser.empty() ? "jatekos" : loginUser;
+        if (listing.seller != user) {
+            onlineMessage = "CSAK A SAJÁT AJÁNLATODAT TÖRÖLHETED!";
+            onlineMessageGood = false;
+            return;
+        }
+        std::string msg;
+        if (!TradeCancelListing(onlineServer, listing.id, user, msg)) {
+            onlineMessage = msg;
+            onlineMessageGood = false;
+            return;
+        }
+        int haveIdx = FindItemByCode(state, listing.haveCode);
+        if (haveIdx >= 0) state.items[haveIdx].quantity += listing.haveQty; // zárolt tárgy visszaadása
+        onlineListings.erase(onlineListings.begin() + onlineSelectedListing);
+        onlineMessage = "AJÁNLAT TÖRÖLVE #" + std::to_string(listing.id) + " (tárgy visszakapva)";
+        onlineMessageGood = true;
+        onlineStatusText = "KAPCSOLATBAN · " + std::to_string(onlineListings.size()) + " aktív ajánlat";
+        ClampOnlineSelections(state);
+    }
+
     // ----------------------------------------------------------- Update input
     void Update(SystemState& state, UserStore& users) {
         if (toastTimer > 0.0f) {
@@ -1098,6 +1384,9 @@ struct AnimeUI {
             activeWindow = Window::Classes;
             EnsureClassCategories(state);
         }
+        if (activeWindow == Window::None && IsKeyPressed(KEY_O)) {
+            OpenOnline(state);
+        }
 
         if (activeWindow == Window::Dungeons) {
             if (dungeonEditing) {
@@ -1135,6 +1424,10 @@ struct AnimeUI {
                 ClampInventorySelection(state);
             }
         } else if (activeWindow == Window::Market) {
+            if (IsKeyPressed(KEY_O)) {
+                OpenOnline(state);
+                return;
+            }
             if (IsKeyPressed(KEY_TAB)) marketSide = 1 - marketSide;
             auto inv = InventoryIndices(state);
             if (IsKeyPressed(KEY_UP)) {
@@ -1174,6 +1467,71 @@ struct AnimeUI {
                     int maxScroll = std::max(0, (int)state.items.size() - MarketVisibleRows);
                     marketScroll = std::max(0, std::min(marketScroll - (int)wheel, maxScroll));
                     ClampMarketSelection(state);
+                }
+            }
+        } else if (activeWindow == Window::Online) {
+            if (onlineUrlFocused) {
+                int ch;
+                while ((ch = GetCharPressed()) > 0) {
+                    if (ch >= 33 && ch <= 126 && onlineServer.size() < 120) {
+                        onlineServer.push_back((char)ch);
+                    }
+                }
+                if (IsKeyPressed(KEY_BACKSPACE) && !onlineServer.empty()) {
+                    onlineServer.pop_back();
+                }
+                if (IsKeyPressed(KEY_TAB)) {
+                    onlineUrlFocused = false;
+                    onlineFocus = 0;
+                }
+                if (IsKeyPressed(KEY_ESCAPE)) onlineUrlFocused = false;
+                if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) {
+                    onlineUrlFocused = false;
+                    OnlineFetch(state);
+                }
+            } else {
+                if (IsKeyPressed(KEY_TAB)) onlineFocus = (onlineFocus + 1) % 3;
+                if (IsKeyPressed(KEY_F5)) OnlineFetch(state);
+                auto inv = InventoryIndices(state);
+                if (IsKeyPressed(KEY_UP)) {
+                    if (onlineFocus == 0) OnlineSelectInv(state, onlineSelectedInv - 1);
+                    else if (onlineFocus == 1) OnlineSelectWant(state, onlineSelectedWant - 1);
+                    else OnlineSelectListing(state, onlineSelectedListing - 1);
+                }
+                if (IsKeyPressed(KEY_DOWN)) {
+                    if (onlineFocus == 0) OnlineSelectInv(state, onlineSelectedInv + 1);
+                    else if (onlineFocus == 1) OnlineSelectWant(state, onlineSelectedWant + 1);
+                    else OnlineSelectListing(state, onlineSelectedListing + 1);
+                }
+                if (IsKeyPressed(KEY_PAGE_UP)) {
+                    if (onlineFocus == 0) OnlineSelectInv(state, onlineSelectedInv - OnlineTopVisibleRows);
+                    else if (onlineFocus == 1) OnlineSelectWant(state, onlineSelectedWant - OnlineTopVisibleRows);
+                }
+                if (IsKeyPressed(KEY_PAGE_DOWN)) {
+                    if (onlineFocus == 0) OnlineSelectInv(state, onlineSelectedInv + OnlineTopVisibleRows);
+                    else if (onlineFocus == 1) OnlineSelectWant(state, onlineSelectedWant + OnlineTopVisibleRows);
+                }
+                if (IsKeyPressed(KEY_HOME)) {
+                    if (onlineFocus == 0) OnlineSelectInv(state, 0);
+                    else if (onlineFocus == 1) OnlineSelectWant(state, 0);
+                    else OnlineSelectListing(state, 0);
+                }
+                if (IsKeyPressed(KEY_END)) {
+                    if (onlineFocus == 0) OnlineSelectInv(state, (int)inv.size() - 1);
+                    else if (onlineFocus == 1) OnlineSelectWant(state, (int)state.items.size() - 1);
+                    else OnlineSelectListing(state, (int)onlineListings.size() - 1);
+                }
+                if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) {
+                    if (onlineFocus == 2) OnlineAccept(state);
+                    else OnlineOffer(state);
+                }
+                if (IsKeyPressed(KEY_DELETE)) OnlineCancel(state);
+                float wheel = GetMouseWheelMove();
+                if (wheel != 0.0f) {
+                    if (onlineFocus == 0) onlineScrollInv -= (int)wheel;
+                    else if (onlineFocus == 1) onlineScrollWant -= (int)wheel;
+                    else onlineScrollListing -= (int)wheel;
+                    ClampOnlineSelections(state);
                 }
             }
         } else if (activeWindow == Window::Database) {
@@ -1550,6 +1908,55 @@ struct AnimeUI {
             if (CheckCollisionPointRec(mouse, MarketBuyRect())) { DoBuy(state); return; }
             if (CheckCollisionPointRec(mouse, MarketSellRect())) { DoSell(state); return; }
             if (CheckCollisionPointRec(mouse, MarketTradeRect())) { DoTrade(state); return; }
+            if (CheckCollisionPointRec(mouse, MarketOnlineRect())) { OpenOnline(state); return; }
+        } else if (activeWindow == Window::Online) {
+            if (CheckCollisionPointRec(mouse, CloseRect(DbPanelRect()))) {
+                activeWindow = Window::None;
+                onlineUrlFocused = false;
+                return;
+            }
+            if (CheckCollisionPointRec(mouse, OnlineUrlRect())) {
+                onlineUrlFocused = true;
+                return;
+            }
+            onlineUrlFocused = false;
+            if (CheckCollisionPointRec(mouse, OnlineConnectRect())) { OnlineFetch(state); return; }
+            if (CheckCollisionPointRec(mouse, OnlineRefreshRect())) { OnlineFetch(state); return; }
+            if (CheckCollisionPointRec(mouse, OnlineOfferRect())) { OnlineOffer(state); return; }
+            if (CheckCollisionPointRec(mouse, OnlineAcceptRect())) { OnlineAccept(state); return; }
+            if (CheckCollisionPointRec(mouse, OnlineCancelRect())) { OnlineCancel(state); return; }
+
+            auto inv = InventoryIndices(state);
+            Rectangle left = OnlineInvListRect();
+            if (CheckCollisionPointRec(mouse, left)) {
+                onlineFocus = 0;
+                int row = (int)((mouse.y - left.y) / OnlineTopRowHeight);
+                int index = onlineScrollInv + row;
+                if (row >= 0 && row < OnlineTopVisibleRows && index < (int)inv.size()) {
+                    OnlineSelectInv(state, index);
+                }
+                return;
+            }
+            Rectangle right = OnlineWantListRect();
+            if (CheckCollisionPointRec(mouse, right)) {
+                onlineFocus = 1;
+                int row = (int)((mouse.y - right.y) / OnlineTopRowHeight);
+                int index = onlineScrollWant + row;
+                if (row >= 0 && row < OnlineTopVisibleRows && index < (int)state.items.size()) {
+                    OnlineSelectWant(state, index);
+                }
+                return;
+            }
+            Rectangle listingsRect = OnlineListingsRect();
+            if (CheckCollisionPointRec(mouse, listingsRect)) {
+                onlineFocus = 2;
+                int row = (int)((mouse.y - listingsRect.y) / OnlineListingRowHeight);
+                int index = onlineScrollListing + row;
+                if (row >= 0 && row < OnlineListingVisibleRows && index < (int)onlineListings.size()) {
+                    OnlineSelectListing(state, index);
+                }
+                return;
+            }
         }
     }
 
@@ -2709,8 +3116,161 @@ struct AnimeUI {
         DrawButton(MarketSellRect(), "ELADÁS", accent);
         DrawButton(MarketTradeRect(), "CSERE", accent);
         DrawButton(MarketBuyRect(), "VÉTEL", accent);
+        DrawButton(MarketOnlineRect(), "ONLINE PIAC", accent, activeWindow == Window::Online);
 
-        DrawUIText("[TAB]: Lista váltás  |  [FEL-LE]: Választás  |  [V]: Vétel  |  [E]: Eladás  |  [C]: Csere",
+        DrawUIText("[TAB]: Lista  |  [FEL-LE]: Választás  |  [V]: Vétel  |  [E]: Eladás  |  [C]: Csere  |  [O]: Online piac",
+                   (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
+    }
+
+    void DrawOnlineWindow(const SystemState& state, Color accent) {
+        const Color gold = {255, 203, 0, 255};
+        const Color muted = {135, 155, 185, 255};
+        const Color green = {0, 228, 48, 255};
+        const Color red = {255, 110, 110, 255};
+
+        Rectangle panel = DbPanelRect();
+        DrawPanel(panel, accent);
+        DrawUIText("ONLINE PIAC / CSERE", (int)panel.x + 22, (int)panel.y + 10, 22, accent, true);
+        DrawCloseButton(panel, accent);
+        DrawLine((int)panel.x + 20, (int)panel.y + 48, (int)(panel.x + panel.width) - 20,
+                 (int)panel.y + 48, Fade(accent, 0.4f));
+
+        DrawUIText("SZERVER:", 42, 86, 13, accent, true);
+        Rectangle ur = OnlineUrlRect();
+        DrawRectangleRec(ur, Color{6, 11, 20, 255});
+        DrawRectangleLinesEx(ur, 1.0f, onlineUrlFocused ? gold : Fade(accent, 0.45f));
+        BeginUIScissor((int)ur.x + 2, (int)ur.y + 2, (int)ur.width - 4, (int)ur.height - 4);
+        std::string urlShown = onlineServer;
+        while (!urlShown.empty() && TextWidth(urlShown.c_str(), 13) > ur.width - 20.0f) {
+            size_t k = 1;
+            while (k < urlShown.size() && ((unsigned char)urlShown[k] & 0xC0) == 0x80) k++;
+            urlShown.erase(0, k);
+        }
+        DrawUIText(urlShown.empty() ? "http://127.0.0.1:8080" : urlShown.c_str(),
+                   (int)ur.x + 8, (int)ur.y + 7, 13,
+                   urlShown.empty() ? Color{100, 115, 135, 255} : Color{230, 236, 245, 255});
+        if (onlineUrlFocused && std::fmod((float)GetTime(), 1.0f) < 0.55f) {
+            float tw = std::min(TextWidth(urlShown.c_str(), 13), ur.width - 20.0f);
+            DrawRectangle((int)(ur.x + 8 + tw), (int)ur.y + 5, 2, 18, gold);
+        }
+        EndScissorMode();
+        DrawButton(OnlineConnectRect(), "KAPCSOLÓDÁS", accent);
+        DrawButton(OnlineRefreshRect(), "FRISSÍTÉS", accent);
+
+        DrawUIText(("ÁLLAPOT: " + onlineStatusText).c_str(), 42, 113, 12,
+                   onlineConnected ? green : muted, true);
+
+        // 1) Hátizsák lista
+        DrawUIText("1) MIT ADSZ? (hátizsák)", 42, 130, 13, onlineFocus == 0 ? gold : accent, true);
+        DrawUIText("2) MIT KÉRSZ? (katalógus)", 408, 130, 13, onlineFocus == 1 ? gold : accent, true);
+
+        auto inv = InventoryIndices(state);
+        int invN = (int)inv.size();
+        int wantN = (int)state.items.size();
+
+        Rectangle left = OnlineInvListRect();
+        DrawRectangleRec(left, Color{7, 13, 24, 255});
+        DrawRectangleLinesEx(left, 1.0f, onlineFocus == 0 ? gold : Fade(accent, 0.35f));
+        BeginUIScissor((int)left.x + 1, (int)left.y + 1, (int)left.width - 14, (int)left.height - 2);
+        for (int row = 0; row < OnlineTopVisibleRows && onlineScrollInv + row < invN; row++) {
+            int fi = onlineScrollInv + row;
+            const ItemEntry& it = state.items[inv[fi]];
+            Rectangle rr = Rectangle{left.x, left.y + row * OnlineTopRowHeight, left.width, (float)OnlineTopRowHeight};
+            bool selected = fi == onlineSelectedInv;
+            bool hovered = CheckCollisionPointRec(GetUIMouse(), rr);
+            if (selected) DrawRectangleRec(rr, Color{28, 46, 72, 255});
+            else if (hovered) DrawRectangleRec(rr, Color{18, 30, 48, 255});
+            const char* qty = TextFormat("x%d", it.quantity);
+            float qw = TextWidth(qty, 11, true);
+            std::string name = FitText(it.name, 12, left.width - 14.0f - 18.0f - qw - 10.0f, selected);
+            Color nc = selected ? Color{245, 248, 255, 255} : RarityColor(it.rarity);
+            DrawUIText(name.c_str(), (int)left.x + 8, (int)rr.y + 5, 12, nc);
+            DrawUIText(qty, (int)(left.x + left.width - 18.0f - qw), (int)rr.y + 5, 11, gold, true);
+        }
+        EndScissorMode();
+        if (invN == 0) DrawUIText("A hátizsák üres.", (int)left.x + 10, (int)left.y + 10, 12, muted);
+        DrawScrollbar(left, invN, OnlineTopVisibleRows, onlineScrollInv);
+
+        Rectangle right = OnlineWantListRect();
+        DrawRectangleRec(right, Color{7, 13, 24, 255});
+        DrawRectangleLinesEx(right, 1.0f, onlineFocus == 1 ? gold : Fade(accent, 0.35f));
+        BeginUIScissor((int)right.x + 1, (int)right.y + 1, (int)right.width - 14, (int)right.height - 2);
+        for (int row = 0; row < OnlineTopVisibleRows && onlineScrollWant + row < wantN; row++) {
+            int idx = onlineScrollWant + row;
+            const ItemEntry& it = state.items[idx];
+            Rectangle rr = Rectangle{right.x, right.y + row * OnlineTopRowHeight, right.width, (float)OnlineTopRowHeight};
+            bool selected = idx == onlineSelectedWant;
+            bool hovered = CheckCollisionPointRec(GetUIMouse(), rr);
+            if (selected) DrawRectangleRec(rr, Color{28, 46, 72, 255});
+            else if (hovered) DrawRectangleRec(rr, Color{18, 30, 48, 255});
+            std::string price = FormatMoney(it.price);
+            float pw = TextWidth(price.c_str(), 11, true);
+            std::string name = FitText(it.name, 12, right.width - 14.0f - 18.0f - pw - 10.0f, selected);
+            Color nc = selected ? Color{245, 248, 255, 255} : RarityColor(it.rarity);
+            DrawUIText(name.c_str(), (int)right.x + 8, (int)rr.y + 5, 12, nc);
+            DrawUIText(price.c_str(), (int)(right.x + right.width - 18.0f - pw), (int)rr.y + 5, 11, gold, true);
+        }
+        EndScissorMode();
+        DrawScrollbar(right, wantN, OnlineTopVisibleRows, onlineScrollWant);
+
+        DrawButton(OnlineOfferRect(), "AJÁNLAT FELADÁSA", accent);
+        std::string summary = "AJÁNLAT: ";
+        if (invN > 0 && wantN > 0) {
+            int haveIdx = inv[std::max(0, std::min(onlineSelectedInv, invN - 1))];
+            int wantIdx = std::max(0, std::min(onlineSelectedWant, wantN - 1));
+            summary += state.items[haveIdx].name + " x1  ->  " + state.items[wantIdx].name + " x1";
+        } else {
+            summary += "nincs kiválasztva";
+        }
+        DrawUIText(FitText(summary, 12, 716.0f, false).c_str(), 242, 331, 12, muted);
+
+        DrawUIText(TextFormat("3) AKTÍV AJÁNLATOK (%d)", (int)onlineListings.size()), 42, 362, 13, accent, true);
+        DrawUIText("ENTER: elfogadás / ajánlat  |  DEL: saját ajánlat törlése", 470, 364, 11, muted);
+
+        Rectangle lr = OnlineListingsRect();
+        DrawRectangleRec(lr, Color{7, 13, 24, 255});
+        DrawRectangleLinesEx(lr, 1.0f, onlineFocus == 2 ? gold : Fade(accent, 0.35f));
+        int listN = (int)onlineListings.size();
+        std::string currentUser = loginUser.empty() ? std::string("jatekos") : loginUser;
+        BeginUIScissor((int)lr.x + 1, (int)lr.y + 1, (int)lr.width - 14, (int)lr.height - 2);
+        for (int row = 0; row < OnlineListingVisibleRows && onlineScrollListing + row < listN; row++) {
+            int idx = onlineScrollListing + row;
+            const TradeListing& tl = onlineListings[idx];
+            Rectangle rr = Rectangle{lr.x, lr.y + row * OnlineListingRowHeight, lr.width, (float)OnlineListingRowHeight};
+            bool selected = idx == onlineSelectedListing;
+            bool hovered = CheckCollisionPointRec(GetUIMouse(), rr);
+            if (selected) DrawRectangleRec(rr, Color{28, 46, 72, 255});
+            else if (hovered) DrawRectangleRec(rr, Color{18, 30, 48, 255});
+            bool own = tl.seller == currentUser;
+            std::string line1 = "#" + std::to_string(tl.id) + "  [" + tl.seller + "]  " + tl.haveName +
+                                " x" + std::to_string(tl.haveQty) + "  ->  " + tl.wantName +
+                                " x" + std::to_string(tl.wantQty);
+            line1 = FitText(line1, 13, lr.width - 14.0f - 20.0f, selected || own);
+            DrawUIText(line1.c_str(), (int)lr.x + 10, (int)rr.y + 4, 13,
+                       own ? gold : (selected ? Color{245, 248, 255, 255} : Color{190, 205, 225, 255}), own);
+            std::string line2 = own ? "SAJÁT AJÁNLAT · ÁLLAPOT: AKTÍV" : "ÁLLAPOT: AKTÍV";
+            if (!tl.createdAt.empty()) line2 += " · " + tl.createdAt;
+            DrawUIText(line2.c_str(), (int)lr.x + 10, (int)rr.y + 19, 11, green, false);
+        }
+        EndScissorMode();
+        if (listN == 0) {
+            DrawUIText(onlineConnected ? "Nincs aktív ajánlat. Adj fel egyet, vagy frissíts!"
+                                       : "Nincs kapcsolat. Nyomd meg a KAPCSOLÓDÁST a szerver URL-lel!",
+                       (int)lr.x + 12, (int)lr.y + 36, 12, muted);
+        }
+        DrawScrollbar(lr, listN, OnlineListingVisibleRows, onlineScrollListing);
+
+        if (!onlineMessage.empty()) {
+            DrawUIText(FitText(onlineMessage, 12, 716.0f, true).c_str(), 42, 481, 12,
+                       onlineMessageGood ? green : red, true);
+        } else {
+            DrawUIText("Válassz tárgyat a hátizsákból és a katalógusból, majd adj fel ajánlatot, vagy fogadj el egyet.",
+                       42, 481, 12, muted);
+        }
+
+        DrawButton(OnlineAcceptRect(), "ELFOGADÁS", accent);
+        DrawButton(OnlineCancelRect(), "TÖRLÉS", accent);
+        DrawUIText("[TAB]: Panel  |  [FEL-LE]: Választás  |  [ENTER]: Ajánlat / Elfogadás  |  [DEL]: Törlés  |  [F5]: Frissítés",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
@@ -2851,6 +3411,7 @@ struct AnimeUI {
             else if (activeWindow == Window::Dungeons) DrawDungeonListWindow(state, accent);
             else if (activeWindow == Window::Inventory) DrawInventoryWindow(state, accent);
             else if (activeWindow == Window::Market) DrawMarketWindow(state, accent);
+            else if (activeWindow == Window::Online) DrawOnlineWindow(state, accent);
             else if (activeWindow == Window::Classes) DrawClassesWindow(state, accent);
             else DrawDisplayWindow(state, accent);
         }

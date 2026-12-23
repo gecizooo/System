@@ -1,0 +1,448 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Solo System - Online Piac / Csere API szerver
+Csak Python standard library-t használ. Indítás:
+
+    python3 server/trade_server.py
+    # vagy más porttal:
+    TRADE_PORT=9090 python3 server/trade_server.py
+
+A szerver a 0.0.0.0:8080 címen figyel, a weblap: http://localhost:8080/
+Az adatbázis: server/trade_db.json (TRADE_DB env változóval átírható).
+"""
+import json
+import os
+import re
+import threading
+from datetime import datetime
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse, parse_qs
+
+BASE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BASE_DIR.parent
+DB_FILE = Path(os.environ.get("TRADE_DB", str(BASE_DIR / "trade_db.json")))
+ITEMS_FILE = ROOT_DIR / "items.tsv"
+PORT = int(os.environ.get("TRADE_PORT", "8080"))
+
+LOCK = threading.Lock()
+
+
+def load_items():
+    items = {}
+    if ITEMS_FILE.exists():
+        for line in ITEMS_FILE.read_text(encoding="utf-8").splitlines():
+            fields = line.split("\t")
+            if len(fields) < 8:
+                continue
+            code, name, itype, rarity, price = fields[0], fields[1], fields[2], fields[3], fields[4]
+            try:
+                price = int(price)
+            except ValueError:
+                price = 0
+            items[code] = {"code": code, "name": name, "type": itype, "rarity": rarity, "price": price}
+    return items
+
+
+ITEMS = load_items()
+
+
+def now_iso():
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def empty_db():
+    return {"next_listing_id": 1, "next_claim_id": 1, "listings": [], "claims": []}
+
+
+def load_db():
+    if not DB_FILE.exists():
+        return empty_db()
+    try:
+        data = json.loads(DB_FILE.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            return empty_db()
+        data.setdefault("next_listing_id", 1)
+        data.setdefault("next_claim_id", 1)
+        data.setdefault("listings", [])
+        data.setdefault("claims", [])
+        return data
+    except Exception:
+        return empty_db()
+
+
+def save_db(db):
+    try:
+        DB_FILE.parent.mkdir(parents=True, exist_ok=True)
+        tmp = DB_FILE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(DB_FILE)
+    except Exception as exc:
+        print("FIGYELEM: nem sikerült menteni az adatbázist:", exc)
+
+
+DB = load_db()
+
+
+def active_listings(db):
+    return [l for l in db["listings"] if l.get("status") == "active"]
+
+
+def public_listing(l):
+    out = dict(l)
+    out.setdefault("have_name", ITEMS.get(l.get("have_code"), {}).get("name", l.get("have_code", "")))
+    out.setdefault("want_name", ITEMS.get(l.get("want_code"), {}).get("name", l.get("want_code", "")))
+    return out
+
+
+INDEX_HTML = """<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solo System // Online Piac API</title>
+<style>
+  body { margin: 0; background: #060c18; color: #e6ecf5; font-family: system-ui, sans-serif; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { color: #5cbeff; letter-spacing: 1px; margin: 0 0 4px; }
+  h2 { color: #ffcb00; font-size: 18px; margin: 28px 0 10px; }
+  .sub { color: #879bb9; font-size: 13px; margin-bottom: 22px; }
+  .box { background: #0a1220; border: 1px solid #1d3658; border-radius: 8px; padding: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #16294a; }
+  th { color: #5cbeff; font-size: 12px; text-transform: uppercase; }
+  .id { color: #ffcb00; font-weight: 700; }
+  .empty { color: #879bb9; padding: 14px 4px; }
+  code { background: #111c30; padding: 2px 6px; border-radius: 4px; color: #ffd76a; }
+  pre { background: #081120; border: 1px solid #16294a; border-radius: 8px; padding: 14px; overflow: auto; font-size: 13px; }
+  .status { color: #00e448; font-weight: 600; }
+  button { background: #12233c; color: #5cbeff; border: 1px solid #5cbeff; border-radius: 6px; padding: 8px 14px; cursor: pointer; font-weight: 700; }
+  button:hover { background: #1b3358; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SOLO SYSTEM // ONLINE PIAC API</h1>
+  <div class="sub">Élő cserepiac és REST API a Solo System alkalmazáshoz.</div>
+
+  <h2>Aktív ajánlatok</h2>
+  <div class="box">
+    <div id="listings" class="empty">Betöltés...</div>
+    <p><button onclick="loadListings()">Frissítés</button></p>
+  </div>
+
+  <h2>API végpontok</h2>
+  <div class="box">
+    <p><code>GET /api/status</code> – szerver állapota</p>
+    <p><code>GET /api/items</code> – tárgykatalógus</p>
+    <p><code>GET /api/listings</code> – aktív ajánlatok listája</p>
+    <p><code>POST /api/listings</code> – új ajánlat: <code>{"seller":"név","have_code":"IT-003","have_qty":1,"want_code":"IT-007","want_qty":1}</code></p>
+    <p><code>POST /api/listings/&lt;id&gt;/accept</code> – ajánlat elfogadása: <code>{"buyer":"név"}</code></p>
+    <p><code>POST /api/listings/&lt;id&gt;/cancel</code> – saját ajánlat törlése: <code>{"user":"név"}</code></p>
+    <p><code>GET /api/claims?user=név</code> – jóváírások lekérése</p>
+    <p><code>POST /api/claims/collect</code> – jóváírások begyűjtése: <code>{"user":"név"}</code></p>
+  </div>
+</div>
+<script>
+async function loadListings() {
+  const box = document.getElementById('listings');
+  try {
+    const r = await fetch('/api/listings');
+    const d = await r.json();
+    const ls = d.listings || [];
+    if (!ls.length) { box.className = 'empty'; box.textContent = 'Nincs aktív ajánlat.'; return; }
+    box.className = '';
+    let h = '<table><tr><th>#</th><th>Eladó</th><th>Felajánl</th><th>Kér</th><th>Állapot</th><th>Létrehozva</th></tr>';
+    for (const l of ls) {
+      h += '<tr><td class="id">#' + l.id + '</td><td>' + l.seller + '</td><td>' + l.have_name + ' x' + l.have_qty +
+           '</td><td>' + l.want_name + ' x' + l.want_qty + '</td><td class="status">' + l.status + '</td><td>' + (l.created_at || '') + '</td></tr>';
+    }
+    h += '</table>';
+    box.innerHTML = h;
+  } catch (e) {
+    box.className = 'empty';
+    box.textContent = 'Hiba az ajánlatok betöltésekor.';
+  }
+}
+loadListings();
+setInterval(loadListings, 5000);
+</script>
+</body>
+</html>
+"""
+
+
+class TradeHandler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, fmt, *args):
+        print("[%s] %s" % (now_iso(), fmt % args))
+
+    # ---------- segédek ----------
+    def cors_headers(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Connection", "close")
+
+    def send_json(self, obj, status=200):
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.cors_headers()
+        self.end_headers()
+        self.wfile.write(body)
+        self.close_connection = True
+
+    def send_html(self, html, status=200):
+        body = html.encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.cors_headers()
+        self.end_headers()
+        self.wfile.write(body)
+        self.close_connection = True
+
+    def send_error_json(self, message, status=400):
+        self.send_json({"ok": False, "error": message}, status)
+
+    def read_json(self):
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            length = 0
+        if length <= 0 or length > 100000:
+            return {}
+        try:
+            data = json.loads(self.rfile.read(length).decode("utf-8"))
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+
+    @staticmethod
+    def valid_text(value, max_len=32):
+        return isinstance(value, str) and 1 <= len(value) <= max_len
+
+    @staticmethod
+    def valid_qty(value):
+        return isinstance(value, int) and 1 <= value <= 99
+
+    # ---------- GET ----------
+    def do_GET(self):
+        parsed = urlparse(self.path)
+        path = parsed.path
+        query = parse_qs(parsed.query)
+
+        if path == "/" or path == "/index.html":
+            self.send_html(INDEX_HTML)
+            return
+
+        if path == "/api/status":
+            with LOCK:
+                data = {
+                    "ok": True,
+                    "server": "Solo System Trade API",
+                    "time": now_iso(),
+                    "active_listings": len(active_listings(DB)),
+                    "pending_claims": len([c for c in DB["claims"] if c.get("status") == "pending"]),
+                }
+            self.send_json(data)
+            return
+
+        if path == "/api/items":
+            self.send_json({"ok": True, "items": list(ITEMS.values())})
+            return
+
+        if path == "/api/listings":
+            with LOCK:
+                show_all = query.get("all", ["0"])[0] in ("1", "true", "yes")
+                items = DB["listings"] if show_all else active_listings(DB)
+                out = [public_listing(l) for l in items]
+            self.send_json({"ok": True, "listings": out})
+            return
+
+        if path == "/api/claims":
+            user = query.get("user", [""])[0]
+            if not user:
+                self.send_error_json("Hiányzó user paraméter")
+                return
+            with LOCK:
+                out = [dict(c) for c in DB["claims"] if c.get("user") == user and c.get("status") == "pending"]
+            self.send_json({"ok": True, "claims": out})
+            return
+
+        self.send_error_json("Ismeretlen végpont: " + path, 404)
+
+    # ---------- POST ----------
+    def do_POST(self):
+        parsed = urlparse(self.path)
+        path = parsed.path
+        body = self.read_json()
+
+        if path == "/api/listings":
+            self.create_listing(body)
+            return
+
+        m = re.fullmatch(r"/api/listings/(\d+)/accept", path)
+        if m:
+            self.accept_listing(int(m.group(1)), body)
+            return
+
+        m = re.fullmatch(r"/api/listings/(\d+)/cancel", path)
+        if m:
+            self.cancel_listing(int(m.group(1)), body)
+            return
+
+        if path == "/api/claims/collect":
+            self.collect_claims(body)
+            return
+
+        self.send_error_json("Ismeretlen végpont: " + path, 404)
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.cors_headers()
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+        self.close_connection = True
+
+    def create_listing(self, body):
+        seller = body.get("seller", "")
+        have_code = body.get("have_code", "")
+        want_code = body.get("want_code", "")
+        have_qty = body.get("have_qty", 1)
+        want_qty = body.get("want_qty", 1)
+
+        if not self.valid_text(seller, 32):
+            self.send_error_json("Hibás eladó név")
+            return
+        if not (self.valid_qty(have_qty) and self.valid_qty(want_qty)):
+            self.send_error_json("A mennyiség 1 és 99 között legyen")
+            return
+        if not self.valid_text(have_code, 16) or not self.valid_text(want_code, 16):
+            self.send_error_json("Hiányzó tárgykód")
+            return
+        if ITEMS:
+            if have_code not in ITEMS:
+                self.send_error_json("Ismeretlen felajánlott tárgy: " + have_code)
+                return
+            if want_code not in ITEMS:
+                self.send_error_json("Ismeretlen kért tárgy: " + want_code)
+                return
+        if have_code == want_code:
+            self.send_error_json("Ugyanazt a tárgyat nem lehet felajánlani")
+            return
+
+        with LOCK:
+            lid = int(DB["next_listing_id"])
+            DB["next_listing_id"] = lid + 1
+            listing = {
+                "id": lid,
+                "seller": seller,
+                "have_code": have_code,
+                "have_name": ITEMS.get(have_code, {}).get("name", have_code),
+                "have_qty": have_qty,
+                "want_code": want_code,
+                "want_name": ITEMS.get(want_code, {}).get("name", want_code),
+                "want_qty": want_qty,
+                "status": "active",
+                "created_at": now_iso(),
+                "accepted_by": None,
+                "accepted_at": None,
+            }
+            DB["listings"].append(listing)
+            save_db(DB)
+        self.send_json({"ok": True, "listing": public_listing(listing), "message": "Ajánlat létrehozva"}, 201)
+
+    def accept_listing(self, listing_id, body):
+        buyer = body.get("buyer", "")
+        if not self.valid_text(buyer, 32):
+            self.send_error_json("Hibás vevő név")
+            return
+        with LOCK:
+            listing = next((l for l in DB["listings"] if int(l.get("id", -1)) == listing_id), None)
+            if listing is None:
+                self.send_error_json("Nem létező ajánlat", 404)
+                return
+            if listing.get("status") != "active":
+                self.send_error_json("Ez az ajánlat már nem aktív", 409)
+                return
+            if listing.get("seller") == buyer:
+                self.send_error_json("A saját ajánlatodat nem fogadhatod el")
+                return
+            listing["status"] = "accepted"
+            listing["accepted_by"] = buyer
+            listing["accepted_at"] = now_iso()
+            cid = int(DB["next_claim_id"])
+            DB["next_claim_id"] = cid + 1
+            claim = {
+                "id": cid,
+                "user": listing["seller"],
+                "item_code": listing["want_code"],
+                "item_name": listing.get("want_name") or ITEMS.get(listing["want_code"], {}).get("name", listing["want_code"]),
+                "qty": int(listing.get("want_qty", 1)),
+                "from_listing": listing_id,
+                "status": "pending",
+                "created_at": now_iso(),
+            }
+            DB["claims"].append(claim)
+            save_db(DB)
+        self.send_json({"ok": True, "listing": public_listing(listing), "claim": claim,
+                        "message": "Csere elfogadva"})
+
+    def cancel_listing(self, listing_id, body):
+        user = body.get("user", "")
+        if not self.valid_text(user, 32):
+            self.send_error_json("Hibás felhasználónév")
+            return
+        with LOCK:
+            listing = next((l for l in DB["listings"] if int(l.get("id", -1)) == listing_id), None)
+            if listing is None:
+                self.send_error_json("Nem létező ajánlat", 404)
+                return
+            if listing.get("status") != "active":
+                self.send_error_json("Ez az ajánlat már nem aktív", 409)
+                return
+            if listing.get("seller") != user:
+                self.send_error_json("Csak a saját ajánlatodat törölheted", 403)
+                return
+            listing["status"] = "cancelled"
+            listing["cancelled_at"] = now_iso()
+            save_db(DB)
+        self.send_json({"ok": True, "listing": public_listing(listing), "message": "Ajánlat törölve"})
+
+    def collect_claims(self, body):
+        user = body.get("user", "")
+        if not self.valid_text(user, 32):
+            self.send_error_json("Hibás felhasználónév")
+            return
+        with LOCK:
+            out = []
+            for claim in DB["claims"]:
+                if claim.get("user") == user and claim.get("status") == "pending":
+                    claim["status"] = "collected"
+                    claim["collected_at"] = now_iso()
+                    out.append(dict(claim))
+            if out:
+                save_db(DB)
+        self.send_json({"ok": True, "claims": out, "message": "Jóváírások begyűjtve"})
+
+
+def main():
+    server = ThreadingHTTPServer(("0.0.0.0", PORT), TradeHandler)
+    server.daemon_threads = True
+    print("Solo System Trade API fut: http://0.0.0.0:%d/" % PORT)
+    print("Weboldal: http://localhost:%d/  |  API: http://localhost:%d/api/status" % (PORT, PORT))
+    print("Adatbázis:", DB_FILE)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nLeállítás...")
+
+
+if __name__ == "__main__":
+    main()

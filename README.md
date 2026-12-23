@@ -11,6 +11,7 @@ A `sdc1/System` SCP-s Rendszer projektjének mintájára készült, anime témá
 - **Anime adatbázis (1051 bejegyzés)**: az `anime_archive.tsv` 51 kézzel írt bejegyzése (árnyak, vadászok, szörnyek, monarchák, világ elemek, 10 manga), valamint az `anime_manga_1000.txt` 1000 tételes anime + manga listája. Utóbbi három kategóriába rendezve jelenik meg: **ANIMÉK – MANGA ALAPÚ** (882), **ANIMÉK – EREDETI** (92), **ANIMÉK – EGYÉB FORRÁS** (26). Kereséssel (cím, kód, év, forrás), kategóriaszűréssel, görgethető listával és részletes adatlappal (év, státusz, manga forrás) böngészhető.
 - **Dungeonok / Kapuk (lista + élő időzítő)**: a **DUNGEON** fülön a 12 dungeon listája látható élő állapottal (**NYITVA / KÖZELGŐ / ZÁRVA**), és minden kapunál: rang, mióta van nyitva (megnyílás időpontja), mikor zár, eltelt idő, zárásig hátralévő idő, folyamatjelző sáv, valamint az ellenfelek listája rangokkal és darabszámmal. A kiválasztott dungeon szerkeszthető (**SZERKESZTÉS** / `E`): név, rang, nyitás percekben (+ már nyitva / - még nyitva lesz), időtartam és ellenfelek; mentés a `dungeons.tsv` fájlba. **ÚJRAINDÍTÁS** (`R`) és **ZÁRÁS** (`C`) gomb is van.
 - **Kasztok (1000 class)**: a **KASZTOK** ablak (`K` billentyű vagy az állapotlapon az `OSZTÁLY:` sorra kattintva) 1000 kasztot tartalmaz: 20 archetípus × 10 elem × 5 fokozat (Kezdő, Haladó, Mester, Nagymester, Legendás). Minden kaszthoz tartozik kód (`CL-0001`–`CL-1000`), archetípus, elem, ritkaság (KÖZÖNSÉGES / RITKA / EPIKUS / LEGENDÁS / MITIKUS), szükséges szint (1 / 3 / 5 / 8 / 12), stat bónusz és leírás. Kereséssel és archetípus-szűrővel böngészhető; a kiválasztott kaszt az `OSZTÁLY:` mezőben jelenik meg, bónuszai pedig hozzáadódnak a statokhoz és a harci értékekhez (Életerő, Mana, Támadás stb.). A szinthez nem elérhető kasztok zároltak („MÉG ZÁRT”). Az adatok a `classes.tsv` fájlból töltődnek.
+- **Online piac / csere (web API)**: a **PIAC** ablakból az **ONLINE PIAC** gombbal vagy `O` billentyűvel nyitható meg (főoldalról szintén `O`). A felület egy HTTP REST API-hoz kapcsolódik (alapértelmezett cím: `server.txt`: `http://127.0.0.1:8080`, a `SZERVER:` mezőben átírható). Saját hátizsák-tárgyat ajánlhatsz fel egy katalógusbeli tárgyért cserébe, az aktív ajánlatokat böngészheted, elfogadhatod (`ELFOGADÁS` / `Enter`), vagy törölheted a sajátodat (`TÖRLÉS` / `Delete`). A feladott tárgy a csere idejére zárolva van; elfogadáskor a vevő megkapja a felajánlott tárgyat, az eladó pedig jóváírásként kapja meg a kért tárgyat (a `KAPCSOLÓDÁS` / `FRISSÍTÉS` begyűjti). A szerver (`server/trade_server.py`) egy weboldalt is kiszolgál az aktív ajánlatokkal.
 - **Inventory és Piac / csere**: **INVENTORY** fül a hátizsákkal (tárgyak, darabszám, ritkaság, érték, leírás, hatás) és egyenleggel (`₩`). A **PIAC** fülön bal oldalon a hátizsák, jobb oldalon a piaci kínálat látható; **VÉTEL** (`V`), **ELADÁS** (`E`) és **CSERE** (`C`) műveletekkel. A csere a kiválasztott hátizsák-tárgyat cseréli a kiválasztott piaci tárgyra; ha az új tárgy drágább, a különbözetet az egyenlegből fizeti, ha olcsóbb, visszatéríti. Az adatok az `items.tsv` fájlból töltődnek (14 tárgy).
 - **Képernyő mód**: ablakos 1200×900, Full HD 1920×1080, teljes képernyő (F11), szabad átméretezés.
 - Virtuális 800×600-as UI 2× rendereléssel, élesített DejaVuSans betűtípusokkal (magyar karakterekkel).
@@ -29,6 +30,7 @@ A `sdc1/System` SCP-s Rendszer projektjének mintájára készült, anime témá
 | `DUNGEON` | Dungeonok / kapuk listája, élő időzítőkkel és szerkesztővel |
 | `INVENTORY` | Hátizsák és tárgy részletek |
 | `PIAC` | Piac / csere (vétel, eladás, tárgycsere) |
+| `O` vagy `ONLINE PIAC` | Online piac / csere a web API szerverrel |
 | `K` vagy `OSZTÁLY:` klikk | Kasztok ablak (1000 class) |
 | `KÉPERNYŐ` | Ablakmódok |
 | `F11` | Teljes képernyő / ablakos váltás |
@@ -41,6 +43,8 @@ Dungeonok ablakban: `FEL/LE` választás, `E` szerkesztés, `R` újraindítás, 
 Piacon: `Tab` lista váltás (hátizsák / piac), `FEL/LE` választás, `V` vétel, `E` eladás, `C` csere; a gombok egérrel is működnek.
 
 Kasztok ablakban: egérrel tallózás, `FEL/LE` választás, `/` keresés, `BAL/JOBB` nyíl archetípus-váltás, `ENTER` vagy a **KASZT KIVÁLASZTÁSA** gomb a kiválasztáshoz.
+
+Online piacon: `Tab` panel váltás (hátizsák / katalógus / ajánlatok), `FEL/LE` választás, `Enter` ajánlat feladása vagy elfogadás, `Delete` saját ajánlat törlése, `F5` frissítés; a `SZERVER:` mezőre kattintva átírható a szerver URL (Enter: mentés és kapcsolódás).
 
 ## Fordítás és futtatás
 
@@ -71,6 +75,8 @@ Első indításkor, ha a `users.tsv` nem létezik, a program automatikusan létr
 | `AnimeData.h` | `GateQuest`, `AnimeEntry`, `PlayerEntry`, `DungeonEntry`, `ItemEntry`, `ClassEntry`, `SystemState` (XP, szintek, statok, játékosok, dungeonok, tárgyak, piac, kasztok, betöltés) |
 | `AnimeUI.h` | Teljes raylib UI (bejelentkezés, állapotlap, játékosok, küldetések, adatbázis, dungeonok, inventory, piac, kasztok, képernyő) |
 | `Auth.h` | `UserStore`, jelszó-hash, regisztráció és hitelesítés |
+| `PlatformIO.h` | Fájlolvasás/írás a raylib-en át (Android asset + belső tárhely) |
+| `TradeClient.h` | HTTP kliens és Online Piac API hívások (POSIX socket, JSON feldolgozás) |
 | `DungeonScript.h` | Régi turtle-script motor (legacy, a felület már nem használja) |
 | `anime_archive.tsv` | Adatbázis (tabbal elválasztott, 7 oszlop; 51 bejegyzés) |
 | `players.tsv` | Játékosok (8 oszlop: kategória, név, rang, szint, bounty, státusz, leírás, képességek) |
@@ -204,3 +210,39 @@ Android-specifikus dolgok:
 - A `users.tsv` és `dungeons.tsv` mentése Androidon az alkalmazás belső tárhelyére történik.
 - A belépőpanelen az **ALAP FIÓK** gombbal érintőképernyőn is be lehet lépni (`sungjinwoo` / `shadow123`) – Androidon a raylib NativeActivity nem nyit automatikusan virtuális billentyűzetet a szövegmezőkhöz.
 - Az APK alapból `arm64-v8a` ABI-ra készül; más ABI-hoz állítsd az `ANDROID_ABI` változót (pl. `armeabi-v7a`, `x86_64`).
+
+## Online piac / csere szerver
+
+A `server/trade_server.py` egy önálló Python 3 szerver (csak standard library kell hozzá), amely REST API-t és egy egyszerű weboldalt biztosít az aktív ajánlatokhoz.
+
+Indítás:
+
+```bash
+cd /home/mart/sdc1/AnimeSystem
+python3 server/trade_server.py
+# más port: TRADE_PORT=9090 python3 server/trade_server.py
+```
+
+- Weboldal: `http://localhost:8080/` (aktív ajánlatok táblázata, 5 másodpercenként frissül)
+- API státusz: `http://localhost:8080/api/status`
+- Az adatok: `server/trade_db.json` (a `TRADE_DB` env változóval átírható)
+
+### API végpontok
+
+| Módszer | Végpont | Leírás |
+|---|---|---|
+| GET | `/api/status` | szerver állapota, aktív ajánlatok és függő jóváírások száma |
+| GET | `/api/items` | tárgykatalógus az `items.tsv`-ből |
+| GET | `/api/listings` | aktív ajánlatok (`?all=1` az összes) |
+| POST | `/api/listings` | új ajánlat: `{"seller":"név","have_code":"IT-003","have_qty":1,"want_code":"IT-007","want_qty":1}` |
+| POST | `/api/listings/<id>/accept` | ajánlat elfogadása: `{"buyer":"név"}` – a vevő megkapja a felajánlott tárgyat, az eladó jóváírást kap a kért tárgyból |
+| POST | `/api/listings/<id>/cancel` | saját ajánlat törlése: `{"user":"név"}` |
+| GET | `/api/claims?user=név` | függő jóváírások lekérése |
+| POST | `/api/claims/collect` | jóváírások begyűjtése: `{"user":"név"}` |
+
+### Kliens beállítása
+
+- Asztali gépen alapértelmezés: `server.txt` = `http://127.0.0.1:8080`.
+- Telefonról (Android APK) a gépen futó szerver eléréséhez írd át a `server.txt` fájlt a gép LAN IP-jére, pl. `http://192.168.1.50:8080`, majd fordítsd újra az APK-t (`./build_android.sh`). A telefon és a gép legyen ugyanazon a WiFi-n (vagy hotspot-on), és engedélyezd a 8080-as portot a tűzfalon. Az app `INTERNET` engedélyt és cleartext HTTP-t használ.
+- A szerver csak `http://` URL-t támogat (TLS nélkül); nyilvános internetes hosztinghoz tegyél elé HTTPS reverse proxyt, vagy használd LAN-on.
+- Egy csere menete: az eladó felad egy ajánlatot (a tárgy zárolva lesz a hátizsákjában) → a vevőnek van a kért tárgyból és elfogadja → a vevő azonnal megkapja a felajánlott tárgyat → az eladó a következő `KAPCSOLÓDÁS` / `FRISSÍTÉS` alkalmával megkapja a kért tárgyat jóváírásként.

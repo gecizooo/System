@@ -6,3 +6,6 @@ build/
 *.apk
 *.keystore
 *.idsig
+server/trade_db.json
+server/*.tmp
+server_url.txt

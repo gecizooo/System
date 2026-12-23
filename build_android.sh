@@ -155,7 +155,7 @@ fi
 # --- 3. Assetek (adatfájlok, betűtípusok) ---
 echo "==> Assetek másolása..."
 for f in anime_archive.tsv anime_manga_1000.txt players.tsv dungeons.tsv items.tsv classes.tsv \
-         DejaVuSans.ttf DejaVuSans-Bold.ttf; do
+         DejaVuSans.ttf DejaVuSans-Bold.ttf server.txt; do
     cp -f "$ROOT/$f" "$BUILD_DIR/assets/$f"
 done
 if [ -f "$ROOT/users.tsv" ]; then
