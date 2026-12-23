@@ -606,7 +606,7 @@ struct AnimeUI {
     }
 
     // Bejelentkező panel
-    static Rectangle LoginPanelRect()    { return Rectangle{190, 110, 420, 380}; }
+    static Rectangle LoginPanelRect()    { return Rectangle{190, 110, 420, 300}; }
     static Rectangle LoginUserRect()     { return Rectangle{218, 216, 364, 34}; }
     static Rectangle LoginPassRect()     { return Rectangle{218, 282, 364, 34}; }
     static Rectangle LoginSubmitRect()   { return Rectangle{218, 340, 108, 36}; }
@@ -3650,7 +3650,7 @@ struct AnimeUI {
         const Color muted = {135, 155, 185, 255};
         const Color gold = {255, 203, 0, 255};
 
-        DrawUIText("[JÁTÉKOS ÁLLAPOTLAP]", 45, 122, 19, accent, true);
+        DrawUIText("ÁLLAPOTLAP", 45, 122, 19, accent, true);
         const ClassEntry* activeClass = state.ActiveClass();
         std::string classText = "OSZTÁLY: " + (activeClass ? activeClass->name : state.RankTitle());
         Color classCol = CheckCollisionPointRec(GetUIMouse(), ClassSelectRect())
@@ -3685,15 +3685,15 @@ struct AnimeUI {
                        22, plusColor, true);
         }
 
-        DrawUIText("A pontokat a [+] gombokkal vagy a", 55, 404, 12, muted);
-        DrawUIText("[Q/W/E/R/T] billentyűkkel oszthatod el.", 55, 418, 12, muted);
-        DrawUIText("Kaszt:[K] | Lobbi:[L] | Pet:[P] | Árny:[H]", 55, 432, 12, muted);
-        DrawUIText("Párbaj:[D] | Pálya (Google Maps):[G]", 55, 446, 12, muted);
-        DrawUIText(("EGYENLEG: " + FormatMoney(state.gold)).c_str(), 55, 466, 15, gold, true);
+        DrawUIText("", 55, 404, 12, muted);
+        DrawUIText("", 55, 418, 12, muted);
+        DrawUIText("", 55, 432, 12, muted);
+        DrawUIText("", 55, 446, 12, muted);
+        DrawUIText(("EGYENLEG: " + FormatMoney(state.gold)).c_str(), 55, 404, 15, gold, true);
 
         // Jobb oldali harci összegzés
         DrawLine(412, 122, 412, 504, Fade(accent, 0.28f));
-        DrawUIText("[HARCI STATISZTIKÁK]", 432, 122, 19, accent, true);
+        DrawUIText("HARCI STATISZTIKÁK", 432, 122, 19, accent, true);
 
         int hp = state.MaxHp();
         int mp = state.MaxMp();
@@ -3951,7 +3951,7 @@ struct AnimeUI {
         DrawButton(PlayersFriendRect(), selectedIsFriend ? "BARÁT ELTÁVOLÍTÁSA" : "BARÁT HOZZÁADÁSA", accent);
         DrawButton(PlayersDuelRect(), "PÁRBAJ", accent);
         DrawButton(PlayersLobbyRect(), "LOBBI / KLÁN", accent);
-        DrawUIText("[EGÉR/FEL-LE]: Választás  |  [/]: Keresés  |  [BAL-JOBB]: Kategória  |  [F]: Barát  |  [L]: Lobbi / Klán",
+        DrawUIText("",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
@@ -4009,7 +4009,7 @@ struct AnimeUI {
         }
 
         DrawScrollbar(list, n, QuestVisibleRows, questScroll);
-        DrawUIText("[EGÉR / FEL-LE]: Tallózás   |   [TELJESÍTÉS]: Küldetés teljesítése",
+        DrawUIText("",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 17, 12, Color{120, 140, 165, 255});
     }
 
@@ -4116,7 +4116,7 @@ struct AnimeUI {
             DrawUIText(emptyMsg, detailX, 200, 16, Color{255, 120, 120, 255}, true);
         }
 
-        DrawUIText("[EGÉR]: Tallózás  |  [FEL-LE]: Választás  |  [/]: Keresés  |  [BAL-JOBB]: Kategória  |  Scrollbar húzható",
+        DrawUIText("",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 13, Color{120, 140, 165, 255});
     }
 
@@ -4145,9 +4145,9 @@ struct AnimeUI {
                        active ? Color{255, 203, 0, 255} : accent, true);
         }
 
-        DrawUIText("F11: Teljes képernyő / ablakos váltás", (int)panel.x + 22,
+        DrawUIText("", (int)panel.x + 22,
                    (int)(panel.y + panel.height) - 20, 12, Color{120, 140, 165, 255});
-        DrawUIText("Az ablak sarkánál húzva szabadon méretezhető (nagyobb / kisebb).", (int)panel.x + 22,
+        DrawUIText("", (int)panel.x + 22,
                    (int)(panel.y + panel.height) - 36, 11, Color{120, 140, 165, 255});
     }
 
@@ -4399,7 +4399,7 @@ struct AnimeUI {
             DrawUIText(emptyMsg, detailX, 200, 16, red, true);
         }
 
-        DrawUIText("[EGÉR]: Tallózás  |  [FEL-LE]: Választás  |  [/]: Keresés  |  [BAL-JOBB]: Archetípus  |  [ENTER]: Kiválasztás",
+        DrawUIText("",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
@@ -4550,7 +4550,7 @@ struct AnimeUI {
         DrawButton(DungeonEditActionRect(), "SZERKESZTÉS", accent);
         DrawButton(DungeonRestartRect(), "ÚJRAINDÍTÁS", accent);
         DrawButton(DungeonCloseNowRect(), "ZÁRÁS", accent);
-        DrawUIText("[EGÉR / FEL-LE]: Tallózás   |   [E]: Szerkesztés   |   [R]: Újraindítás   |   [C]: Zárás",
+        DrawUIText("",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
@@ -4631,7 +4631,7 @@ struct AnimeUI {
                  (int)panel.y + 48, Fade(accent, 0.4f));
 
         DrawUIText("HÁTIZSÁK", 48, 88, 14, accent, true);
-        DrawUIText(TextFormat("%d db tárgy  |  Vásárlás és csere a PIAC fülön", totalCount),
+        DrawUIText(TextFormat("%d db tárgy", totalCount),
                    130, 88, 12, muted);
 
         Rectangle list = DbListRect();
@@ -4695,7 +4695,7 @@ struct AnimeUI {
             y += 19;
             DrawWrappedText(it.effect, detailX, y, 15, detailWidth, 20, Color{220, 225, 235, 255});
         } else {
-            DrawUIText("A HÁTIZSÁK ÜRES – VÁSÁROLJ A PIACON!", detailX, 200, 16,
+            DrawUIText("A HÁTIZSÁK ÜRES.", detailX, 200, 16,
                        Color{255, 120, 120, 255}, true);
         }
 
@@ -4711,7 +4711,7 @@ struct AnimeUI {
         }
         DrawButton(InventoryActionRect(), actionLabel, actionColor);
         DrawButton(InventoryPetsRect(), "PET / BOT", accent);
-        DrawUIText("[EGÉR / FEL-LE]: Tallózás  |  [E]: Fel/levesz  |  [P]: Pet / Bot  |  [H]: Árnyéksereg",
+        DrawUIText("",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
@@ -4808,7 +4808,7 @@ struct AnimeUI {
         if (!marketMessage.empty()) {
             DrawUIText(marketMessage.c_str(), 42, 474, 13, marketMessageGood ? good : bad, true);
         } else {
-            DrawUIText("Jelölj ki egy tárgyat a hátizsákból (bal) és a piacról (jobb), majd használd a gombokat.",
+            DrawUIText("",
                        42, 474, 12, muted);
         }
 
@@ -4817,7 +4817,7 @@ struct AnimeUI {
         DrawButton(MarketBuyRect(), "VÉTEL", accent);
         DrawButton(MarketOnlineRect(), "ONLINE PIAC", accent, activeWindow == Window::Online);
 
-        DrawUIText("[TAB]: Lista | [FEL-LE]: Választás | [/]: Szűrő | [V]: Vétel | [E]: Eladás | [C]: Csere | [O]: Online piac",
+        DrawUIText("",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
@@ -4865,8 +4865,8 @@ struct AnimeUI {
                    onlineConnected ? green : muted, true);
 
         // 1) Hátizsák lista
-        DrawUIText("1) MIT ADSZ? (hátizsák)", 42, 130, 13, onlineFocus == 0 ? gold : accent, true);
-        DrawUIText("2) MIT KÉRSZ? (katalógus)", 408, 130, 13, onlineFocus == 1 ? gold : accent, true);
+        DrawUIText("HÁTIZSÁK", 42, 130, 13, onlineFocus == 0 ? gold : accent, true);
+        DrawUIText("KATALÓGUS", 408, 130, 13, onlineFocus == 1 ? gold : accent, true);
 
         auto inv = InventoryIndices(state);
         int invN = (int)inv.size();
@@ -4928,8 +4928,8 @@ struct AnimeUI {
         }
         DrawUIText(FitText(summary, 12, 716.0f, false).c_str(), 242, 331, 12, muted);
 
-        DrawUIText(TextFormat("3) AKTÍV AJÁNLATOK (%d)", (int)onlineListings.size()), 42, 362, 13, accent, true);
-        DrawUIText("ENTER: elfogadás / ajánlat  |  DEL: saját ajánlat törlése", 470, 364, 11, muted);
+        DrawUIText(TextFormat("AJÁNLATOK (%d)", (int)onlineListings.size()), 42, 362, 13, accent, true);
+        DrawUIText("", 470, 364, 11, muted);
 
         Rectangle lr = OnlineListingsRect();
         DrawRectangleRec(lr, Color{7, 13, 24, 255});
@@ -4968,13 +4968,13 @@ struct AnimeUI {
             DrawUIText(FitText(onlineMessage, 12, 716.0f, true).c_str(), 42, 481, 12,
                        onlineMessageGood ? green : red, true);
         } else {
-            DrawUIText("Válassz tárgyat a hátizsákból és a katalógusból, majd adj fel ajánlatot, vagy fogadj el egyet.",
+            DrawUIText("",
                        42, 481, 12, muted);
         }
 
         DrawButton(OnlineAcceptRect(), "ELFOGADÁS", accent);
         DrawButton(OnlineCancelRect(), "TÖRLÉS", accent);
-        DrawUIText("[TAB]: Panel  |  [FEL-LE]: Választás  |  [ENTER]: Ajánlat / Elfogadás  |  [DEL]: Törlés  |  [F5]: Frissítés",
+        DrawUIText("",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
@@ -5156,7 +5156,7 @@ struct AnimeUI {
         }
         DrawButton(LobbyLeaveRect(), leaveLabel, selectedMine ? Color{255, 120, 120, 255} : Color{110, 125, 145, 255});
 
-        DrawWrappedText("A vezér törléssel az egész klánt megszünteti. A meghívott játékos a saját fiókjával tudja elfogadni.",
+        DrawWrappedText("",
                         408, 450, 11, 350, 14, muted);
         if (!lobbyMessage.empty()) {
             DrawUIText(FitText(lobbyMessage, 12, 716.0f, true).c_str(), 42, 520, 12,
@@ -5165,7 +5165,7 @@ struct AnimeUI {
             DrawUIText("Hozz létre klánt, hívj meg játékost, vagy fogadj el egy beérkező meghívásodat.",
                        42, 520, 12, muted);
         }
-        DrawUIText("[TAB]: Panel  |  [FEL-LE]: Választás  |  [ENTER]: Meghívás / Elfogadás  |  [DEL]: Elutasítás  |  [F5]: Frissítés",
+        DrawUIText("",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
@@ -5303,9 +5303,9 @@ struct AnimeUI {
             }
         } else {
             DrawUIText("FELADAT: nincs", (int)tb.x + 10, (int)tb.y + 7, 12, accent, true);
-            DrawUIText("Válassz feladatot lent, majd nyomd meg az INDÍTÁS gombot.",
+            DrawUIText("",
                        (int)tb.x + 10, (int)tb.y + 28, 11, muted);
-            DrawUIText("A kész feladat jutalmát a BESZEDÉS gombbal kapod meg.",
+            DrawUIText("",
                        (int)tb.x + 10, (int)tb.y + 44, 11, muted);
         }
 
@@ -5350,10 +5350,10 @@ struct AnimeUI {
             DrawUIText(FitText(petMessage, 12, 716.0f, true).c_str(), 42, 482, 12,
                        petMessageGood ? green : red, true);
         } else {
-            DrawUIText("Petek, botok, farm botok és speckók dolgozhatnak neked – válassz feladatot és szedd be a jutalmat.",
+            DrawUIText("",
                        42, 482, 12, muted);
         }
-        DrawUIText("[TAB]: Panel  |  [FEL-LE]: Választás  |  [ENTER]: Feladat indítása  |  [SPACE]: Jutalom beszedése",
+        DrawUIText("",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
@@ -5464,7 +5464,7 @@ struct AnimeUI {
                        (int)ar.x + 10, (int)rr.y + 20, 11, muted);
         }
         EndScissorMode();
-        if (sn == 0) DrawUIText("Még nincs árnyékkatonád. Teljesíts kaput, majd nyerj ki árnyékot!",
+        if (sn == 0) DrawUIText("Nincs árnyék.",
                                 (int)ar.x + 10, (int)ar.y + 10, 12, muted);
         DrawScrollbar(ar, sn, ShadowArmyVisibleRows, shadowUnitScroll);
 
@@ -5491,8 +5491,8 @@ struct AnimeUI {
                            (int)info.x + 10, (int)info.y + 79, 11, gold);
             }
         } else {
-            DrawUIText("Válassz ki egy árnyékot a jobb felső listából.", (int)info.x + 10, (int)info.y + 12, 12, muted);
-            DrawUIText("Az árnyéksereg ereje növeli a támadásodat és a védelmedet.",
+            DrawUIText("", (int)info.x + 10, (int)info.y + 12, 12, muted);
+            DrawUIText("",
                        (int)info.x + 10, (int)info.y + 30, 11, muted);
         }
 
@@ -5505,10 +5505,10 @@ struct AnimeUI {
             DrawUIText(FitText(shadowMessage, 12, 716.0f, true).c_str(), 42, 514, 12,
                        shadowMessageGood ? green : red, true);
         } else {
-            DrawUIText("Teljesíts egy kaput a KÜLDETÉSEKnél, majd itt nyerd ki az árnyékát. Az árnyak passzív bónuszt adnak.",
+            DrawUIText("",
                        42, 514, 12, muted);
         }
-        DrawUIText("[TAB]: Panel  |  [FEL-LE]: Választás  |  [ENTER]: Kinyerés / Szintlépés  |  [DEL]: Elengedés",
+        DrawUIText("",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
@@ -5585,15 +5585,6 @@ struct AnimeUI {
             DrawUIText(FitText("Cél: " + duelTargetName, 12, 180.0f).c_str(), 242, 364, 12, gold);
         }
 
-        Rectangle ib = Rectangle{42, 398, 350, 90};
-        DrawRectangleRec(ib, Color{10, 20, 36, 255});
-        DrawRectangleLinesEx(ib, 1.0f, Fade(accent, 0.35f));
-        DrawUIText("PÁRBAJ SZABÁLYOK", (int)ib.x + 10, (int)ib.y + 7, 12, accent, true);
-        DrawWrappedText("Erő = Támadás×2 + Védelem + Életerő/5 + Sebesség + Kritikus×3 + Szint×10",
-                        (int)ib.x + 10, (int)ib.y + 24, 10, (int)ib.width - 20, 13, muted);
-        DrawUIText("A kihívott fél elfogadásakor a szerver dönti el a párbajt.",
-                   (int)ib.x + 10, (int)ib.y + 64, 10, muted);
-
         // Jobb oldal: kihívások listája
         std::string user = loginUser.empty() ? std::string("jatekos") : loginUser;
         int dn = (int)duels.size();
@@ -5643,10 +5634,10 @@ struct AnimeUI {
         DrawButton(DuelDeclineRect(), "ELUTASÍTÁS", accent);
         DrawButton(DuelCancelRect(), "VISSZAVONÁS", accent);
 
-        Rectangle rb = DuelResultBoxRect();
-        DrawRectangleRec(rb, Color{10, 20, 36, 255});
-        DrawRectangleLinesEx(rb, 1.0f, Fade(accent, 0.35f));
         if (!duelResults.empty()) {
+            Rectangle rb = DuelResultBoxRect();
+            DrawRectangleRec(rb, Color{10, 20, 36, 255});
+            DrawRectangleLinesEx(rb, 1.0f, Fade(accent, 0.35f));
             const DuelInfo& r = duelResults.back();
             bool userWon = (r.winner == user);
             DrawUIText("LEGUTÓBBI PÁRBAJ EREDMÉNYE", (int)rb.x + 10, (int)rb.y + 6, 11, accent, true);
@@ -5658,20 +5649,16 @@ struct AnimeUI {
                        (int)rb.x + 10, (int)rb.y + 40, 12, gold, true);
             DrawUIText(userWon ? "TE NYERTED EZT A PÁRBAJT!" : "EZT A PÁRBAJT ELVESZÍTETTED.",
                        (int)rb.x + 10, (int)rb.y + 57, 11, userWon ? green : red, true);
-        } else {
-            DrawUIText("LEGUTÓBBI PÁRBAJ EREDMÉNYE", (int)rb.x + 10, (int)rb.y + 6, 11, accent, true);
-            DrawUIText("Itt jelenik meg az elfogadott párbaj eredménye és győztese.",
-                       (int)rb.x + 10, (int)rb.y + 26, 11, muted);
         }
 
         if (!duelMessage.empty()) {
             DrawUIText(FitText(duelMessage, 12, 716.0f, true).c_str(), 42, 516, 12,
                        duelMessageGood ? green : red, true);
         } else {
-            DrawUIText("Válassz játékost, hívd ki párbajra, vagy fogadd el / utasítsd el a beérkező kihívásokat.",
+            DrawUIText("",
                        42, 516, 12, muted);
         }
-        DrawUIText("[TAB]: Panel | [FEL-LE]: Választás | [ENTER]: Hívás / Elfogadás | [DEL]: Elutasít / Visszavon | [F5]: Frissítés",
+        DrawUIText("",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 11, Color{120, 140, 165, 255});
     }
 
@@ -5689,7 +5676,7 @@ struct AnimeUI {
         DrawLine((int)panel.x + 20, (int)panel.y + 48, (int)(panel.x + panel.width) - 20,
                  (int)panel.y + 48, Fade(accent, 0.4f));
 
-        DrawUIText("GOOGLE MAPS ENCODED POLYLINE (overview_polyline):", 42, 82, 12, accent, true);
+        DrawUIText("ENCODED POLYLINE:", 42, 82, 12, accent, true);
         Rectangle ir = RouteInputRect();
         DrawRectangleRec(ir, Color{6, 11, 20, 255});
         DrawRectangleLinesEx(ir, 1.0f, routeInputFocused ? gold : Fade(accent, 0.45f));
@@ -5720,7 +5707,7 @@ struct AnimeUI {
         for (int y = (int)cv.y + 32; y < (int)(cv.y + cv.height); y += 32) {
             DrawLine((int)cv.x + 1, y, (int)(cv.x + cv.width) - 1, y, Color{14, 26, 44, 255});
         }
-        DrawUIText("GOOGLE MAPS POLYLINE // VERTEX PÁLYA", (int)cv.x + 8, (int)cv.y + 6, 10, Color{90, 115, 145, 255});
+        DrawUIText("", (int)cv.x + 8, (int)cv.y + 6, 10, Color{90, 115, 145, 255});
 
         if (routePoints.size() >= 2) {
             double minLat = routePoints[0].lat, maxLat = routePoints[0].lat;
@@ -5769,9 +5756,9 @@ struct AnimeUI {
             DrawUIText("START", (int)screen.front().x + 8, (int)screen.front().y + 6, 10, green, true);
             DrawUIText("CÉL", (int)screen.back().x + 8, (int)screen.back().y + 6, 10, gold, true);
         } else {
-            DrawUIText("Nincs pálya. Illessz be egy Google Maps encoded polyline-t,",
+            DrawUIText("Nincs pálya.",
                        (int)cv.x + 30, (int)cv.y + 140, 12, muted);
-            DrawUIText("vagy nyomd meg az ALAP PÉLDA gombot!",
+            DrawUIText("",
                        (int)cv.x + 30, (int)cv.y + 158, 12, muted);
         }
 
@@ -5803,7 +5790,7 @@ struct AnimeUI {
                        (int)info.x + 10, y, 10, muted);
         }
         y = (int)(info.y + info.height) - 18;
-        DrawUIText("Google Directions API: overview_polyline.points", (int)info.x + 10, y, 9, Color{100, 120, 148, 255});
+        DrawUIText("", (int)info.x + 10, y, 9, Color{100, 120, 148, 255});
 
         DrawButton(RouteSampleRect(), "ALAP PÉLDA", accent);
         DrawButton(RouteSaveRect(), "MENTÉS (route.tsv)", accent);
@@ -5812,10 +5799,10 @@ struct AnimeUI {
             DrawUIText(FitText(routeMessage, 12, 716.0f, true).c_str(), 42, 516, 12,
                        routeMessageGood ? green : red, true);
         } else {
-            DrawUIText("A Google Maps Directions API válaszából az overview_polyline.points értékét illeszd be, majd GENERÁLÁS.",
+            DrawUIText("",
                        42, 516, 12, muted);
         }
-        DrawUIText("[ENTER]: Generálás  |  [TAB/ESC]: Mező elhagyása  |  [F5]: Mentés  |  Alapértelmezett: Budapest, Andrássy út – Hősök tere",
+        DrawUIText("",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 11, Color{120, 140, 165, 255});
     }
 
@@ -5836,7 +5823,7 @@ struct AnimeUI {
         DrawUIText("RENDSZER BEJELENTKEZÉS", (int)panel.x + 28, (int)panel.y + 20, 20, accent, true);
         DrawLine((int)panel.x + 24, (int)panel.y + 52, (int)(panel.x + panel.width) - 24, (int)panel.y + 52,
                  Fade(accent, 0.4f));
-        DrawUIText("Add meg a belépési adataidat a Rendszer használatához.",
+        DrawUIText("",
                    (int)panel.x + 28, (int)panel.y + 62, 12, muted);
 
         DrawUIText("FELHASZNÁLÓNÉV", (int)panel.x + 28, (int)panel.y + 86, 13, accent, true);
@@ -5874,18 +5861,6 @@ struct AnimeUI {
                        (int)panel.y + 278, 13, loginMessageGood ? good : bad, true);
         }
 
-        DrawLine((int)panel.x + 24, (int)panel.y + 302, (int)(panel.x + panel.width) - 24, (int)panel.y + 302,
-                 Fade(accent, 0.25f));
-        const char* hint1 = "Alapértelmezett fiók: sungjinwoo / shadow123";
-        float hw1 = TextWidth(hint1, 12);
-        DrawUIText(hint1, (int)(panel.x + (panel.width - hw1) / 2.0f), (int)panel.y + 314, 12, muted);
-        const char* hint2 = "Új fiókot a REGISZTRÁCIÓ gombbal hozhatsz létre.";
-        float hw2 = TextWidth(hint2, 12);
-        DrawUIText(hint2, (int)(panel.x + (panel.width - hw2) / 2.0f), (int)panel.y + 332, 12, muted);
-
-        const char* footer = "[Tab]: mező váltás   |   [Enter]: belépés   |   [ESC]: kilépés";
-        float fw = TextWidth(footer, 13);
-        DrawUIText(footer, (int)((800.0f - fw) / 2.0f), 536, 13, accent);
     }
 
     void DrawToast() const {
@@ -5928,7 +5903,7 @@ struct AnimeUI {
             return;
         }
 
-        DrawUIText("JÁTÉKOS: SUNG JINWOO // [RENDSZER-INTERFÉSZ]", 45, 34, 20, accent, true);
+        DrawUIText("RENDSZER", 45, 34, 20, accent, true);
         DrawUIText(TextFormat("SZINT: %d  |  PONT: %d  |  XP: %d/%d",
                               state.level, state.statPoints, state.xp, state.XpToNext()),
                    45, 67, 15, Color{230, 236, 245, 255});
@@ -5943,7 +5918,7 @@ struct AnimeUI {
         DrawStatsPage(state, accent);
 
         DrawLine(45, 535, 755, 535, accent);
-        DrawUIText("[Q/W/E/R/T]: Statok  |  [F10]: Kijelentkezés  |  [ESC]: Kilépés", 45, 546, 13, accent);
+        DrawUIText("", 45, 546, 13, accent);
         DrawButton(InventoryButtonRect(), "INVENTORY", accent, activeWindow == Window::Inventory);
         DrawButton(MarketButtonRect(), "PIAC", accent, activeWindow == Window::Market);
         DrawButton(DisplayButtonRect(), "KÉPERNYŐ", accent, activeWindow == Window::Display);
