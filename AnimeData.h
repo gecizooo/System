@@ -90,6 +90,15 @@ struct ClassEntry {
     std::string description;
 };
 
+struct PetBot {
+    std::string name;
+    std::string type;   // PET, BOT, FARM BOT, SPECKÓ
+    int taskId = -1;    // -1 = nincs feladat
+    long long taskStarted = 0;
+    long long taskEnds = 0;
+    int cycles = 0;     // befejezett feladatok száma
+};
+
 struct GateResult {
     bool ok = false;
     int xpGained = 0;
@@ -133,6 +142,26 @@ struct SystemState {
 
     std::vector<ClassEntry> classes;
     int activeClass = -1;
+
+    std::vector<PetBot> pets = {
+        {"Árnyékfarkas", "PET", -1, 0, 0, 0},
+        {"Bánya Bot", "BOT", -1, 0, 0, 0},
+        {"Farm Bot 01", "FARM BOT", -1, 0, 0, 0},
+        {"Speckó Őrszem", "SPECKÓ", -1, 0, 0, 0}
+    };
+
+    int AddXp(int amount) {
+        if (amount <= 0) return 0;
+        xp += amount;
+        int levels = 0;
+        while (xp >= XpToNext()) {
+            xp -= XpToNext();
+            level++;
+            statPoints += 3;
+            levels++;
+        }
+        return levels;
+    }
 
     const ClassEntry* ActiveClass() const {
         if (activeClass >= 0 && activeClass < (int)classes.size()) return &classes[activeClass];

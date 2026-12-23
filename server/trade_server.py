@@ -53,7 +53,10 @@ def now_iso():
 
 
 def empty_db():
-    return {"next_listing_id": 1, "next_claim_id": 1, "listings": [], "claims": []}
+    return {
+        "next_listing_id": 1, "next_claim_id": 1, "listings": [], "claims": [],
+        "next_lobby_id": 1, "next_invite_id": 1, "lobbies": [], "invites": [],
+    }
 
 
 def load_db():
@@ -67,6 +70,10 @@ def load_db():
         data.setdefault("next_claim_id", 1)
         data.setdefault("listings", [])
         data.setdefault("claims", [])
+        data.setdefault("next_lobby_id", 1)
+        data.setdefault("next_invite_id", 1)
+        data.setdefault("lobbies", [])
+        data.setdefault("invites", [])
         return data
     except Exception:
         return empty_db()
@@ -93,6 +100,12 @@ def public_listing(l):
     out = dict(l)
     out.setdefault("have_name", ITEMS.get(l.get("have_code"), {}).get("name", l.get("have_code", "")))
     out.setdefault("want_name", ITEMS.get(l.get("want_code"), {}).get("name", l.get("want_code", "")))
+    return out
+
+
+def public_lobby(l):
+    out = dict(l)
+    out["members"] = list(l.get("members", []))
     return out
 
 
@@ -132,6 +145,11 @@ INDEX_HTML = """<!doctype html>
     <p><button onclick="loadListings()">Frissítés</button></p>
   </div>
 
+  <h2>Aktív lobbik / klánok</h2>
+  <div class="box">
+    <div id="lobbies" class="empty">Betöltés...</div>
+  </div>
+
   <h2>API végpontok</h2>
   <div class="box">
     <p><code>GET /api/status</code> – szerver állapota</p>
@@ -142,6 +160,13 @@ INDEX_HTML = """<!doctype html>
     <p><code>POST /api/listings/&lt;id&gt;/cancel</code> – saját ajánlat törlése: <code>{"user":"név"}</code></p>
     <p><code>GET /api/claims?user=név</code> – jóváírások lekérése</p>
     <p><code>POST /api/claims/collect</code> – jóváírások begyűjtése: <code>{"user":"név"}</code></p>
+    <p><code>GET /api/lobbies</code> – lobbik / klánok listája</p>
+    <p><code>POST /api/lobbies</code> – új lobbi / klán: <code>{"name":"Klán név","leader":"név"}</code></p>
+    <p><code>POST /api/lobbies/&lt;id&gt;/invite</code> – meghívás: <code>{"from":"név","to":"másik név"}</code></p>
+    <p><code>GET /api/invites?user=név</code> – beérkező meghívások</p>
+    <p><code>POST /api/invites/&lt;id&gt;/accept</code> – meghívás elfogadása: <code>{"user":"név"}</code></p>
+    <p><code>POST /api/invites/&lt;id&gt;/decline</code> – meghívás elutasítása: <code>{"user":"név"}</code></p>
+    <p><code>POST /api/lobbies/&lt;id&gt;/leave</code> – kilépés / vezérnél törlés: <code>{"user":"név"}</code></p>
   </div>
 </div>
 <script>
@@ -165,8 +190,30 @@ async function loadListings() {
     box.textContent = 'Hiba az ajánlatok betöltésekor.';
   }
 }
+async function loadLobbies() {
+  const box = document.getElementById('lobbies');
+  try {
+    const r = await fetch('/api/lobbies');
+    const d = await r.json();
+    const ls = d.lobbies || [];
+    if (!ls.length) { box.className = 'empty'; box.textContent = 'Nincs aktív lobbi / klán.'; return; }
+    box.className = '';
+    let h = '<table><tr><th>#</th><th>Klán név</th><th>Vezér</th><th>Tagok</th><th>Létrehozva</th></tr>';
+    for (const l of ls) {
+      h += '<tr><td class="id">#' + l.id + '</td><td>' + l.name + '</td><td>' + l.leader +
+           '</td><td>' + (l.members || []).join(', ') + '</td><td>' + (l.created_at || '') + '</td></tr>';
+    }
+    h += '</table>';
+    box.innerHTML = h;
+  } catch (e) {
+    box.className = 'empty';
+    box.textContent = 'Hiba a lobbik betöltésekor.';
+  }
+}
 loadListings();
 setInterval(loadListings, 5000);
+loadLobbies();
+setInterval(loadLobbies, 5000);
 </script>
 </body>
 </html>
@@ -265,6 +312,25 @@ class TradeHandler(BaseHTTPRequestHandler):
             self.send_json({"ok": True, "listings": out})
             return
 
+        if path == "/api/lobbies":
+            with LOCK:
+                out = [public_lobby(l) for l in DB["lobbies"]]
+            self.send_json({"ok": True, "lobbies": out})
+            return
+
+        if path == "/api/invites":
+            user = query.get("user", [""])[0]
+            if not user:
+                self.send_error_json("Hiányzó user paraméter")
+                return
+            with LOCK:
+                lobby_ids = {int(l.get("id", -1)) for l in DB["lobbies"]}
+                out = [dict(i) for i in DB["invites"]
+                       if i.get("to") == user and i.get("status") == "pending"
+                       and int(i.get("lobby_id", -1)) in lobby_ids]
+            self.send_json({"ok": True, "invites": out})
+            return
+
         if path == "/api/claims":
             user = query.get("user", [""])[0]
             if not user:
@@ -299,6 +365,30 @@ class TradeHandler(BaseHTTPRequestHandler):
 
         if path == "/api/claims/collect":
             self.collect_claims(body)
+            return
+
+        if path == "/api/lobbies":
+            self.create_lobby(body)
+            return
+
+        m = re.fullmatch(r"/api/lobbies/(\d+)/invite", path)
+        if m:
+            self.invite_to_lobby(int(m.group(1)), body)
+            return
+
+        m = re.fullmatch(r"/api/lobbies/(\d+)/leave", path)
+        if m:
+            self.leave_lobby(int(m.group(1)), body)
+            return
+
+        m = re.fullmatch(r"/api/invites/(\d+)/accept", path)
+        if m:
+            self.accept_invite(int(m.group(1)), body)
+            return
+
+        m = re.fullmatch(r"/api/invites/(\d+)/decline", path)
+        if m:
+            self.decline_invite(int(m.group(1)), body)
             return
 
         self.send_error_json("Ismeretlen végpont: " + path, 404)
@@ -430,6 +520,151 @@ class TradeHandler(BaseHTTPRequestHandler):
             if out:
                 save_db(DB)
         self.send_json({"ok": True, "claims": out, "message": "Jóváírások begyűjtve"})
+
+
+    # ---------- Lobbi / klán ----------
+    def create_lobby(self, body):
+        name = str(body.get("name", "")).strip()
+        leader = body.get("leader", "")
+        if not self.valid_text(name, 32):
+            self.send_error_json("A klán / lobbi név 1-32 karakter legyen")
+            return
+        if not self.valid_text(leader, 32):
+            self.send_error_json("Hibás vezér név")
+            return
+        with LOCK:
+            if any(l.get("name", "").lower() == name.lower() for l in DB["lobbies"]):
+                self.send_error_json("Már van ilyen nevű lobbi / klán", 409)
+                return
+            lid = int(DB["next_lobby_id"])
+            DB["next_lobby_id"] = lid + 1
+            lobby = {
+                "id": lid,
+                "name": name,
+                "leader": leader,
+                "members": [leader],
+                "created_at": now_iso(),
+            }
+            DB["lobbies"].append(lobby)
+            save_db(DB)
+        self.send_json({"ok": True, "lobby": public_lobby(lobby), "message": "Lobbi / klán létrehozva"}, 201)
+
+    def invite_to_lobby(self, lobby_id, body):
+        sender = body.get("from", "")
+        target = str(body.get("to", "")).strip()
+        if not self.valid_text(sender, 32) or not self.valid_text(target, 32):
+            self.send_error_json("Hibás meghívó vagy meghívott név")
+            return
+        if sender == target:
+            self.send_error_json("Saját magadat nem hívhatod meg")
+            return
+        with LOCK:
+            lobby = next((l for l in DB["lobbies"] if int(l.get("id", -1)) == lobby_id), None)
+            if lobby is None:
+                self.send_error_json("Nem létező lobbi", 404)
+                return
+            if sender not in lobby.get("members", []):
+                self.send_error_json("Csak a lobbi tagja hívhat meg játékost", 403)
+                return
+            if target in lobby.get("members", []):
+                self.send_error_json("Ez a játékos már tagja a lobbinak", 409)
+                return
+            duplicate = any(i for i in DB["invites"]
+                            if int(i.get("lobby_id", -1)) == lobby_id and i.get("to") == target
+                            and i.get("status") == "pending")
+            if duplicate:
+                self.send_error_json("Ez a játékos már meg van hívva ebbe a lobbiba", 409)
+                return
+            iid = int(DB["next_invite_id"])
+            DB["next_invite_id"] = iid + 1
+            invite = {
+                "id": iid,
+                "lobby_id": lobby_id,
+                "lobby_name": lobby["name"],
+                "from": sender,
+                "to": target,
+                "status": "pending",
+                "created_at": now_iso(),
+            }
+            DB["invites"].append(invite)
+            save_db(DB)
+        self.send_json({"ok": True, "invite": invite, "message": "Meghívás elküldve"}, 201)
+
+    def accept_invite(self, invite_id, body):
+        user = body.get("user", "")
+        if not self.valid_text(user, 32):
+            self.send_error_json("Hibás felhasználónév")
+            return
+        with LOCK:
+            invite = next((i for i in DB["invites"] if int(i.get("id", -1)) == invite_id), None)
+            if invite is None:
+                self.send_error_json("Nem létező meghívás", 404)
+                return
+            if invite.get("status") != "pending":
+                self.send_error_json("Ez a meghívás már nem aktív", 409)
+                return
+            if invite.get("to") != user:
+                self.send_error_json("Ez a meghívás nem neked szól", 403)
+                return
+            lobby = next((l for l in DB["lobbies"] if int(l.get("id", -1)) == int(invite.get("lobby_id", -1))), None)
+            if lobby is None:
+                self.send_error_json("A lobbi már nem létezik", 404)
+                return
+            members = lobby.setdefault("members", [])
+            if user not in members:
+                members.append(user)
+            invite["status"] = "accepted"
+            invite["accepted_at"] = now_iso()
+            save_db(DB)
+        self.send_json({"ok": True, "invite": invite, "lobby": public_lobby(lobby),
+                        "message": "Csatlakoztál a lobbihoz"})
+
+    def decline_invite(self, invite_id, body):
+        user = body.get("user", "")
+        if not self.valid_text(user, 32):
+            self.send_error_json("Hibás felhasználónév")
+            return
+        with LOCK:
+            invite = next((i for i in DB["invites"] if int(i.get("id", -1)) == invite_id), None)
+            if invite is None:
+                self.send_error_json("Nem létező meghívás", 404)
+                return
+            if invite.get("status") != "pending":
+                self.send_error_json("Ez a meghívás már nem aktív", 409)
+                return
+            if invite.get("to") != user:
+                self.send_error_json("Ez a meghívás nem neked szól", 403)
+                return
+            invite["status"] = "declined"
+            invite["declined_at"] = now_iso()
+            save_db(DB)
+        self.send_json({"ok": True, "invite": invite, "message": "Meghívás elutasítva"})
+
+    def leave_lobby(self, lobby_id, body):
+        user = body.get("user", "")
+        if not self.valid_text(user, 32):
+            self.send_error_json("Hibás felhasználónév")
+            return
+        with LOCK:
+            lobby = next((l for l in DB["lobbies"] if int(l.get("id", -1)) == lobby_id), None)
+            if lobby is None:
+                self.send_error_json("Nem létező lobbi", 404)
+                return
+            if user not in lobby.get("members", []):
+                self.send_error_json("Nem vagy tagja ennek a lobbinak", 403)
+                return
+            deleted = (lobby.get("leader") == user)
+            if deleted:
+                DB["lobbies"] = [l for l in DB["lobbies"] if int(l.get("id", -1)) != lobby_id]
+                for inv in DB["invites"]:
+                    if int(inv.get("lobby_id", -1)) == lobby_id and inv.get("status") == "pending":
+                        inv["status"] = "cancelled"
+                message = "Lobbi / klán törölve"
+            else:
+                lobby["members"] = [m for m in lobby.get("members", []) if m != user]
+                message = "Kiléptél a lobbiból"
+            save_db(DB)
+        self.send_json({"ok": True, "deleted": deleted, "message": message})
 
 
 def main():

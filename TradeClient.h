@@ -435,3 +435,192 @@ inline bool TradeCollectClaims(const std::string& baseUrl, const std::string& us
     message = "JÓVÁÍRÁSOK BEGYŰJTVE";
     return true;
 }
+
+// ---------------------------------------------------------------- Lobbi / klán API
+inline std::string UrlEncode(const std::string& s) {
+    static const char* hex = "0123456789ABCDEF";
+    std::string out;
+    for (unsigned char c : s) {
+        if (std::isalnum(c) || c == '-' || c == '_' || c == '.' || c == '~') {
+            out += (char)c;
+        } else {
+            out += '%';
+            out += hex[c >> 4];
+            out += hex[c & 15];
+        }
+    }
+    return out;
+}
+
+inline std::vector<std::string> JsonGetStringArray(const std::string& obj, const std::string& key) {
+    std::vector<std::string> out;
+    bool found = false;
+    std::string rest = JsonValueAfterKey(obj, key, found);
+    if (!found) return out;
+    size_t lb = rest.find('[');
+    if (lb == std::string::npos) return out;
+    size_t i = lb + 1;
+    while (i < rest.size()) {
+        while (i < rest.size() && rest[i] != '"' && rest[i] != ']') i++;
+        if (i >= rest.size() || rest[i] == ']') break;
+        i++;
+        std::string val;
+        while (i < rest.size()) {
+            char c = rest[i++];
+            if (c == '"') break;
+            if (c == '\\' && i < rest.size()) {
+                char e = rest[i++];
+                switch (e) {
+                    case 'n': val += '\n'; break;
+                    case 'r': val += '\r'; break;
+                    case 't': val += '\t'; break;
+                    case 'u': {
+                        if (i + 4 <= rest.size()) {
+                            unsigned int cp = (unsigned int)std::strtoul(rest.substr(i, 4).c_str(), nullptr, 16);
+                            i += 4;
+                            val += (cp < 0x80) ? (char)cp : '?';
+                        }
+                        break;
+                    }
+                    default: val += e; break;
+                }
+            } else {
+                val += c;
+            }
+        }
+        out.push_back(val);
+    }
+    return out;
+}
+
+struct LobbyInfo {
+    int id = 0;
+    std::string name;
+    std::string leader;
+    std::vector<std::string> members;
+    std::string createdAt;
+};
+
+struct LobbyInvite {
+    int id = 0;
+    int lobbyId = 0;
+    std::string lobbyName;
+    std::string from;
+    std::string to;
+    std::string status;
+    std::string createdAt;
+};
+
+inline LobbyInfo ParseLobby(const std::string& obj) {
+    LobbyInfo l;
+    l.id = JsonGetInt(obj, "id", 0);
+    l.name = JsonGetString(obj, "name");
+    l.leader = JsonGetString(obj, "leader");
+    l.members = JsonGetStringArray(obj, "members");
+    l.createdAt = JsonGetString(obj, "created_at");
+    return l;
+}
+
+inline LobbyInvite ParseLobbyInvite(const std::string& obj) {
+    LobbyInvite i;
+    i.id = JsonGetInt(obj, "id", 0);
+    i.lobbyId = JsonGetInt(obj, "lobby_id", 0);
+    i.lobbyName = JsonGetString(obj, "lobby_name");
+    i.from = JsonGetString(obj, "from");
+    i.to = JsonGetString(obj, "to");
+    i.status = JsonGetString(obj, "status", "pending");
+    i.createdAt = JsonGetString(obj, "created_at");
+    return i;
+}
+
+inline bool TradeFetchLobbies(const std::string& baseUrl, std::vector<LobbyInfo>& out, std::string& message) {
+    out.clear();
+    std::string base = TrimTrailingSlashes(baseUrl);
+    HttpResult hr = HttpRequest("GET", base + "/api/lobbies");
+    if (hr.status == 0) { message = hr.error; return false; }
+    if (!hr.ok || !JsonGetBool(hr.body, "ok", false)) { message = TradeErrorText(hr); return false; }
+    for (const auto& o : JsonGetObjectArray(hr.body, "lobbies")) {
+        out.push_back(ParseLobby(o));
+    }
+    message = "LOBBILISTA FRISSÍTVE";
+    return true;
+}
+
+inline bool TradeCreateLobby(const std::string& baseUrl, const std::string& name, const std::string& leader,
+                             LobbyInfo& created, std::string& message) {
+    std::string base = TrimTrailingSlashes(baseUrl);
+    std::string body = "{\"name\":\"" + JsonEscape(name) + "\",\"leader\":\"" + JsonEscape(leader) + "\"}";
+    HttpResult hr = HttpRequest("POST", base + "/api/lobbies", body);
+    if (hr.status == 0) { message = hr.error; return false; }
+    if (!hr.ok || !JsonGetBool(hr.body, "ok", false)) { message = TradeErrorText(hr); return false; }
+    std::string lo = JsonGetObject(hr.body, "lobby");
+    if (lo.empty()) { message = "Hibás szerverválasz (nincs lobby)"; return false; }
+    created = ParseLobby(lo);
+    message = "LOBBI LÉTREHOZVA";
+    return true;
+}
+
+inline bool TradeFetchInvites(const std::string& baseUrl, const std::string& user,
+                              std::vector<LobbyInvite>& out, std::string& message) {
+    out.clear();
+    std::string base = TrimTrailingSlashes(baseUrl);
+    HttpResult hr = HttpRequest("GET", base + "/api/invites?user=" + UrlEncode(user));
+    if (hr.status == 0) { message = hr.error; return false; }
+    if (!hr.ok || !JsonGetBool(hr.body, "ok", false)) { message = TradeErrorText(hr); return false; }
+    for (const auto& o : JsonGetObjectArray(hr.body, "invites")) {
+        out.push_back(ParseLobbyInvite(o));
+    }
+    message = "MEGHÍVÁSOK FRISSÍTVE";
+    return true;
+}
+
+inline bool TradeInviteToLobby(const std::string& baseUrl, int lobbyId, const std::string& from,
+                               const std::string& to, LobbyInvite& invite, std::string& message) {
+    std::string base = TrimTrailingSlashes(baseUrl);
+    std::string body = "{\"from\":\"" + JsonEscape(from) + "\",\"to\":\"" + JsonEscape(to) + "\"}";
+    HttpResult hr = HttpRequest("POST", base + "/api/lobbies/" + std::to_string(lobbyId) + "/invite", body);
+    if (hr.status == 0) { message = hr.error; return false; }
+    if (!hr.ok || !JsonGetBool(hr.body, "ok", false)) { message = TradeErrorText(hr); return false; }
+    std::string io = JsonGetObject(hr.body, "invite");
+    if (io.empty()) { message = "Hibás szerverválasz (nincs invite)"; return false; }
+    invite = ParseLobbyInvite(io);
+    message = "MEGHÍVÁS ELKÜLDVE";
+    return true;
+}
+
+inline bool TradeAcceptInvite(const std::string& baseUrl, int inviteId, const std::string& user,
+                              LobbyInfo& lobby, std::string& message) {
+    std::string base = TrimTrailingSlashes(baseUrl);
+    std::string body = "{\"user\":\"" + JsonEscape(user) + "\"}";
+    HttpResult hr = HttpRequest("POST", base + "/api/invites/" + std::to_string(inviteId) + "/accept", body);
+    if (hr.status == 0) { message = hr.error; return false; }
+    if (!hr.ok || !JsonGetBool(hr.body, "ok", false)) { message = TradeErrorText(hr); return false; }
+    std::string lo = JsonGetObject(hr.body, "lobby");
+    if (lo.empty()) { message = "Hibás szerverválasz (nincs lobby)"; return false; }
+    lobby = ParseLobby(lo);
+    message = "CSATLAKOZTÁL A LOBBYHOZ";
+    return true;
+}
+
+inline bool TradeDeclineInvite(const std::string& baseUrl, int inviteId, const std::string& user, std::string& message) {
+    std::string base = TrimTrailingSlashes(baseUrl);
+    std::string body = "{\"user\":\"" + JsonEscape(user) + "\"}";
+    HttpResult hr = HttpRequest("POST", base + "/api/invites/" + std::to_string(inviteId) + "/decline", body);
+    if (hr.status == 0) { message = hr.error; return false; }
+    if (!hr.ok || !JsonGetBool(hr.body, "ok", false)) { message = TradeErrorText(hr); return false; }
+    message = "MEGHÍVÁS ELUTASÍTVA";
+    return true;
+}
+
+inline bool TradeLeaveLobby(const std::string& baseUrl, int lobbyId, const std::string& user,
+                            bool& deleted, std::string& message) {
+    deleted = false;
+    std::string base = TrimTrailingSlashes(baseUrl);
+    std::string body = "{\"user\":\"" + JsonEscape(user) + "\"}";
+    HttpResult hr = HttpRequest("POST", base + "/api/lobbies/" + std::to_string(lobbyId) + "/leave", body);
+    if (hr.status == 0) { message = hr.error; return false; }
+    if (!hr.ok || !JsonGetBool(hr.body, "ok", false)) { message = TradeErrorText(hr); return false; }
+    deleted = JsonGetBool(hr.body, "deleted", false);
+    message = deleted ? "LOBBI / KLÁN TÖRÖLVE" : "KILÉPTÉL A LOBBYBÓL";
+    return true;
+}

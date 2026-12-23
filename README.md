@@ -11,6 +11,9 @@ A `sdc1/System` SCP-s Rendszer projektjének mintájára készült, anime témá
 - **Anime adatbázis (1051 bejegyzés)**: az `anime_archive.tsv` 51 kézzel írt bejegyzése (árnyak, vadászok, szörnyek, monarchák, világ elemek, 10 manga), valamint az `anime_manga_1000.txt` 1000 tételes anime + manga listája. Utóbbi három kategóriába rendezve jelenik meg: **ANIMÉK – MANGA ALAPÚ** (882), **ANIMÉK – EREDETI** (92), **ANIMÉK – EGYÉB FORRÁS** (26). Kereséssel (cím, kód, év, forrás), kategóriaszűréssel, görgethető listával és részletes adatlappal (év, státusz, manga forrás) böngészhető.
 - **Dungeonok / Kapuk (lista + élő időzítő)**: a **DUNGEON** fülön a 12 dungeon listája látható élő állapottal (**NYITVA / KÖZELGŐ / ZÁRVA**), és minden kapunál: rang, mióta van nyitva (megnyílás időpontja), mikor zár, eltelt idő, zárásig hátralévő idő, folyamatjelző sáv, valamint az ellenfelek listája rangokkal és darabszámmal. A kiválasztott dungeon szerkeszthető (**SZERKESZTÉS** / `E`): név, rang, nyitás percekben (+ már nyitva / - még nyitva lesz), időtartam és ellenfelek; mentés a `dungeons.tsv` fájlba. **ÚJRAINDÍTÁS** (`R`) és **ZÁRÁS** (`C`) gomb is van.
 - **Kasztok (1000 class)**: a **KASZTOK** ablak (`K` billentyű vagy az állapotlapon az `OSZTÁLY:` sorra kattintva) 1000 kasztot tartalmaz: 20 archetípus × 10 elem × 5 fokozat (Kezdő, Haladó, Mester, Nagymester, Legendás). Minden kaszthoz tartozik kód (`CL-0001`–`CL-1000`), archetípus, elem, ritkaság (KÖZÖNSÉGES / RITKA / EPIKUS / LEGENDÁS / MITIKUS), szükséges szint (1 / 3 / 5 / 8 / 12), stat bónusz és leírás. Kereséssel és archetípus-szűrővel böngészhető; a kiválasztott kaszt az `OSZTÁLY:` mezőben jelenik meg, bónuszai pedig hozzáadódnak a statokhoz és a harci értékekhez (Életerő, Mana, Támadás stb.). A szinthez nem elérhető kasztok zároltak („MÉG ZÁRT”). Az adatok a `classes.tsv` fájlból töltődnek.
+- **Barátok (add / remove friend)**: a **JÁTÉKOSOK** ablakban a kiválasztott játékosnál a **BARÁT HOZZÁADÁSA** / **BARÁT ELTÁVOLÍTÁSA** gombbal (`F` billentyű) kezelhető a barátlista. A barátok zölddel és `BARÁT` jelöléssel látszanak, a kategóriaváltóban külön **BARÁTAIM** szűrő van. A lista a `friends.txt` fájlban tárolódik.
+- **Lobbi / klán meghívás**: a **LOBBI / KLÁN** ablak (`L` billentyű, vagy a JÁTÉKOSOK ablak **LOBBI / KLÁN** gombja) klán létrehozását, játékosok meghívását és a beérkező meghívások elfogadását / elutasítását teszi lehetővé. Megadható a **klán név**, látszik a vezér, a tagok listája, a saját tagság `[TAG]` jelölése; a vezér törlése az egész klánt megszünteti. Az adatok az online szerveren (`/api/lobbies`, `/api/invites`) tárolódnak.
+- **Pet / bot / farm bot / speckó feladatok**: a **PET / BOT / FARM** ablak (`P` billentyű, vagy az INVENTORY ablak **PET / BOT** gombja) petek, botok, farm botok és speckók létrehozását és feladatokkal való megbízását teszi lehetővé. Típusonként külön feladatok érhetők el (pl. Őrjárat, Kincs keresés, Piaci figyelő, XP gyűjtés, Arany farm, Tárgy farm, XP farm, Bounty vadászat, Boss farm, Klán erősítés). A feladat valós időben fut, folyamatjelző sávot mutat, majd **BESZEDÉS** gombbal (`SPACE`) a jutalom jóváíródik: arany (`₩`), tárgy a hátizsákba és/vagy XP (szintlépéssel, +3 stat ponttal). Maximum 12 pet / bot lehet.
 - **Online piac / csere (web API)**: a **PIAC** ablakból az **ONLINE PIAC** gombbal vagy `O` billentyűvel nyitható meg (főoldalról szintén `O`). A felület egy HTTP REST API-hoz kapcsolódik (alapértelmezett cím: `server.txt`: `http://127.0.0.1:8080`, a `SZERVER:` mezőben átírható). Saját hátizsák-tárgyat ajánlhatsz fel egy katalógusbeli tárgyért cserébe, az aktív ajánlatokat böngészheted, elfogadhatod (`ELFOGADÁS` / `Enter`), vagy törölheted a sajátodat (`TÖRLÉS` / `Delete`). A feladott tárgy a csere idejére zárolva van; elfogadáskor a vevő megkapja a felajánlott tárgyat, az eladó pedig jóváírásként kapja meg a kért tárgyat (a `KAPCSOLÓDÁS` / `FRISSÍTÉS` begyűjti). A szerver (`server/trade_server.py`) egy weboldalt is kiszolgál az aktív ajánlatokkal.
 - **Inventory és Piac / csere**: **INVENTORY** fül a hátizsákkal (tárgyak, darabszám, ritkaság, érték, leírás, hatás) és egyenleggel (`₩`). A **PIAC** fülön bal oldalon a hátizsák, jobb oldalon a piaci kínálat látható; **VÉTEL** (`V`), **ELADÁS** (`E`) és **CSERE** (`C`) műveletekkel. A csere a kiválasztott hátizsák-tárgyat cseréli a kiválasztott piaci tárgyra; ha az új tárgy drágább, a különbözetet az egyenlegből fizeti, ha olcsóbb, visszatéríti. Az adatok az `items.tsv` fájlból töltődnek (14 tárgy).
 - **Képernyő mód**: ablakos 1200×900, Full HD 1920×1080, teljes képernyő (F11), szabad átméretezés.
@@ -31,6 +34,9 @@ A `sdc1/System` SCP-s Rendszer projektjének mintájára készült, anime témá
 | `INVENTORY` | Hátizsák és tárgy részletek |
 | `PIAC` | Piac / csere (vétel, eladás, tárgycsere) |
 | `O` vagy `ONLINE PIAC` | Online piac / csere a web API szerverrel |
+| `L` vagy `LOBBI / KLÁN` | Lobbi / klán létrehozása, meghívás, csatlakozás |
+| `P` vagy `PET / BOT` | Pet / bot / farm / speckó feladatok |
+| `F` (JÁTÉKOSOK ablakban) | Barát hozzáadása / eltávolítása |
 | `K` vagy `OSZTÁLY:` klikk | Kasztok ablak (1000 class) |
 | `KÉPERNYŐ` | Ablakmódok |
 | `F11` | Teljes képernyő / ablakos váltás |
@@ -43,6 +49,10 @@ Dungeonok ablakban: `FEL/LE` választás, `E` szerkesztés, `R` újraindítás, 
 Piacon: `Tab` lista váltás (hátizsák / piac), `FEL/LE` választás, `V` vétel, `E` eladás, `C` csere; a gombok egérrel is működnek.
 
 Kasztok ablakban: egérrel tallózás, `FEL/LE` választás, `/` keresés, `BAL/JOBB` nyíl archetípus-váltás, `ENTER` vagy a **KASZT KIVÁLASZTÁSA** gomb a kiválasztáshoz.
+
+Lobby / klán ablakban: `Tab` panel váltás (lobbik / játékosok / meghívások), `FEL/LE` választás, `Enter` meghívás vagy meghívás elfogadása, `Delete` meghívás elutasítása, `F5` frissítés; a `KLÁN NÉV:` mezőbe írva és `Enter`-rel klán hozható létre.
+
+Pet / bot ablakban: `Tab` panel váltás (pet / bot lista és feladat lista), `FEL/LE` választás, `Enter` feladat indítása, `SPACE` jutalom beszedése; a felső sorban típus (`PET`, `BOT`, `FARM BOT`, `SPECKÓ`) és név megadásával új hozható létre.
 
 Online piacon: `Tab` panel váltás (hátizsák / katalógus / ajánlatok), `FEL/LE` választás, `Enter` ajánlat feladása vagy elfogadás, `Delete` saját ajánlat törlése, `F5` frissítés; a `SZERVER:` mezőre kattintva átírható a szerver URL (Enter: mentés és kapcsolódás).
 
@@ -246,3 +256,38 @@ python3 server/trade_server.py
 - Telefonról (Android APK) a gépen futó szerver eléréséhez írd át a `server.txt` fájlt a gép LAN IP-jére, pl. `http://192.168.1.50:8080`, majd fordítsd újra az APK-t (`./build_android.sh`). A telefon és a gép legyen ugyanazon a WiFi-n (vagy hotspot-on), és engedélyezd a 8080-as portot a tűzfalon. Az app `INTERNET` engedélyt és cleartext HTTP-t használ.
 - A szerver csak `http://` URL-t támogat (TLS nélkül); nyilvános internetes hosztinghoz tegyél elé HTTPS reverse proxyt, vagy használd LAN-on.
 - Egy csere menete: az eladó felad egy ajánlatot (a tárgy zárolva lesz a hátizsákjában) → a vevőnek van a kért tárgyból és elfogadja → a vevő azonnal megkapja a felajánlott tárgyat → az eladó a következő `KAPCSOLÓDÁS` / `FRISSÍTÉS` alkalmával megkapja a kért tárgyat jóváírásként.
+
+## Online lobbi / klán API
+
+A `server/trade_server.py` a piac mellett lobbikat / klánokat és meghívásokat is kezel. A weboldal (`http://localhost:8080/`) az aktív klánokat is listázza.
+
+| Módszer | Végpont | Leírás |
+|---|---|---|
+| GET | `/api/lobbies` | lobbik / klánok listája (név, vezér, tagok) |
+| POST | `/api/lobbies` | új klán: `{"name":"Árnyék Sereg","leader":"sungjinwoo"}` |
+| POST | `/api/lobbies/<id>/invite` | meghívás: `{"from":"sungjinwoo","to":"Cha Hae-In"}` (csak tag hívhat) |
+| GET | `/api/invites?user=név` | a felhasználó függő meghívásai |
+| POST | `/api/invites/<id>/accept` | meghívás elfogadása: `{"user":"név"}` – a felhasználó bekerül a tagok közé |
+| POST | `/api/invites/<id>/decline` | meghívás elutasítása: `{"user":"név"}` |
+| POST | `/api/lobbies/<id>/leave` | kilépés: `{"user":"név"}`; ha a vezér lép ki, a klán törlődik |
+
+A klán létrehozásához és a meghívások kezeléséhez ugyanaz a `SZERVER:` URL használatos, mint az Online Piaconál (`server.txt` / `server_url.txt`).
+
+## Pet / bot / farm feladatok
+
+A petek / botok / farm botok / speckók a program memóriájában élnek (alapból 4 minta: `Árnyékfarkas` PET, `Bánya Bot` BOT, `Farm Bot 01` FARM BOT, `Speckó Őrszem` SPECKÓ). Típusonként elérhető feladatok:
+
+| Típus | Feladat | Idő | Jutalom |
+|---|---|---|---|
+| PET | Őrjárat | 30 mp | 2 500 ₩ + 40 XP |
+| PET | Kincs keresés | 40 mp | 2× Gyógyfőzet |
+| BOT | Piaci figyelő | 35 mp | 3 500 ₩ |
+| BOT | XP gyűjtés | 40 mp | 80 XP |
+| FARM BOT | Arany farm | 25 mp | 6 000 ₩ |
+| FARM BOT | Tárgy farm | 35 mp | 2× Mana ital |
+| FARM BOT | XP farm | 40 mp | 120 XP |
+| SPECKÓ | Bounty vadászat | 45 mp | 30 000 ₩ |
+| SPECKÓ | Boss farm | 60 mp | 1× Sárkány pikkely + 150 XP |
+| SPECKÓ | Klán erősítés | 50 mp | 5 000 ₩ + 100 XP |
+
+Egy pet / bot egyszerre egy feladaton dolgozik; a feladat befejezése után a **BESZEDÉS** gombbal (`SPACE`) vehető át a jutalom (a `MEGSZAKÍTÁS` gomb megszakítja a feladatot jutalom nélkül). A jutalom valóban módosítja a játékos állapotát: aranyegyenleg, hátizsák-mennyiségek és/vagy XP / szint.

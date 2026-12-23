@@ -13,8 +13,39 @@
 #include <ctime>
 
 struct AnimeUI {
-    enum class Window { None, Players, Quests, Database, Dungeons, Inventory, Market, Online, Classes, Display };
+    enum class Window { None, Players, Quests, Database, Dungeons, Inventory, Market, Online, Lobby, Pets, Classes, Display };
     Window activeWindow = Window::None;
+
+    // Pet / bot / farm
+    int petNewType = 2; // 0 = PET, 1 = BOT, 2 = FARM BOT, 3 = SPECKÓ
+    std::string petNameInput;
+    bool petNameFocused = false;
+    int petFocus = 0; // 0 = pet/bot lista, 1 = feladat lista
+    int selectedPet = 0;
+    int petScroll = 0;
+    int selectedPetTask = 0;
+    std::string petMessage;
+    bool petMessageGood = true;
+
+    // Barátlista
+    std::vector<std::string> friends;
+
+    // Lobbi / klán
+    std::string lobbyNameInput;
+    bool lobbyNameFocused = false;
+    bool lobbyConnected = false;
+    std::string lobbyStatusText = "NINCS KAPCSOLAT";
+    int lobbyFocus = 0; // 0 = lobbik, 1 = játékosok, 2 = meghívások
+    int selectedLobby = 0;
+    int lobbyScroll = 0;
+    int selectedLobbyPlayer = 0;
+    int lobbyPlayerScroll = 0;
+    int selectedLobbyInvite = 0;
+    int lobbyInviteScroll = 0;
+    std::vector<LobbyInfo> lobbies;
+    std::vector<LobbyInvite> lobbyInvites;
+    std::string lobbyMessage;
+    bool lobbyMessageGood = true;
 
     // Online piac / csere
     std::string onlineServer = "http://127.0.0.1:8080";
@@ -188,6 +219,16 @@ struct AnimeUI {
         onlineListings.clear();
         onlineMessage.clear();
         onlineFocus = 0;
+        lobbyNameFocused = false;
+        lobbyConnected = false;
+        lobbyStatusText = "NINCS KAPCSOLAT";
+        lobbies.clear();
+        lobbyInvites.clear();
+        lobbyMessage.clear();
+        lobbyFocus = 0;
+        petNameFocused = false;
+        petMessage.clear();
+        petFocus = 0;
         toastTimer = 0.0f;
         activeWindow = Window::None;
         searchFocused = false;
@@ -255,6 +296,8 @@ struct AnimeUI {
             || activeWindow == Window::Market
             || activeWindow == Window::Inventory
             || activeWindow == Window::Online
+            || activeWindow == Window::Lobby
+            || activeWindow == Window::Pets
             || activeWindow == Window::Classes
             || (activeWindow == Window::Database && searchFocused)
             || (activeWindow == Window::Players && playerSearchFocused);
@@ -299,6 +342,7 @@ struct AnimeUI {
 
         InitDungeon();
         LoadServerConfig();
+        LoadFriends();
     }
 
     ~AnimeUI() {
@@ -413,6 +457,49 @@ struct AnimeUI {
     static Rectangle OnlineListingsRect()  { return Rectangle{42, 380, 716, 96}; }
     static Rectangle OnlineAcceptRect()    { return Rectangle{42, 500, 150, 30}; }
     static Rectangle OnlineCancelRect()    { return Rectangle{200, 500, 120, 30}; }
+
+    // Lobbi / klán
+    static Rectangle PlayersLobbyRect()    { return Rectangle{594, 500, 130, 28}; }
+    static Rectangle PlayersFriendRect()   { return Rectangle{372, 500, 212, 28}; }
+    static Rectangle LobbyNameRect()       { return Rectangle{116, 80, 238, 28}; }
+    static Rectangle LobbyCreateRect()     { return Rectangle{362, 80, 140, 28}; }
+    static Rectangle LobbyConnectRect()    { return Rectangle{510, 80, 132, 28}; }
+    static Rectangle LobbyRefreshRect()    { return Rectangle{650, 80, 108, 28}; }
+    static Rectangle LobbyListRect()       { return Rectangle{42, 144, 350, 192}; }
+    static constexpr int LobbyListRowHeight = 32;
+    static constexpr int LobbyListVisibleRows = 6;
+    static Rectangle LobbyPlayerListRect() { return Rectangle{42, 364, 350, 104}; }
+    static constexpr int LobbyPlayerRowHeight = 26;
+    static constexpr int LobbyPlayerVisibleRows = 4;
+    static Rectangle LobbyInviteButtonRect() { return Rectangle{42, 474, 140, 28}; }
+    static Rectangle LobbyInfoRect()       { return Rectangle{408, 146, 350, 128}; }
+    static Rectangle LobbyInviteListRect() { return Rectangle{408, 304, 350, 102}; }
+    static constexpr int LobbyInviteRowHeight = 34;
+    static constexpr int LobbyInviteVisibleRows = 3;
+    static Rectangle LobbyAcceptRect()     { return Rectangle{408, 412, 110, 28}; }
+    static Rectangle LobbyDeclineRect()    { return Rectangle{524, 412, 110, 28}; }
+    static Rectangle LobbyLeaveRect()      { return Rectangle{640, 412, 118, 28}; }
+
+    // Pet / bot / farm
+    static Rectangle PetNameRect()         { return Rectangle{480, 80, 152, 28}; }
+    static Rectangle PetCreateRect()       { return Rectangle{638, 80, 120, 28}; }
+    static Rectangle PetTypeRect(int index) {
+        static const float xs[4] = {96, 166, 238, 340};
+        static const float ws[4] = {64, 66, 96, 84};
+        int i = std::max(0, std::min(index, 3));
+        return Rectangle{xs[i], 80, ws[i], 28};
+    }
+    static Rectangle PetListRect()         { return Rectangle{42, 144, 350, 308}; }
+    static constexpr int PetListRowHeight = 44;
+    static constexpr int PetListVisibleRows = 7;
+    static Rectangle PetInfoRect()         { return Rectangle{408, 144, 350, 62}; }
+    static Rectangle PetTaskBoxRect()      { return Rectangle{408, 216, 350, 76}; }
+    static Rectangle PetTaskListRect()     { return Rectangle{408, 320, 350, 84}; }
+    static constexpr int PetTaskRowHeight = 28;
+    static Rectangle PetStartRect()        { return Rectangle{408, 414, 110, 30}; }
+    static Rectangle PetCollectRect()      { return Rectangle{524, 414, 110, 30}; }
+    static Rectangle PetAbortRect()        { return Rectangle{640, 414, 118, 30}; }
+    static Rectangle InventoryPetsRect()   { return Rectangle{594, 500, 130, 28}; }
 
     static Rectangle DungeonPanelRect()  { return Rectangle{40, 100, 720, 440}; }
     static Rectangle DungeonEditorRect() { return Rectangle{462, 184, 280, 270}; }
@@ -560,7 +647,11 @@ struct AnimeUI {
         std::string needle = FoldSearch(playerSearch);
         for (int i = 0; i < (int)state.players.size(); i++) {
             const PlayerEntry& p = state.players[i];
-            if (playerCategory != 0 && p.category != playerCategories[playerCategory]) continue;
+            if (playerCategory == 1) {
+                if (!IsFriend(p.name)) continue;
+            } else if (playerCategory > 1 && p.category != playerCategories[playerCategory]) {
+                continue;
+            }
             if (!needle.empty()) {
                 std::string hay = FoldSearch(p.name + " " + p.category + " " + p.rank + " " +
                                              p.status + " " + p.description + " " + std::to_string(p.bounty));
@@ -578,8 +669,9 @@ struct AnimeUI {
         if (playerCategoriesBuilt) return;
         playerCategories.clear();
         playerCategories.push_back("MINDEN KATEGÓRIA");
+        playerCategories.push_back("BARÁTAIM");
         for (const auto& p : state.players) {
-            if (std::find(playerCategories.begin() + 1, playerCategories.end(), p.category) == playerCategories.end()) {
+            if (std::find(playerCategories.begin() + 2, playerCategories.end(), p.category) == playerCategories.end()) {
                 playerCategories.push_back(p.category);
             }
         }
@@ -607,6 +699,50 @@ struct AnimeUI {
         if (selectedPlayer >= playerScroll + ListVisibleRows) playerScroll = selectedPlayer - ListVisibleRows + 1;
         int maxScroll = std::max(0, (int)playerFiltered.size() - ListVisibleRows);
         playerScroll = std::max(0, std::min(playerScroll, maxScroll));
+    }
+
+    // --------------------------------------------------------------- Barátok
+    void LoadFriends() {
+        friends.clear();
+        std::string data = ReadTextFile("friends.txt");
+        std::istringstream in(data);
+        std::string line;
+        while (std::getline(in, line)) {
+            if (!line.empty() && line.back() == '\r') line.pop_back();
+            line = SystemState::TrimCopy(line);
+            if (!line.empty() && !IsFriend(line)) friends.push_back(line);
+        }
+    }
+
+    void SaveFriends() const {
+        std::ostringstream out;
+        for (const auto& f : friends) out << f << '\n';
+        WriteTextFile("friends.txt", out.str());
+    }
+
+    bool IsFriend(const std::string& name) const {
+        return std::find(friends.begin(), friends.end(), name) != friends.end();
+    }
+
+    void ToggleFriend(SystemState& state) {
+        EnsurePlayerCategories(state);
+        if (playerFiltered.empty()) return;
+        int idx = playerFiltered[std::max(0, std::min(selectedPlayer, (int)playerFiltered.size() - 1))];
+        std::string name = state.players[idx].name;
+        auto it = std::find(friends.begin(), friends.end(), name);
+        if (it == friends.end()) {
+            friends.push_back(name);
+            ShowToast("BARÁT HOZZÁADVA: " + name, true, 3.0f);
+        } else {
+            friends.erase(it);
+            ShowToast("BARÁT ELTÁVOLÍTVA: " + name, true, 3.0f);
+        }
+        SaveFriends();
+        if (playerCategory == 1) {
+            selectedPlayer = 0;
+            playerScroll = 0;
+        }
+        RebuildPlayerFilter(state);
     }
 
     // ------------------------------------------------------- Kasztok szűrése
@@ -1335,6 +1471,403 @@ struct AnimeUI {
         ClampOnlineSelections(state);
     }
 
+    // ------------------------------------------------------- Lobbi / klán logika
+    void ClampLobbySelections(const SystemState& state) {
+        int lobN = (int)lobbies.size();
+        if (lobN <= 0) {
+            selectedLobby = 0;
+            lobbyScroll = 0;
+        } else {
+            selectedLobby = std::max(0, std::min(selectedLobby, lobN - 1));
+            int maxScroll = std::max(0, lobN - LobbyListVisibleRows);
+            lobbyScroll = std::max(0, std::min(lobbyScroll, maxScroll));
+            if (selectedLobby < lobbyScroll) lobbyScroll = selectedLobby;
+            if (selectedLobby >= lobbyScroll + LobbyListVisibleRows)
+                lobbyScroll = selectedLobby - LobbyListVisibleRows + 1;
+            lobbyScroll = std::max(0, std::min(lobbyScroll, maxScroll));
+        }
+
+        int plN = (int)state.players.size();
+        if (plN <= 0) {
+            selectedLobbyPlayer = 0;
+            lobbyPlayerScroll = 0;
+        } else {
+            selectedLobbyPlayer = std::max(0, std::min(selectedLobbyPlayer, plN - 1));
+            int maxScroll = std::max(0, plN - LobbyPlayerVisibleRows);
+            lobbyPlayerScroll = std::max(0, std::min(lobbyPlayerScroll, maxScroll));
+            if (selectedLobbyPlayer < lobbyPlayerScroll) lobbyPlayerScroll = selectedLobbyPlayer;
+            if (selectedLobbyPlayer >= lobbyPlayerScroll + LobbyPlayerVisibleRows)
+                lobbyPlayerScroll = selectedLobbyPlayer - LobbyPlayerVisibleRows + 1;
+            lobbyPlayerScroll = std::max(0, std::min(lobbyPlayerScroll, maxScroll));
+        }
+
+        int invN = (int)lobbyInvites.size();
+        if (invN <= 0) {
+            selectedLobbyInvite = 0;
+            lobbyInviteScroll = 0;
+        } else {
+            selectedLobbyInvite = std::max(0, std::min(selectedLobbyInvite, invN - 1));
+            int maxScroll = std::max(0, invN - LobbyInviteVisibleRows);
+            lobbyInviteScroll = std::max(0, std::min(lobbyInviteScroll, maxScroll));
+            if (selectedLobbyInvite < lobbyInviteScroll) lobbyInviteScroll = selectedLobbyInvite;
+            if (selectedLobbyInvite >= lobbyInviteScroll + LobbyInviteVisibleRows)
+                lobbyInviteScroll = selectedLobbyInvite - LobbyInviteVisibleRows + 1;
+            lobbyInviteScroll = std::max(0, std::min(lobbyInviteScroll, maxScroll));
+        }
+    }
+
+    void LobbySelectLobby(const SystemState& state, int index) {
+        if (lobbies.empty()) return;
+        selectedLobby = std::max(0, std::min(index, (int)lobbies.size() - 1));
+        ClampLobbySelections(state);
+    }
+
+    void LobbySelectPlayer(const SystemState& state, int index) {
+        if (state.players.empty()) return;
+        selectedLobbyPlayer = std::max(0, std::min(index, (int)state.players.size() - 1));
+        ClampLobbySelections(state);
+    }
+
+    void LobbySelectInvite(const SystemState& state, int index) {
+        if (lobbyInvites.empty()) return;
+        selectedLobbyInvite = std::max(0, std::min(index, (int)lobbyInvites.size() - 1));
+        ClampLobbySelections(state);
+    }
+
+    void OpenLobby(SystemState& state) {
+        activeWindow = Window::Lobby;
+        lobbyNameFocused = false;
+        lobbyFocus = 0;
+        lobbyMessage.clear();
+        ClampLobbySelections(state);
+    }
+
+    void LobbyRefresh(SystemState& state) {
+        onlineServer = SystemState::TrimCopy(onlineServer);
+        SaveServerConfig();
+        std::string user = loginUser.empty() ? "jatekos" : loginUser;
+        std::vector<LobbyInfo> fresh;
+        std::string msg;
+        if (!TradeFetchLobbies(onlineServer, fresh, msg)) {
+            lobbyConnected = false;
+            lobbyStatusText = "NINCS KAPCSOLAT";
+            lobbyMessage = msg;
+            lobbyMessageGood = false;
+            return;
+        }
+        lobbies = std::move(fresh);
+        std::vector<LobbyInvite> freshInvites;
+        std::string invMsg;
+        if (TradeFetchInvites(onlineServer, user, freshInvites, invMsg)) {
+            lobbyInvites = std::move(freshInvites);
+        } else {
+            lobbyInvites.clear();
+        }
+        lobbyConnected = true;
+        lobbyStatusText = "KAPCSOLATBAN · " + std::to_string(lobbies.size()) + " lobbi · " +
+                          std::to_string(lobbyInvites.size()) + " meghívás";
+        lobbyMessage = "LOBBIK ÉS MEGHÍVÁSOK FRISSÍTVE";
+        lobbyMessageGood = true;
+        ClampLobbySelections(state);
+    }
+
+    void LobbyCreate(SystemState& state) {
+        std::string name = SystemState::TrimCopy(lobbyNameInput);
+        if (name.empty()) {
+            lobbyMessage = "ADD MEG A KLÁN / LOBBI NEVÉT!";
+            lobbyMessageGood = false;
+            return;
+        }
+        std::string user = loginUser.empty() ? "jatekos" : loginUser;
+        LobbyInfo created;
+        std::string msg;
+        if (!TradeCreateLobby(onlineServer, name, user, created, msg)) {
+            lobbyMessage = msg;
+            lobbyMessageGood = false;
+            return;
+        }
+        lobbyNameInput.clear();
+        lobbyFocus = 0;
+        LobbyRefresh(state);
+        for (int i = 0; i < (int)lobbies.size(); i++) {
+            if (lobbies[i].id == created.id) {
+                selectedLobby = i;
+                break;
+            }
+        }
+        lobbyMessage = "LOBBI / KLÁN LÉTREHOZVA: " + created.name;
+        lobbyMessageGood = true;
+        ClampLobbySelections(state);
+    }
+
+    void LobbyInviteSelectedPlayer(SystemState& state) {
+        if (lobbies.empty() || selectedLobby < 0 || selectedLobby >= (int)lobbies.size()) {
+            lobbyMessage = "NINCS KIVÁLASZTOTT LOBBI / KLÁN!";
+            lobbyMessageGood = false;
+            return;
+        }
+        if (state.players.empty() || selectedLobbyPlayer < 0 || selectedLobbyPlayer >= (int)state.players.size()) {
+            lobbyMessage = "NINCS KIVÁLASZTOTT JÁTÉKOS!";
+            lobbyMessageGood = false;
+            return;
+        }
+        const LobbyInfo& lob = lobbies[selectedLobby];
+        std::string user = loginUser.empty() ? "jatekos" : loginUser;
+        std::string target = state.players[selectedLobbyPlayer].name;
+        LobbyInvite inv;
+        std::string msg;
+        if (!TradeInviteToLobby(onlineServer, lob.id, user, target, inv, msg)) {
+            lobbyMessage = msg;
+            lobbyMessageGood = false;
+            return;
+        }
+        lobbyMessage = "MEGHÍVÁS ELKÜLDVE: " + target + " -> " + lob.name;
+        lobbyMessageGood = true;
+    }
+
+    void LobbyAcceptSelectedInvite(SystemState& state) {
+        if (lobbyInvites.empty() || selectedLobbyInvite < 0 ||
+            selectedLobbyInvite >= (int)lobbyInvites.size()) {
+            lobbyMessage = "NINCS KIVÁLASZTOTT MEGHÍVÁS!";
+            lobbyMessageGood = false;
+            return;
+        }
+        LobbyInvite inv = lobbyInvites[selectedLobbyInvite];
+        std::string user = loginUser.empty() ? "jatekos" : loginUser;
+        LobbyInfo joined;
+        std::string msg;
+        if (!TradeAcceptInvite(onlineServer, inv.id, user, joined, msg)) {
+            lobbyMessage = msg;
+            lobbyMessageGood = false;
+            return;
+        }
+        std::string done = "CSATLAKOZTÁL: " + joined.name + " (" + std::to_string(joined.members.size()) + " tag)";
+        LobbyRefresh(state);
+        for (int i = 0; i < (int)lobbies.size(); i++) {
+            if (lobbies[i].id == joined.id) {
+                selectedLobby = i;
+                lobbyFocus = 0;
+                break;
+            }
+        }
+        lobbyMessage = done;
+        lobbyMessageGood = true;
+        ClampLobbySelections(state);
+    }
+
+    void LobbyDeclineSelectedInvite(SystemState& state) {
+        if (lobbyInvites.empty() || selectedLobbyInvite < 0 ||
+            selectedLobbyInvite >= (int)lobbyInvites.size()) {
+            lobbyMessage = "NINCS KIVÁLASZTOTT MEGHÍVÁS!";
+            lobbyMessageGood = false;
+            return;
+        }
+        LobbyInvite inv = lobbyInvites[selectedLobbyInvite];
+        std::string user = loginUser.empty() ? "jatekos" : loginUser;
+        std::string msg;
+        if (!TradeDeclineInvite(onlineServer, inv.id, user, msg)) {
+            lobbyMessage = msg;
+            lobbyMessageGood = false;
+            return;
+        }
+        LobbyRefresh(state);
+        lobbyMessage = "MEGHÍVÁS ELUTASÍTVA: " + inv.lobbyName;
+        lobbyMessageGood = true;
+        ClampLobbySelections(state);
+    }
+
+    void LobbyLeaveSelected(SystemState& state) {
+        if (lobbies.empty() || selectedLobby < 0 || selectedLobby >= (int)lobbies.size()) {
+            lobbyMessage = "NINCS KIVÁLASZTOTT LOBBI / KLÁN!";
+            lobbyMessageGood = false;
+            return;
+        }
+        LobbyInfo lob = lobbies[selectedLobby];
+        std::string user = loginUser.empty() ? "jatekos" : loginUser;
+        if (std::find(lob.members.begin(), lob.members.end(), user) == lob.members.end()) {
+            lobbyMessage = "NEM VAGY TAGJA ENNEK A LOBBINAK!";
+            lobbyMessageGood = false;
+            return;
+        }
+        bool deleted = false;
+        std::string msg;
+        if (!TradeLeaveLobby(onlineServer, lob.id, user, deleted, msg)) {
+            lobbyMessage = msg;
+            lobbyMessageGood = false;
+            return;
+        }
+        LobbyRefresh(state);
+        lobbyMessage = deleted ? ("LOBBI / KLÁN TÖRÖLVE: " + lob.name) : ("KILÉPTÉL A LOBBYBÓL: " + lob.name);
+        lobbyMessageGood = true;
+        ClampLobbySelections(state);
+    }
+
+    // ---------------------------------------------------- Pet / bot / farm logika
+    struct PetTaskDef {
+        const char* name;
+        const char* type;
+        int duration;
+        const char* rewardText;
+        int gold;
+        int xp;
+        const char* itemCode;
+        int itemQty;
+    };
+
+    static const std::vector<PetTaskDef>& PetTasks() {
+        static const std::vector<PetTaskDef> tasks = {
+            {"Őrjárat", "PET", 30, "2 500 ₩ + 40 XP", 2500, 40, "", 0},
+            {"Kincs keresés", "PET", 40, "2× Gyógyfőzet", 0, 0, "IT-014", 2},
+            {"Piaci figyelő", "BOT", 35, "3 500 ₩", 3500, 0, "", 0},
+            {"XP gyűjtés", "BOT", 40, "80 XP", 0, 80, "", 0},
+            {"Arany farm", "FARM BOT", 25, "6 000 ₩", 6000, 0, "", 0},
+            {"Tárgy farm", "FARM BOT", 35, "2× Mana ital", 0, 0, "IT-008", 2},
+            {"XP farm", "FARM BOT", 40, "120 XP", 0, 120, "", 0},
+            {"Bounty vadászat", "SPECKÓ", 45, "30 000 ₩", 30000, 0, "", 0},
+            {"Boss farm", "SPECKÓ", 60, "1× Sárkány pikkely + 150 XP", 0, 150, "IT-011", 1},
+            {"Klán erősítés", "SPECKÓ", 50, "5 000 ₩ + 100 XP", 5000, 100, "", 0}
+        };
+        return tasks;
+    }
+
+    static std::vector<int> AllowedPetTasks(const std::string& type) {
+        std::vector<int> out;
+        const auto& tasks = PetTasks();
+        for (int i = 0; i < (int)tasks.size(); i++) {
+            if (type == tasks[i].type) out.push_back(i);
+        }
+        return out;
+    }
+
+    static const char* PetTypeName(int type) {
+        static const char* names[4] = {"PET", "BOT", "FARM BOT", "SPECKÓ"};
+        return names[std::max(0, std::min(type, 3))];
+    }
+
+    static Color PetTypeColor(const std::string& type) {
+        if (type == "PET") return Color{0, 228, 48, 255};
+        if (type == "BOT") return Color{92, 190, 255, 255};
+        if (type == "FARM BOT") return Color{255, 203, 0, 255};
+        if (type == "SPECKÓ") return Color{205, 110, 255, 255};
+        return Color{180, 195, 215, 255};
+    }
+
+    void ClampPetSelections(const SystemState& state) {
+        int n = (int)state.pets.size();
+        if (n <= 0) { selectedPet = 0; petScroll = 0; selectedPetTask = 0; return; }
+        selectedPet = std::max(0, std::min(selectedPet, n - 1));
+        int maxScroll = std::max(0, n - PetListVisibleRows);
+        petScroll = std::max(0, std::min(petScroll, maxScroll));
+        if (selectedPet < petScroll) petScroll = selectedPet;
+        if (selectedPet >= petScroll + PetListVisibleRows) petScroll = selectedPet - PetListVisibleRows + 1;
+        petScroll = std::max(0, std::min(petScroll, maxScroll));
+        auto allowed = AllowedPetTasks(state.pets[selectedPet].type);
+        if (allowed.empty()) selectedPetTask = 0;
+        else selectedPetTask = std::max(0, std::min(selectedPetTask, (int)allowed.size() - 1));
+    }
+
+    void PetSelectEntity(const SystemState& state, int index) {
+        if (state.pets.empty()) return;
+        if (index < 0 || index >= (int)state.pets.size()) return;
+        if (selectedPet != index) selectedPetTask = 0;
+        selectedPet = index;
+        ClampPetSelections(state);
+    }
+
+    void OpenPets(SystemState& state) {
+        activeWindow = Window::Pets;
+        petNameFocused = false;
+        petFocus = 0;
+        petMessage.clear();
+        ClampPetSelections(state);
+    }
+
+    void CreatePet(SystemState& state) {
+        std::string name = SystemState::TrimCopy(petNameInput);
+        if (name.empty()) { petMessage = "ADD MEG A PET / BOT NEVÉT!"; petMessageGood = false; return; }
+        if (state.pets.size() >= 12) { petMessage = "MAX 12 PET / BOT LEHET!"; petMessageGood = false; return; }
+        for (const auto& p : state.pets) {
+            if (p.name == name) { petMessage = "MÁR VAN ILYEN NEVŰ PET / BOT!"; petMessageGood = false; return; }
+        }
+        PetBot pb;
+        pb.name = name;
+        pb.type = PetTypeName(petNewType);
+        state.pets.push_back(pb);
+        selectedPet = (int)state.pets.size() - 1;
+        selectedPetTask = 0;
+        petFocus = 0;
+        petNameInput.clear();
+        petMessage = "LÉTREHOZVA: " + name + " (" + pb.type + ")";
+        petMessageGood = true;
+        ClampPetSelections(state);
+    }
+
+    void StartPetTask(SystemState& state) {
+        if (state.pets.empty()) return;
+        int idx = std::max(0, std::min(selectedPet, (int)state.pets.size() - 1));
+        PetBot& pet = state.pets[idx];
+        if (pet.taskId >= 0) {
+            petMessage = "ELŐBB SZEDD BE A JUTALMAT, VAGY SZAKÍTSD MEG A FELADATOT!";
+            petMessageGood = false;
+            return;
+        }
+        auto allowed = AllowedPetTasks(pet.type);
+        if (allowed.empty()) { petMessage = "NINCS ELÉRHETŐ FELADAT EHHEZ A TÍPUSHOZ!"; petMessageGood = false; return; }
+        int taskIndex = allowed[std::max(0, std::min(selectedPetTask, (int)allowed.size() - 1))];
+        const PetTaskDef& def = PetTasks()[taskIndex];
+        long long now = (long long)std::time(nullptr);
+        pet.taskId = taskIndex;
+        pet.taskStarted = now;
+        pet.taskEnds = now + def.duration;
+        petMessage = "FELADAT ELINDÍTVA: " + pet.name + " -> " + def.name + " (" + std::to_string(def.duration) + " mp)";
+        petMessageGood = true;
+    }
+
+    void CollectPetTask(SystemState& state) {
+        if (state.pets.empty()) return;
+        int idx = std::max(0, std::min(selectedPet, (int)state.pets.size() - 1));
+        PetBot& pet = state.pets[idx];
+        if (pet.taskId < 0) { petMessage = "NINCS FOLYAMATBAN LÉVŐ FELADAT!"; petMessageGood = false; return; }
+        long long now = (long long)std::time(nullptr);
+        if (now < pet.taskEnds) {
+            long long rem = pet.taskEnds - now;
+            petMessage = "A FELADAT MÉG FOLYAMATBAN VAN! HÁTRALÉVŐ: " + std::to_string(rem) + " mp";
+            petMessageGood = false;
+            return;
+        }
+        const PetTaskDef& def = PetTasks()[pet.taskId];
+        state.gold += def.gold;
+        std::string extra;
+        if (def.xp > 0) {
+            int levels = state.AddXp(def.xp);
+            if (levels > 0) extra = " | SZINTLÉPÉS! ÚJ SZINT: " + std::to_string(state.level);
+        }
+        if (def.itemCode && def.itemCode[0] != '\0' && def.itemQty > 0) {
+            int itemIdx = FindItemByCode(state, def.itemCode);
+            if (itemIdx >= 0) state.items[itemIdx].quantity += def.itemQty;
+        }
+        petMessage = "JUTALOM BESZEDVE (" + pet.name + "): " + def.rewardText + extra;
+        petMessageGood = true;
+        pet.taskId = -1;
+        pet.taskStarted = 0;
+        pet.taskEnds = 0;
+        pet.cycles++;
+        ClampInventorySelection(state);
+        ClampOnlineSelections(state);
+    }
+
+    void AbortPetTask(SystemState& state) {
+        if (state.pets.empty()) return;
+        int idx = std::max(0, std::min(selectedPet, (int)state.pets.size() - 1));
+        PetBot& pet = state.pets[idx];
+        if (pet.taskId < 0) { petMessage = "NINCS MEGSZAKÍTHATÓ FELADAT!"; petMessageGood = false; return; }
+        pet.taskId = -1;
+        pet.taskStarted = 0;
+        pet.taskEnds = 0;
+        petMessage = "FELADAT MEGSZAKÍTVA: " + pet.name;
+        petMessageGood = true;
+    }
+
     // ----------------------------------------------------------- Update input
     void Update(SystemState& state, UserStore& users) {
         if (toastTimer > 0.0f) {
@@ -1386,6 +1919,12 @@ struct AnimeUI {
         }
         if (activeWindow == Window::None && IsKeyPressed(KEY_O)) {
             OpenOnline(state);
+        }
+        if (activeWindow == Window::None && IsKeyPressed(KEY_L)) {
+            OpenLobby(state);
+        }
+        if (activeWindow == Window::None && IsKeyPressed(KEY_P)) {
+            OpenPets(state);
         }
 
         if (activeWindow == Window::Dungeons) {
@@ -1569,6 +2108,117 @@ struct AnimeUI {
                 int maxScroll = std::max(0, (int)filtered.size() - ListVisibleRows);
                 entryScroll = std::max(0, std::min(entryScroll - (int)wheel * 3, maxScroll));
             }
+        } else if (activeWindow == Window::Lobby) {
+            if (lobbyNameFocused) {
+                int ch;
+                while ((ch = GetCharPressed()) > 0) {
+                    if (ch >= 32 && ch <= 0x17F && lobbyNameInput.size() < 80) {
+                        AppendUtf8(lobbyNameInput, (unsigned int)ch);
+                    }
+                }
+                if (IsKeyPressed(KEY_BACKSPACE)) PopUtf8(lobbyNameInput);
+                if (IsKeyPressed(KEY_TAB)) {
+                    lobbyNameFocused = false;
+                    lobbyFocus = 0;
+                }
+                if (IsKeyPressed(KEY_ESCAPE)) lobbyNameFocused = false;
+                if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) {
+                    lobbyNameFocused = false;
+                    LobbyCreate(state);
+                }
+            } else {
+                if (IsKeyPressed(KEY_TAB)) lobbyFocus = (lobbyFocus + 1) % 3;
+                if (IsKeyPressed(KEY_F5)) LobbyRefresh(state);
+                if (IsKeyPressed(KEY_UP)) {
+                    if (lobbyFocus == 0) LobbySelectLobby(state, selectedLobby - 1);
+                    else if (lobbyFocus == 1) LobbySelectPlayer(state, selectedLobbyPlayer - 1);
+                    else LobbySelectInvite(state, selectedLobbyInvite - 1);
+                }
+                if (IsKeyPressed(KEY_DOWN)) {
+                    if (lobbyFocus == 0) LobbySelectLobby(state, selectedLobby + 1);
+                    else if (lobbyFocus == 1) LobbySelectPlayer(state, selectedLobbyPlayer + 1);
+                    else LobbySelectInvite(state, selectedLobbyInvite + 1);
+                }
+                if (IsKeyPressed(KEY_PAGE_UP)) {
+                    if (lobbyFocus == 0) LobbySelectLobby(state, selectedLobby - LobbyListVisibleRows);
+                    else if (lobbyFocus == 1) LobbySelectPlayer(state, selectedLobbyPlayer - LobbyPlayerVisibleRows);
+                    else LobbySelectInvite(state, selectedLobbyInvite - LobbyInviteVisibleRows);
+                }
+                if (IsKeyPressed(KEY_PAGE_DOWN)) {
+                    if (lobbyFocus == 0) LobbySelectLobby(state, selectedLobby + LobbyListVisibleRows);
+                    else if (lobbyFocus == 1) LobbySelectPlayer(state, selectedLobbyPlayer + LobbyPlayerVisibleRows);
+                    else LobbySelectInvite(state, selectedLobbyInvite + LobbyInviteVisibleRows);
+                }
+                if (IsKeyPressed(KEY_HOME)) {
+                    if (lobbyFocus == 0) LobbySelectLobby(state, 0);
+                    else if (lobbyFocus == 1) LobbySelectPlayer(state, 0);
+                    else LobbySelectInvite(state, 0);
+                }
+                if (IsKeyPressed(KEY_END)) {
+                    if (lobbyFocus == 0) LobbySelectLobby(state, (int)lobbies.size() - 1);
+                    else if (lobbyFocus == 1) LobbySelectPlayer(state, (int)state.players.size() - 1);
+                    else LobbySelectInvite(state, (int)lobbyInvites.size() - 1);
+                }
+                if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) {
+                    if (lobbyFocus == 2) LobbyAcceptSelectedInvite(state);
+                    else if (lobbyFocus == 1) LobbyInviteSelectedPlayer(state);
+                }
+                if (IsKeyPressed(KEY_DELETE) && lobbyFocus == 2) LobbyDeclineSelectedInvite(state);
+                float wheel = GetMouseWheelMove();
+                if (wheel != 0.0f) {
+                    if (lobbyFocus == 0) lobbyScroll -= (int)wheel;
+                    else if (lobbyFocus == 1) lobbyPlayerScroll -= (int)wheel;
+                    else lobbyInviteScroll -= (int)wheel;
+                    ClampLobbySelections(state);
+                }
+            }
+        } else if (activeWindow == Window::Pets) {
+            if (petNameFocused) {
+                int ch;
+                while ((ch = GetCharPressed()) > 0) {
+                    if (ch >= 32 && ch <= 0x17F && petNameInput.size() < 70) {
+                        AppendUtf8(petNameInput, (unsigned int)ch);
+                    }
+                }
+                if (IsKeyPressed(KEY_BACKSPACE)) PopUtf8(petNameInput);
+                if (IsKeyPressed(KEY_TAB)) {
+                    petNameFocused = false;
+                    petFocus = 0;
+                }
+                if (IsKeyPressed(KEY_ESCAPE)) petNameFocused = false;
+                if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) {
+                    petNameFocused = false;
+                    CreatePet(state);
+                }
+            } else {
+                if (IsKeyPressed(KEY_TAB)) petFocus = 1 - petFocus;
+                if (IsKeyPressed(KEY_UP)) {
+                    if (petFocus == 0) PetSelectEntity(state, selectedPet - 1);
+                    else selectedPetTask = std::max(0, selectedPetTask - 1);
+                }
+                if (IsKeyPressed(KEY_DOWN)) {
+                    if (petFocus == 0) PetSelectEntity(state, selectedPet + 1);
+                    else {
+                        if (!state.pets.empty()) {
+                            auto allowed = AllowedPetTasks(state.pets[std::max(0, std::min(selectedPet, (int)state.pets.size() - 1))].type);
+                            selectedPetTask = std::min(selectedPetTask + 1, std::max(0, (int)allowed.size() - 1));
+                        }
+                    }
+                }
+                if (IsKeyPressed(KEY_PAGE_UP)) PetSelectEntity(state, selectedPet - PetListVisibleRows);
+                if (IsKeyPressed(KEY_PAGE_DOWN)) PetSelectEntity(state, selectedPet + PetListVisibleRows);
+                if (IsKeyPressed(KEY_HOME)) PetSelectEntity(state, 0);
+                if (IsKeyPressed(KEY_END)) PetSelectEntity(state, (int)state.pets.size() - 1);
+                if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) {
+                    if (petFocus == 1) StartPetTask(state);
+                }
+                if (IsKeyPressed(KEY_SPACE)) CollectPetTask(state);
+                float wheel = GetMouseWheelMove();
+                if (wheel != 0.0f && petFocus == 0) {
+                    petScroll -= (int)wheel;
+                    ClampPetSelections(state);
+                }
+            }
         } else if (activeWindow == Window::Players) {
             EnsurePlayerCategories(state);
             if (playerSearchFocused) {
@@ -1592,6 +2242,8 @@ struct AnimeUI {
                 if (IsKeyPressed(KEY_LEFT)) ChangePlayerCategory(state, -1);
                 if (IsKeyPressed(KEY_RIGHT)) ChangePlayerCategory(state, 1);
                 if (IsKeyPressed(KEY_SLASH)) playerSearchFocused = true;
+                if (IsKeyPressed(KEY_L)) { OpenLobby(state); return; }
+                if (IsKeyPressed(KEY_F)) { ToggleFriend(state); return; }
             }
             if (IsKeyPressed(KEY_UP)) SelectPlayer(state, selectedPlayer - 1);
             if (IsKeyPressed(KEY_DOWN)) SelectPlayer(state, selectedPlayer + 1);
@@ -1758,6 +2410,8 @@ struct AnimeUI {
                 playerSearchFocused = false;
                 return;
             }
+            if (CheckCollisionPointRec(mouse, PlayersLobbyRect())) { OpenLobby(state); return; }
+            if (CheckCollisionPointRec(mouse, PlayersFriendRect())) { ToggleFriend(state); return; }
             if (CheckCollisionPointRec(mouse, SearchRect())) {
                 playerSearchFocused = true;
                 return;
@@ -1870,6 +2524,7 @@ struct AnimeUI {
                 activeWindow = Window::None;
                 return;
             }
+            if (CheckCollisionPointRec(mouse, InventoryPetsRect())) { OpenPets(state); return; }
             auto inv = InventoryIndices(state);
             Rectangle listRect = DbListRect();
             if (CheckCollisionPointRec(mouse, listRect)) {
@@ -1954,6 +2609,97 @@ struct AnimeUI {
                 int index = onlineScrollListing + row;
                 if (row >= 0 && row < OnlineListingVisibleRows && index < (int)onlineListings.size()) {
                     OnlineSelectListing(state, index);
+                }
+                return;
+            }
+        } else if (activeWindow == Window::Lobby) {
+            if (CheckCollisionPointRec(mouse, CloseRect(DbPanelRect()))) {
+                activeWindow = Window::None;
+                lobbyNameFocused = false;
+                return;
+            }
+            if (CheckCollisionPointRec(mouse, LobbyNameRect())) {
+                lobbyNameFocused = true;
+                return;
+            }
+            lobbyNameFocused = false;
+            if (CheckCollisionPointRec(mouse, LobbyCreateRect())) { LobbyCreate(state); return; }
+            if (CheckCollisionPointRec(mouse, LobbyConnectRect())) { LobbyRefresh(state); return; }
+            if (CheckCollisionPointRec(mouse, LobbyRefreshRect())) { LobbyRefresh(state); return; }
+            if (CheckCollisionPointRec(mouse, LobbyInviteButtonRect())) { LobbyInviteSelectedPlayer(state); return; }
+            if (CheckCollisionPointRec(mouse, LobbyAcceptRect())) { LobbyAcceptSelectedInvite(state); return; }
+            if (CheckCollisionPointRec(mouse, LobbyDeclineRect())) { LobbyDeclineSelectedInvite(state); return; }
+            if (CheckCollisionPointRec(mouse, LobbyLeaveRect())) { LobbyLeaveSelected(state); return; }
+
+            Rectangle lr = LobbyListRect();
+            if (CheckCollisionPointRec(mouse, lr)) {
+                lobbyFocus = 0;
+                int row = (int)((mouse.y - lr.y) / LobbyListRowHeight);
+                int index = lobbyScroll + row;
+                if (row >= 0 && row < LobbyListVisibleRows && index < (int)lobbies.size()) {
+                    LobbySelectLobby(state, index);
+                }
+                return;
+            }
+            Rectangle pr = LobbyPlayerListRect();
+            if (CheckCollisionPointRec(mouse, pr)) {
+                lobbyFocus = 1;
+                int row = (int)((mouse.y - pr.y) / LobbyPlayerRowHeight);
+                int index = lobbyPlayerScroll + row;
+                if (row >= 0 && row < LobbyPlayerVisibleRows && index < (int)state.players.size()) {
+                    LobbySelectPlayer(state, index);
+                }
+                return;
+            }
+            Rectangle ir = LobbyInviteListRect();
+            if (CheckCollisionPointRec(mouse, ir)) {
+                lobbyFocus = 2;
+                int row = (int)((mouse.y - ir.y) / LobbyInviteRowHeight);
+                int index = lobbyInviteScroll + row;
+                if (row >= 0 && row < LobbyInviteVisibleRows && index < (int)lobbyInvites.size()) {
+                    LobbySelectInvite(state, index);
+                }
+                return;
+            }
+        } else if (activeWindow == Window::Pets) {
+            if (CheckCollisionPointRec(mouse, CloseRect(DbPanelRect()))) {
+                activeWindow = Window::None;
+                petNameFocused = false;
+                return;
+            }
+            if (CheckCollisionPointRec(mouse, PetNameRect())) {
+                petNameFocused = true;
+                return;
+            }
+            petNameFocused = false;
+            for (int i = 0; i < 4; i++) {
+                if (CheckCollisionPointRec(mouse, PetTypeRect(i))) {
+                    petNewType = i;
+                    return;
+                }
+            }
+            if (CheckCollisionPointRec(mouse, PetCreateRect())) { CreatePet(state); return; }
+            if (CheckCollisionPointRec(mouse, PetStartRect())) { StartPetTask(state); return; }
+            if (CheckCollisionPointRec(mouse, PetCollectRect())) { CollectPetTask(state); return; }
+            if (CheckCollisionPointRec(mouse, PetAbortRect())) { AbortPetTask(state); return; }
+
+            Rectangle lr = PetListRect();
+            if (CheckCollisionPointRec(mouse, lr)) {
+                petFocus = 0;
+                int row = (int)((mouse.y - lr.y) / PetListRowHeight);
+                int index = petScroll + row;
+                if (row >= 0 && row < PetListVisibleRows && index < (int)state.pets.size()) {
+                    PetSelectEntity(state, index);
+                }
+                return;
+            }
+            Rectangle tr = PetTaskListRect();
+            if (CheckCollisionPointRec(mouse, tr)) {
+                petFocus = 1;
+                int row = (int)((mouse.y - tr.y) / PetTaskRowHeight);
+                if (!state.pets.empty()) {
+                    auto allowed = AllowedPetTasks(state.pets[std::max(0, std::min(selectedPet, (int)state.pets.size() - 1))].type);
+                    if (row >= 0 && row < (int)allowed.size()) selectedPetTask = row;
                 }
                 return;
             }
@@ -2045,7 +2791,7 @@ struct AnimeUI {
 
         DrawUIText("A pontokat a [+] gombokkal vagy a", 55, 410, 12, muted);
         DrawUIText("[Q/W/E/R/T] billentyűkkel oszthatod el.", 55, 425, 12, muted);
-        DrawUIText("Kasztváltás: [K] vagy kattints az osztályra.", 55, 440, 12, muted);
+        DrawUIText("Kaszt: [K] (klikk) | Lobbi: [L] | Pet/Bot: [P]", 55, 440, 12, muted);
         DrawUIText(("EGYENLEG: " + FormatMoney(state.gold)).c_str(), 55, 466, 15, gold, true);
 
         // Jobb oldali harci összegzés
@@ -2239,7 +2985,9 @@ struct AnimeUI {
             else if (hovered) DrawRectangleRec(rr, Color{18, 30, 48, 255});
 
             Color catColor = PlayerCategoryColor(p.category);
-            Color nameColor = selected ? Color{245, 248, 255, 255} : Color{185, 198, 218, 255};
+            bool friendRow = IsFriend(p.name);
+            Color nameColor = friendRow ? Color{0, 228, 48, 255}
+                                        : (selected ? Color{245, 248, 255, 255} : Color{185, 198, 218, 255});
             DrawUIText(p.name.c_str(), (int)list.x + 10, (int)rr.y + 7, 13, nameColor);
             float cw = TextWidth(p.category.c_str(), 11, true);
             DrawUIText(p.category.c_str(), (int)(list.x + list.width - 18.0f - cw), (int)rr.y + 8, 11, catColor, true);
@@ -2257,6 +3005,12 @@ struct AnimeUI {
             int y = (int)list.y + 1;
             Color catColor = PlayerCategoryColor(p.category);
             DrawUIText(p.category.c_str(), detailX, y, 19, catColor, true);
+            if (IsFriend(p.name)) {
+                const char* tag = "BARÁT";
+                float tw = TextWidth(tag, 12, true);
+                DrawUIText(tag, (int)(detailX + detailWidth - tw), y + 4, 12,
+                           Color{0, 228, 48, 255}, true);
+            }
             y += 25;
             y = DrawWrappedText(p.name, detailX, y, 19, detailWidth, 23, Color{245, 248, 255, 255});
             y += 3;
@@ -2292,8 +3046,15 @@ struct AnimeUI {
             DrawUIText(emptyMsg, detailX, 200, 16, Color{255, 120, 120, 255}, true);
         }
 
-        DrawUIText("[EGÉR]: Tallózás  |  [FEL-LE]: Választás  |  [/]: Keresés  |  [BAL-JOBB]: Kategória  |  Scrollbar húzható",
-                   (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 13, Color{120, 140, 165, 255});
+        bool selectedIsFriend = false;
+        if (n > 0) {
+            const PlayerEntry& p = state.players[playerFiltered[std::max(0, std::min(selectedPlayer, n - 1))]];
+            selectedIsFriend = IsFriend(p.name);
+        }
+        DrawButton(PlayersFriendRect(), selectedIsFriend ? "BARÁT ELTÁVOLÍTÁSA" : "BARÁT HOZZÁADÁSA", accent);
+        DrawButton(PlayersLobbyRect(), "LOBBI / KLÁN", accent);
+        DrawUIText("[EGÉR/FEL-LE]: Választás  |  [/]: Keresés  |  [BAL-JOBB]: Kategória  |  [F]: Barát  |  [L]: Lobbi / Klán",
+                   (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
     // ------------------------------------------------------------- Quest ablak
@@ -3031,8 +3792,9 @@ struct AnimeUI {
                        Color{255, 120, 120, 255}, true);
         }
 
-        DrawUIText("[EGÉR / FEL-LE]: Tallózás   |   Vásárlás és csere a PIAC fülön",
-                   (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 13, Color{120, 140, 165, 255});
+        DrawButton(InventoryPetsRect(), "PET / BOT", accent);
+        DrawUIText("[EGÉR / FEL-LE]: Tallózás   |   Vásárlás és csere a PIAC fülön   |   [P]: Pet / Bot",
+                   (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
     void DrawMarketWindow(const SystemState& state, Color accent) {
@@ -3274,6 +4036,380 @@ struct AnimeUI {
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
+    void DrawLobbyWindow(const SystemState& state, Color accent) {
+        const Color gold = {255, 203, 0, 255};
+        const Color muted = {135, 155, 185, 255};
+        const Color green = {0, 228, 48, 255};
+        const Color red = {255, 110, 110, 255};
+
+        Rectangle panel = DbPanelRect();
+        DrawPanel(panel, accent);
+        DrawUIText("LOBBI / KLÁN", (int)panel.x + 22, (int)panel.y + 10, 22, accent, true);
+        DrawCloseButton(panel, accent);
+        DrawLine((int)panel.x + 20, (int)panel.y + 48, (int)(panel.x + panel.width) - 20,
+                 (int)panel.y + 48, Fade(accent, 0.4f));
+
+        DrawUIText("KLÁN NÉV:", 42, 86, 13, accent, true);
+        Rectangle nr = LobbyNameRect();
+        DrawRectangleRec(nr, Color{6, 11, 20, 255});
+        DrawRectangleLinesEx(nr, 1.0f, lobbyNameFocused ? gold : Fade(accent, 0.45f));
+        BeginUIScissor((int)nr.x + 2, (int)nr.y + 2, (int)nr.width - 4, (int)nr.height - 4);
+        std::string nameShown = lobbyNameInput;
+        while (!nameShown.empty() && TextWidth(nameShown.c_str(), 13) > nr.width - 20.0f) {
+            size_t k = 1;
+            while (k < nameShown.size() && ((unsigned char)nameShown[k] & 0xC0) == 0x80) k++;
+            nameShown.erase(0, k);
+        }
+        DrawUIText(nameShown.empty() ? "pl. Árnyék Sereg" : nameShown.c_str(),
+                   (int)nr.x + 8, (int)nr.y + 7, 13,
+                   nameShown.empty() ? Color{100, 115, 135, 255} : Color{230, 236, 245, 255});
+        if (lobbyNameFocused && std::fmod((float)GetTime(), 1.0f) < 0.55f) {
+            float tw = std::min(TextWidth(nameShown.c_str(), 13), nr.width - 20.0f);
+            DrawRectangle((int)(nr.x + 8 + tw), (int)nr.y + 5, 2, 18, gold);
+        }
+        EndScissorMode();
+        DrawButton(LobbyCreateRect(), "LÉTREHOZÁS", accent);
+        DrawButton(LobbyConnectRect(), "KAPCSOLÓDÁS", accent);
+        DrawButton(LobbyRefreshRect(), "FRISSÍTÉS", accent);
+
+        DrawUIText(("ÁLLAPOT: " + lobbyStatusText).c_str(), 42, 113, 12,
+                   lobbyConnected ? green : muted, true);
+
+        std::string user = loginUser.empty() ? std::string("jatekos") : loginUser;
+        int lobN = (int)lobbies.size();
+
+        // Bal oldali lobbi lista
+        DrawUIText(TextFormat("LOBBIK / KLÁNOK (%d)", lobN), 42, 130, 13,
+                   lobbyFocus == 0 ? gold : accent, true);
+        Rectangle lr = LobbyListRect();
+        DrawRectangleRec(lr, Color{7, 13, 24, 255});
+        DrawRectangleLinesEx(lr, 1.0f, lobbyFocus == 0 ? gold : Fade(accent, 0.35f));
+        BeginUIScissor((int)lr.x + 1, (int)lr.y + 1, (int)lr.width - 14, (int)lr.height - 2);
+        for (int row = 0; row < LobbyListVisibleRows && lobbyScroll + row < lobN; row++) {
+            int idx = lobbyScroll + row;
+            const LobbyInfo& lob = lobbies[idx];
+            Rectangle rr = Rectangle{lr.x, lr.y + row * LobbyListRowHeight, lr.width, (float)LobbyListRowHeight};
+            bool selected = idx == selectedLobby;
+            bool hovered = CheckCollisionPointRec(GetUIMouse(), rr);
+            if (selected) DrawRectangleRec(rr, Color{28, 46, 72, 255});
+            else if (hovered) DrawRectangleRec(rr, Color{18, 30, 48, 255});
+            bool mine = std::find(lob.members.begin(), lob.members.end(), user) != lob.members.end();
+            std::string title = "#" + std::to_string(lob.id) + "  " + lob.name + (mine ? "  [TAG]" : "");
+            title = FitText(title, 13, lr.width - 14.0f - 58.0f, selected || mine);
+            DrawUIText(title.c_str(), (int)lr.x + 10, (int)rr.y + 4, 13,
+                       mine ? green : (selected ? gold : Color{230, 236, 245, 255}), selected || mine);
+            std::string cnt = std::to_string(lob.members.size()) + " fő";
+            float cw = TextWidth(cnt.c_str(), 11, true);
+            DrawUIText(cnt.c_str(), (int)(lr.x + lr.width - 18.0f - cw), (int)rr.y + 5, 11, gold, true);
+            std::string sub = "Vezér: " + lob.leader;
+            DrawUIText(FitText(sub, 11, lr.width - 14.0f - 20.0f).c_str(), (int)lr.x + 10, (int)rr.y + 19, 11, muted);
+        }
+        EndScissorMode();
+        if (lobN == 0) {
+            DrawUIText(lobbyConnected ? "Még nincs lobbi / klán. Hozz létre egyet!"
+                                      : "Nincs kapcsolat. Kattints a KAPCSOLÓDÁS gombra!",
+                       (int)lr.x + 10, (int)lr.y + 10, 12, muted);
+        }
+        DrawScrollbar(lr, lobN, LobbyListVisibleRows, lobbyScroll);
+
+        // Bal alsó: játékos kiválasztása meghíváshoz
+        DrawUIText("JÁTÉKOS MEGHÍVÁSA", 42, 347, 13,
+                   lobbyFocus == 1 ? gold : accent, true);
+        Rectangle pr = LobbyPlayerListRect();
+        DrawRectangleRec(pr, Color{7, 13, 24, 255});
+        DrawRectangleLinesEx(pr, 1.0f, lobbyFocus == 1 ? gold : Fade(accent, 0.35f));
+        int plN = (int)state.players.size();
+        BeginUIScissor((int)pr.x + 1, (int)pr.y + 1, (int)pr.width - 14, (int)pr.height - 2);
+        for (int row = 0; row < LobbyPlayerVisibleRows && lobbyPlayerScroll + row < plN; row++) {
+            int idx = lobbyPlayerScroll + row;
+            const PlayerEntry& p = state.players[idx];
+            Rectangle rr = Rectangle{pr.x, pr.y + row * LobbyPlayerRowHeight, pr.width, (float)LobbyPlayerRowHeight};
+            bool selected = idx == selectedLobbyPlayer;
+            bool hovered = CheckCollisionPointRec(GetUIMouse(), rr);
+            if (selected) DrawRectangleRec(rr, Color{28, 46, 72, 255});
+            else if (hovered) DrawRectangleRec(rr, Color{18, 30, 48, 255});
+            float cw = TextWidth(p.category.c_str(), 10, true);
+            std::string pname = FitText(p.name, 12, pr.width - 14.0f - 20.0f - cw - 8.0f, selected);
+            DrawUIText(pname.c_str(), (int)pr.x + 8, (int)rr.y + 6, 12,
+                       selected ? Color{245, 248, 255, 255} : Color{195, 208, 228, 255});
+            DrawUIText(p.category.c_str(), (int)(pr.x + pr.width - 18.0f - cw), (int)rr.y + 6, 10,
+                       PlayerCategoryColor(p.category), true);
+        }
+        EndScissorMode();
+        DrawScrollbar(pr, plN, LobbyPlayerVisibleRows, lobbyPlayerScroll);
+        DrawButton(LobbyInviteButtonRect(), "MEGHÍVÁS", accent);
+        if (plN > 0) {
+            int idx = std::max(0, std::min(selectedLobbyPlayer, plN - 1));
+            DrawUIText(FitText("Cél: " + state.players[idx].name, 12, 190.0f).c_str(),
+                       192, 482, 12, muted);
+        }
+
+        // Jobb felső: kiválasztott lobbi adatai
+        DrawUIText("KIVÁLASZTOTT LOBBI / KLÁN", 408, 130, 13, accent, true);
+        Rectangle info = LobbyInfoRect();
+        DrawRectangleRec(info, Color{10, 20, 36, 255});
+        DrawRectangleLinesEx(info, 1.0f, Fade(accent, 0.4f));
+        if (lobN > 0) {
+            int idx = std::max(0, std::min(selectedLobby, lobN - 1));
+            const LobbyInfo& lob = lobbies[idx];
+            DrawUIText(FitText(lob.name, 16, info.width - 20.0f, true).c_str(),
+                       (int)info.x + 10, (int)info.y + 7, 16, gold, true);
+            DrawUIText(TextFormat("Vezér: %s   |   Tagok: %d", lob.leader.c_str(), (int)lob.members.size()),
+                       (int)info.x + 10, (int)info.y + 29, 12, muted);
+            std::string membersText = "Tagok: ";
+            for (size_t i = 0; i < lob.members.size(); i++) {
+                if (i > 0) membersText += ", ";
+                membersText += lob.members[i];
+                if (lob.members[i] == lob.leader) membersText += " (vezér)";
+            }
+            DrawWrappedText(membersText, (int)info.x + 10, (int)info.y + 48, 12,
+                            (int)info.width - 20, 16, Color{215, 225, 240, 255});
+        } else {
+            DrawUIText("Nincs kiválasztott lobbi / klán.", (int)info.x + 10, (int)info.y + 12, 12, muted);
+        }
+
+        // Jobb alsó: beérkező meghívások
+        int invN = (int)lobbyInvites.size();
+        DrawUIText(TextFormat("BEÉRKEZŐ MEGHÍVÁSAIM (%d)", invN), 408, 287, 13,
+                   lobbyFocus == 2 ? gold : accent, true);
+        Rectangle ir = LobbyInviteListRect();
+        DrawRectangleRec(ir, Color{7, 13, 24, 255});
+        DrawRectangleLinesEx(ir, 1.0f, lobbyFocus == 2 ? gold : Fade(accent, 0.35f));
+        BeginUIScissor((int)ir.x + 1, (int)ir.y + 1, (int)ir.width - 14, (int)ir.height - 2);
+        for (int row = 0; row < LobbyInviteVisibleRows && lobbyInviteScroll + row < invN; row++) {
+            int idx = lobbyInviteScroll + row;
+            const LobbyInvite& inv = lobbyInvites[idx];
+            Rectangle rr = Rectangle{ir.x, ir.y + row * LobbyInviteRowHeight, ir.width, (float)LobbyInviteRowHeight};
+            bool selected = idx == selectedLobbyInvite;
+            bool hovered = CheckCollisionPointRec(GetUIMouse(), rr);
+            if (selected) DrawRectangleRec(rr, Color{28, 46, 72, 255});
+            else if (hovered) DrawRectangleRec(rr, Color{18, 30, 48, 255});
+            std::string l1 = "#" + std::to_string(inv.id) + "  " + inv.lobbyName;
+            DrawUIText(FitText(l1, 13, ir.width - 14.0f - 20.0f, selected).c_str(),
+                       (int)ir.x + 10, (int)rr.y + 4, 13,
+                       selected ? gold : Color{235, 240, 250, 255}, selected);
+            std::string l2 = "Meghívó: " + inv.from;
+            if (!inv.createdAt.empty()) l2 += " · " + inv.createdAt;
+            DrawUIText(FitText(l2, 11, ir.width - 14.0f - 20.0f).c_str(),
+                       (int)ir.x + 10, (int)rr.y + 19, 11, muted);
+        }
+        EndScissorMode();
+        if (invN == 0) DrawUIText("Nincs beérkező meghívásod.", (int)ir.x + 10, (int)ir.y + 10, 12, muted);
+        DrawScrollbar(ir, invN, LobbyInviteVisibleRows, lobbyInviteScroll);
+
+        DrawButton(LobbyAcceptRect(), "ELFOGADÁS", accent);
+        DrawButton(LobbyDeclineRect(), "ELUTASÍTÁS", accent);
+        bool selectedMine = false;
+        const char* leaveLabel = "KILÉPÉS";
+        if (lobN > 0) {
+            int idx = std::max(0, std::min(selectedLobby, lobN - 1));
+            const LobbyInfo& lob = lobbies[idx];
+            selectedMine = std::find(lob.members.begin(), lob.members.end(), user) != lob.members.end();
+            if (lob.leader == user) leaveLabel = "TÖRLÉS";
+        }
+        DrawButton(LobbyLeaveRect(), leaveLabel, selectedMine ? Color{255, 120, 120, 255} : Color{110, 125, 145, 255});
+
+        DrawWrappedText("A vezér törléssel az egész klánt megszünteti. A meghívott játékos a saját fiókjával tudja elfogadni.",
+                        408, 450, 11, 350, 14, muted);
+        if (!lobbyMessage.empty()) {
+            DrawUIText(FitText(lobbyMessage, 12, 716.0f, true).c_str(), 42, 520, 12,
+                       lobbyMessageGood ? green : red, true);
+        } else {
+            DrawUIText("Hozz létre klánt, hívj meg játékost, vagy fogadj el egy beérkező meghívásodat.",
+                       42, 520, 12, muted);
+        }
+        DrawUIText("[TAB]: Panel  |  [FEL-LE]: Választás  |  [ENTER]: Meghívás / Elfogadás  |  [DEL]: Elutasítás  |  [F5]: Frissítés",
+                   (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
+    }
+
+    void DrawPetsWindow(const SystemState& state, Color accent) {
+        const Color gold = {255, 203, 0, 255};
+        const Color muted = {135, 155, 185, 255};
+        const Color green = {0, 228, 48, 255};
+        const Color red = {255, 110, 110, 255};
+
+        Rectangle panel = DbPanelRect();
+        DrawPanel(panel, accent);
+        DrawUIText(TextFormat("PET / BOT / FARM (%d / 12)", (int)state.pets.size()),
+                   (int)panel.x + 22, (int)panel.y + 10, 22, accent, true);
+        DrawCloseButton(panel, accent);
+        DrawLine((int)panel.x + 20, (int)panel.y + 48, (int)(panel.x + panel.width) - 20,
+                 (int)panel.y + 48, Fade(accent, 0.4f));
+
+        // Új pet / bot létrehozása
+        DrawUIText("TÍPUS:", 42, 86, 13, accent, true);
+        for (int i = 0; i < 4; i++) {
+            const char* tname = PetTypeName(i);
+            DrawButton(PetTypeRect(i), tname, PetTypeColor(tname), petNewType == i);
+        }
+        DrawUIText("NÉV:", 438, 86, 13, accent, true);
+        Rectangle nr = PetNameRect();
+        DrawRectangleRec(nr, Color{6, 11, 20, 255});
+        DrawRectangleLinesEx(nr, 1.0f, petNameFocused ? gold : Fade(accent, 0.45f));
+        BeginUIScissor((int)nr.x + 2, (int)nr.y + 2, (int)nr.width - 4, (int)nr.height - 4);
+        std::string nameShown = petNameInput;
+        while (!nameShown.empty() && TextWidth(nameShown.c_str(), 13) > nr.width - 20.0f) {
+            size_t k = 1;
+            while (k < nameShown.size() && ((unsigned char)nameShown[k] & 0xC0) == 0x80) k++;
+            nameShown.erase(0, k);
+        }
+        DrawUIText(nameShown.empty() ? "pl. Farm Bot 02" : nameShown.c_str(),
+                   (int)nr.x + 8, (int)nr.y + 7, 13,
+                   nameShown.empty() ? Color{100, 115, 135, 255} : Color{230, 236, 245, 255});
+        if (petNameFocused && std::fmod((float)GetTime(), 1.0f) < 0.55f) {
+            float tw = std::min(TextWidth(nameShown.c_str(), 13), nr.width - 20.0f);
+            DrawRectangle((int)(nr.x + 8 + tw), (int)nr.y + 5, 2, 18, gold);
+        }
+        EndScissorMode();
+        DrawButton(PetCreateRect(), "LÉTREHOZÁS", accent);
+
+        int petN = (int)state.pets.size();
+        long long now = (long long)std::time(nullptr);
+
+        // Bal oldali pet / bot lista
+        DrawUIText(TextFormat("PET / BOT LISTA (%d)", petN), 42, 130, 13,
+                   petFocus == 0 ? gold : accent, true);
+        Rectangle lr = PetListRect();
+        DrawRectangleRec(lr, Color{7, 13, 24, 255});
+        DrawRectangleLinesEx(lr, 1.0f, petFocus == 0 ? gold : Fade(accent, 0.35f));
+        BeginUIScissor((int)lr.x + 1, (int)lr.y + 1, (int)lr.width - 14, (int)lr.height - 2);
+        for (int row = 0; row < PetListVisibleRows && petScroll + row < petN; row++) {
+            int idx = petScroll + row;
+            const PetBot& pb = state.pets[idx];
+            Rectangle rr = Rectangle{lr.x, lr.y + row * PetListRowHeight, lr.width, (float)PetListRowHeight};
+            bool selected = idx == selectedPet;
+            bool hovered = CheckCollisionPointRec(GetUIMouse(), rr);
+            if (selected) DrawRectangleRec(rr, Color{28, 46, 72, 255});
+            else if (hovered) DrawRectangleRec(rr, Color{18, 30, 48, 255});
+
+            Color tc = PetTypeColor(pb.type);
+            const char* status = "TÉTLEN";
+            Color sc = muted;
+            if (pb.taskId >= 0) {
+                if (now >= pb.taskEnds) { status = "KÉSZ"; sc = green; }
+                else { status = "DOLGOZIK"; sc = gold; }
+            }
+            float sw = TextWidth(status, 11, true);
+            std::string nm = FitText(pb.name, 13, lr.width - 14.0f - 20.0f - sw - 8.0f, selected);
+            DrawUIText(nm.c_str(), (int)lr.x + 10, (int)rr.y + 5, 13,
+                       selected ? Color{245, 248, 255, 255} : tc, selected);
+            DrawUIText(status, (int)(lr.x + lr.width - 18.0f - sw), (int)rr.y + 6, 11, sc, true);
+
+            std::string sub = pb.type + " · ";
+            if (pb.taskId >= 0 && pb.taskId < (int)PetTasks().size()) sub += PetTasks()[pb.taskId].name;
+            else sub += "nincs feladat";
+            DrawUIText(FitText(sub, 11, lr.width - 14.0f - 80.0f).c_str(),
+                       (int)lr.x + 10, (int)rr.y + 23, 11, muted);
+            std::string cyc = "ciklus: " + std::to_string(pb.cycles);
+            float cw = TextWidth(cyc.c_str(), 10, true);
+            DrawUIText(cyc.c_str(), (int)(lr.x + lr.width - 18.0f - cw), (int)rr.y + 24, 10, muted, true);
+        }
+        EndScissorMode();
+        if (petN == 0) DrawUIText("Nincs pet / bot. Hozz létre egyet fent!", (int)lr.x + 10, (int)lr.y + 10, 12, muted);
+        DrawScrollbar(lr, petN, PetListVisibleRows, petScroll);
+
+        // Jobb oldali részletek
+        DrawUIText("KIVÁLASZTOTT PET / BOT", 408, 130, 13, accent, true);
+        Rectangle info = PetInfoRect();
+        DrawRectangleRec(info, Color{10, 20, 36, 255});
+        DrawRectangleLinesEx(info, 1.0f, Fade(accent, 0.4f));
+
+        const PetBot* selPet = nullptr;
+        if (petN > 0) {
+            int idx = std::max(0, std::min(selectedPet, petN - 1));
+            selPet = &state.pets[idx];
+            Color tc = PetTypeColor(selPet->type);
+            DrawUIText(FitText(selPet->name, 16, info.width - 20.0f, true).c_str(),
+                       (int)info.x + 10, (int)info.y + 7, 16, tc, true);
+            DrawUIText(TextFormat("TÍPUS: %s   |   CIKLUS: %d", selPet->type.c_str(), selPet->cycles),
+                       (int)info.x + 10, (int)info.y + 31, 12, muted);
+        } else {
+            DrawUIText("Nincs kiválasztott pet / bot.", (int)info.x + 10, (int)info.y + 12, 12, muted);
+        }
+
+        // Feladat állapota
+        Rectangle tb = PetTaskBoxRect();
+        DrawRectangleRec(tb, Color{10, 20, 36, 255});
+        DrawRectangleLinesEx(tb, 1.0f, Fade(accent, 0.4f));
+        if (selPet && selPet->taskId >= 0 && selPet->taskId < (int)PetTasks().size()) {
+            const PetTaskDef& def = PetTasks()[selPet->taskId];
+            bool done = now >= selPet->taskEnds;
+            DrawUIText(("FELADAT: " + std::string(def.name)).c_str(),
+                       (int)tb.x + 10, (int)tb.y + 7, 12, accent, true);
+            const char* st = done ? "KÉSZ" : "DOLGOZIK";
+            float sw = TextWidth(st, 11, true);
+            DrawUIText(st, (int)(tb.x + tb.width - 10.0f - sw), (int)tb.y + 8, 11,
+                       done ? green : gold, true);
+            long long total = std::max(1LL, selPet->taskEnds - selPet->taskStarted);
+            long long elapsed = std::max(0LL, std::min(now - selPet->taskStarted, total));
+            float ratio = (float)elapsed / (float)total;
+            DrawBar((int)tb.x + 10, (int)tb.y + 27, (int)tb.width - 20, 10, ratio,
+                    done ? green : gold, Fade(accent, 0.5f));
+            if (done) {
+                DrawUIText(("JUTALOM BESZEDHETŐ: " + std::string(def.rewardText)).c_str(),
+                           (int)tb.x + 10, (int)tb.y + 45, 11, green, true);
+            } else {
+                std::string line = "HÁTRALÉVŐ: " + FormatDuration(selPet->taskEnds - now) +
+                                   "  ·  JUTALOM: " + def.rewardText;
+                DrawUIText(FitText(line, 11, tb.width - 20.0f).c_str(),
+                           (int)tb.x + 10, (int)tb.y + 45, 11, gold);
+            }
+        } else {
+            DrawUIText("FELADAT: nincs", (int)tb.x + 10, (int)tb.y + 7, 12, accent, true);
+            DrawUIText("Válassz feladatot lent, majd nyomd meg az INDÍTÁS gombot.",
+                       (int)tb.x + 10, (int)tb.y + 28, 11, muted);
+            DrawUIText("A kész feladat jutalmát a BESZEDÉS gombbal kapod meg.",
+                       (int)tb.x + 10, (int)tb.y + 44, 11, muted);
+        }
+
+        // Elérhető feladatok
+        DrawUIText("[ELÉRHETŐ FELADATOK]", 408, 300, 13,
+                   petFocus == 1 ? gold : accent, true);
+        Rectangle tr = PetTaskListRect();
+        DrawRectangleRec(tr, Color{7, 13, 24, 255});
+        DrawRectangleLinesEx(tr, 1.0f, petFocus == 1 ? gold : Fade(accent, 0.35f));
+        int allowedN = 0;
+        if (selPet) {
+            auto allowed = AllowedPetTasks(selPet->type);
+            allowedN = (int)allowed.size();
+            BeginUIScissor((int)tr.x + 1, (int)tr.y + 1, (int)tr.width - 2, (int)tr.height - 2);
+            for (int row = 0; row < allowedN && row < 3; row++) {
+                int taskIdx = allowed[row];
+                const PetTaskDef& def = PetTasks()[taskIdx];
+                Rectangle rr = Rectangle{tr.x, tr.y + row * PetTaskRowHeight, tr.width, (float)PetTaskRowHeight};
+                bool selected = row == selectedPetTask;
+                bool hovered = CheckCollisionPointRec(GetUIMouse(), rr);
+                if (selected) DrawRectangleRec(rr, Color{28, 46, 72, 255});
+                else if (hovered) DrawRectangleRec(rr, Color{18, 30, 48, 255});
+                std::string rw = def.rewardText;
+                float rwW = TextWidth(rw.c_str(), 10, true);
+                std::string nm = FitText(def.name, 12, tr.width - 20.0f - rwW - 14.0f, selected);
+                DrawUIText(nm.c_str(), (int)tr.x + 10, (int)rr.y + 7, 12,
+                           selected ? Color{245, 248, 255, 255} : Color{200, 212, 230, 255}, selected);
+                DrawUIText(rw.c_str(), (int)(tr.x + tr.width - 10.0f - rwW), (int)rr.y + 8, 10,
+                           gold, true);
+            }
+            EndScissorMode();
+        }
+        if (allowedN == 0) {
+            DrawUIText("Nincs elérhető feladat.", (int)tr.x + 10, (int)tr.y + 10, 12, muted);
+        }
+
+        DrawButton(PetStartRect(), "INDÍTÁS", accent);
+        DrawButton(PetCollectRect(), "BESZEDÉS", accent);
+        DrawButton(PetAbortRect(), "MEGSZAKÍTÁS", accent);
+
+        if (!petMessage.empty()) {
+            DrawUIText(FitText(petMessage, 12, 716.0f, true).c_str(), 42, 482, 12,
+                       petMessageGood ? green : red, true);
+        } else {
+            DrawUIText("Petek, botok, farm botok és speckók dolgozhatnak neked – válassz feladatot és szedd be a jutalmat.",
+                       42, 482, 12, muted);
+        }
+        DrawUIText("[TAB]: Panel  |  [FEL-LE]: Választás  |  [ENTER]: Feladat indítása  |  [SPACE]: Jutalom beszedése",
+                   (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
+    }
+
     void DrawLogin() {
         const Color accent = {92, 190, 255, 255};
         const Color gold = {255, 203, 0, 255};
@@ -3412,6 +4548,8 @@ struct AnimeUI {
             else if (activeWindow == Window::Inventory) DrawInventoryWindow(state, accent);
             else if (activeWindow == Window::Market) DrawMarketWindow(state, accent);
             else if (activeWindow == Window::Online) DrawOnlineWindow(state, accent);
+            else if (activeWindow == Window::Lobby) DrawLobbyWindow(state, accent);
+            else if (activeWindow == Window::Pets) DrawPetsWindow(state, accent);
             else if (activeWindow == Window::Classes) DrawClassesWindow(state, accent);
             else DrawDisplayWindow(state, accent);
         }
