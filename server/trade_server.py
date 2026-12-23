@@ -56,6 +56,7 @@ def empty_db():
     return {
         "next_listing_id": 1, "next_claim_id": 1, "listings": [], "claims": [],
         "next_lobby_id": 1, "next_invite_id": 1, "lobbies": [], "invites": [],
+        "next_duel_id": 1, "duels": [],
     }
 
 
@@ -74,6 +75,8 @@ def load_db():
         data.setdefault("next_invite_id", 1)
         data.setdefault("lobbies", [])
         data.setdefault("invites", [])
+        data.setdefault("next_duel_id", 1)
+        data.setdefault("duels", [])
         return data
     except Exception:
         return empty_db()
@@ -106,6 +109,15 @@ def public_listing(l):
 def public_lobby(l):
     out = dict(l)
     out["members"] = list(l.get("members", []))
+    return out
+
+
+def duel_score(attack, defense, hp, speed, crit, level):
+    return int(attack) * 2 + int(defense) + int(hp) // 5 + int(speed) + int(crit) * 3 + int(level) * 10
+
+
+def public_duel(d):
+    out = dict(d)
     return out
 
 
@@ -312,6 +324,28 @@ class TradeHandler(BaseHTTPRequestHandler):
             self.send_json({"ok": True, "listings": out})
             return
 
+        if path == "/api/duels":
+            user = query.get("user", [""])[0]
+            if not user:
+                self.send_error_json("Hiányzó user paraméter")
+                return
+            with LOCK:
+                out = [public_duel(d) for d in DB["duels"]
+                       if d.get("status") == "pending" and (d.get("from") == user or d.get("to") == user)]
+            self.send_json({"ok": True, "duels": out})
+            return
+
+        if path == "/api/duels/results":
+            user = query.get("user", [""])[0]
+            if not user:
+                self.send_error_json("Hiányzó user paraméter")
+                return
+            with LOCK:
+                out = [public_duel(d) for d in DB["duels"]
+                       if d.get("status") == "accepted" and (d.get("from") == user or d.get("to") == user)]
+            self.send_json({"ok": True, "results": out[-20:]})
+            return
+
         if path == "/api/lobbies":
             with LOCK:
                 out = [public_lobby(l) for l in DB["lobbies"]]
@@ -365,6 +399,25 @@ class TradeHandler(BaseHTTPRequestHandler):
 
         if path == "/api/claims/collect":
             self.collect_claims(body)
+            return
+
+        if path == "/api/duels":
+            self.create_duel(body)
+            return
+
+        m = re.fullmatch(r"/api/duels/(\d+)/accept", path)
+        if m:
+            self.accept_duel(int(m.group(1)), body)
+            return
+
+        m = re.fullmatch(r"/api/duels/(\d+)/decline", path)
+        if m:
+            self.resolve_simple_duel(int(m.group(1)), body, "decline")
+            return
+
+        m = re.fullmatch(r"/api/duels/(\d+)/cancel", path)
+        if m:
+            self.resolve_simple_duel(int(m.group(1)), body, "cancel")
             return
 
         if path == "/api/lobbies":
@@ -521,6 +574,122 @@ class TradeHandler(BaseHTTPRequestHandler):
                 save_db(DB)
         self.send_json({"ok": True, "claims": out, "message": "Jóváírások begyűjtve"})
 
+
+    # ---------- Párbaj ----------
+    @staticmethod
+    def _int_field(body, key, default=0):
+        try:
+            return int(body.get(key, default))
+        except Exception:
+            return default
+
+    def create_duel(self, body):
+        sender = body.get("from", "")
+        target = str(body.get("to", "")).strip()
+        if not self.valid_text(sender, 32) or not self.valid_text(target, 32):
+            self.send_error_json("Hibás kihívó vagy kihívott név")
+            return
+        if sender == target:
+            self.send_error_json("Saját magadat nem hívhatod ki párbajra")
+            return
+        with LOCK:
+            for d in DB["duels"]:
+                if d.get("status") == "pending" and {d.get("from"), d.get("to")} == {sender, target}:
+                    self.send_error_json("Már van folyamatban lévő párbajkihívás közöttetek", 409)
+                    return
+            did = int(DB["next_duel_id"])
+            DB["next_duel_id"] = did + 1
+            duel = {
+                "id": did,
+                "from": sender,
+                "to": target,
+                "status": "pending",
+                "created_at": now_iso(),
+                "from_level": self._int_field(body, "from_level", 1),
+                "from_class": str(body.get("from_class", ""))[:64],
+                "from_attack": self._int_field(body, "from_attack", 0),
+                "from_defense": self._int_field(body, "from_defense", 0),
+                "from_hp": self._int_field(body, "from_hp", 0),
+                "from_speed": self._int_field(body, "from_speed", 0),
+                "from_crit": self._int_field(body, "from_crit", 0),
+                "to_level": 1, "to_class": "",
+                "to_attack": 0, "to_defense": 0, "to_hp": 0, "to_speed": 0, "to_crit": 0,
+                "winner": "", "from_score": 0, "to_score": 0, "resolved_at": "",
+            }
+            DB["duels"].append(duel)
+            save_db(DB)
+        self.send_json({"ok": True, "duel": public_duel(duel), "message": "Párbajkihívás elküldve"}, 201)
+
+    def accept_duel(self, duel_id, body):
+        user = body.get("user", "")
+        if not self.valid_text(user, 32):
+            self.send_error_json("Hibás felhasználónév")
+            return
+        with LOCK:
+            duel = next((d for d in DB["duels"] if int(d.get("id", -1)) == duel_id), None)
+            if duel is None:
+                self.send_error_json("Nem létező párbajkihívás", 404)
+                return
+            if duel.get("status") != "pending":
+                self.send_error_json("Ez a párbajkihívás már nem aktív", 409)
+                return
+            if duel.get("to") != user:
+                self.send_error_json("Ez a párbajkihívás nem neked szól", 403)
+                return
+            duel["to_level"] = self._int_field(body, "level", 1)
+            duel["to_class"] = str(body.get("class", ""))[:64]
+            duel["to_attack"] = self._int_field(body, "attack", 0)
+            duel["to_defense"] = self._int_field(body, "defense", 0)
+            duel["to_hp"] = self._int_field(body, "hp", 0)
+            duel["to_speed"] = self._int_field(body, "speed", 0)
+            duel["to_crit"] = self._int_field(body, "crit", 0)
+            fs = duel_score(duel["from_attack"], duel["from_defense"], duel["from_hp"], duel["from_speed"], duel["from_crit"], duel["from_level"])
+            ts = duel_score(duel["to_attack"], duel["to_defense"], duel["to_hp"], duel["to_speed"], duel["to_crit"], duel["to_level"])
+            duel["from_score"] = fs
+            duel["to_score"] = ts
+            if fs > ts:
+                winner = duel["from"]
+            elif ts > fs:
+                winner = duel["to"]
+            elif duel["from_speed"] >= duel["to_speed"]:
+                winner = duel["from"]
+            else:
+                winner = duel["to"]
+            duel["winner"] = winner
+            duel["status"] = "accepted"
+            duel["resolved_at"] = now_iso()
+            save_db(DB)
+        self.send_json({"ok": True, "duel": public_duel(duel), "message": "Párbaj lefolyt"})
+
+    def resolve_simple_duel(self, duel_id, body, action):
+        user = body.get("user", "")
+        if not self.valid_text(user, 32):
+            self.send_error_json("Hibás felhasználónév")
+            return
+        with LOCK:
+            duel = next((d for d in DB["duels"] if int(d.get("id", -1)) == duel_id), None)
+            if duel is None:
+                self.send_error_json("Nem létező párbajkihívás", 404)
+                return
+            if duel.get("status") != "pending":
+                self.send_error_json("Ez a párbajkihívás már nem aktív", 409)
+                return
+            if action == "decline":
+                if duel.get("to") != user:
+                    self.send_error_json("Ezt a kihívást csak a kihívott utasíthatja el", 403)
+                    return
+                duel["status"] = "declined"
+                duel["resolved_at"] = now_iso()
+                message = "Párbajkihívás elutasítva"
+            else:
+                if duel.get("from") != user:
+                    self.send_error_json("Csak a kihívó vonhatja vissza a kihívást", 403)
+                    return
+                duel["status"] = "cancelled"
+                duel["resolved_at"] = now_iso()
+                message = "Párbajkihívás visszavonva"
+            save_db(DB)
+        self.send_json({"ok": True, "duel": public_duel(duel), "message": message})
 
     # ---------- Lobbi / klán ----------
     def create_lobby(self, body):

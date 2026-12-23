@@ -13,3 +13,4 @@ friends.txt
 server/__pycache__/
 embedded_server_db.txt
 save.txt
+route.tsv

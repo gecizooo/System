@@ -11,6 +11,8 @@ A `sdc1/System` SCP-s Rendszer projektjének mintájára készült, anime témá
 - **Anime adatbázis (1051 bejegyzés)**: az `anime_archive.tsv` 51 kézzel írt bejegyzése (árnyak, vadászok, szörnyek, monarchák, világ elemek, 10 manga), valamint az `anime_manga_1000.txt` 1000 tételes anime + manga listája. Utóbbi három kategóriába rendezve jelenik meg: **ANIMÉK – MANGA ALAPÚ** (882), **ANIMÉK – EREDETI** (92), **ANIMÉK – EGYÉB FORRÁS** (26). Kereséssel (cím, kód, év, forrás), kategóriaszűréssel, görgethető listával és részletes adatlappal (év, státusz, manga forrás) böngészhető.
 - **Dungeonok / Kapuk (lista + élő időzítő)**: a **DUNGEON** fülön a 30 dungeon listája látható élő állapottal (**NYITVA / KÖZELGŐ / ZÁRVA**), és minden kapunál: rang, mióta van nyitva (megnyílás időpontja), mikor zár, eltelt idő, zárásig hátralévő idő, folyamatjelző sáv, valamint az ellenfelek listája rangokkal és darabszámmal. A kiválasztott dungeon szerkeszthető (**SZERKESZTÉS** / `E`): név, rang, nyitás percekben (+ már nyitva / - még nyitva lesz), időtartam és ellenfelek; mentés a `dungeons.tsv` fájlba. **ÚJRAINDÍTÁS** (`R`) és **ZÁRÁS** (`C`) gomb is van.
 - **Kasztok (1000 class)**: a **KASZTOK** ablak (`K` billentyű vagy az állapotlapon az `OSZTÁLY:` sorra kattintva) 1000 kasztot tartalmaz: 20 archetípus × 10 elem × 5 fokozat (Kezdő, Haladó, Mester, Nagymester, Legendás). Minden kaszthoz tartozik kód (`CL-0001`–`CL-1000`), archetípus, elem, ritkaság (KÖZÖNSÉGES / RITKA / EPIKUS / LEGENDÁS / MITIKUS), szükséges szint (1 / 3 / 5 / 8 / 12), stat bónusz és leírás. Kereséssel és archetípus-szűrővel böngészhető; a kiválasztott kaszt az `OSZTÁLY:` mezőben jelenik meg, bónuszai pedig hozzáadódnak a statokhoz és a harci értékekhez (Életerő, Mana, Támadás stb.). A szinthez nem elérhető kasztok zároltak („MÉG ZÁRT”). Az adatok a `classes.tsv` fájlból töltődnek.
+- **Párbaj / PVP kihívások**: a **PÁRBAJ** ablak (`D` billentyű, vagy a JÁTÉKOSOK ablak **PÁRBAJ** gombja) segítségével egymást lehet párbajra hívni. Kiválasztható vagy beírható a kihívott neve, elküldhető a kihívás a saját harci statjaiddal (szint, kaszt, támadás, védelem, életerő, sebesség, kritikus esély). A beérkező kihívások elfogadhatók / elutasíthatók, a saját kihívás visszavonható. Elfogadáskor a szerver kiszámolja mindkét fél erejét (`Támadás×2 + Védelem + Életerő/5 + Sebesség + Kritikus×3 + Szint×10`), és hirdet győztest; az eredmény és a legutóbbi párbaj kimenetele az ablakban látszik. Az adatok a beépített szerveren tárolódnak.
+- **Pályagenerátor Google Maps polyline alapján**: a **PÁLYA GENERÁTOR** ablak (`G` billentyű, vagy a DUNGEONOK ablak **PÁLYA** gombja) egy Google Maps **encoded polyline** (`overview_polyline.points` a Directions API válaszából, vagy Google Maps útvonal export) dekódolásával generál vertex-pályát: kirajzolja a töréspontokat számozva (START / CÉL), kiszámolja a távolságot km-ben, listázza a vertexek koordinátáit, és `route.tsv` fájlba menthető. API-kulcs nem kell hozzá, a dekódolás helyben történik; alapértelmezett példa: Budapest, Andrássy út – Hősök tere.
 - **Mentés / betöltés**: a játékos állapota (szint, XP, statok, arany, kaszt, teljesített kapuk, hátizsák-mennyiségek, felszerelés, petek/feladataik, árnyéksereg) automatikusan mentődik a `save.txt` fájlba 10 másodpercenként és kilépéskor, induláskor pedig betöltődik.
 - **Felszerelés**: az INVENTORY ablakban a kiválasztott tárgy **FELSZERELÉS** / **LEVESZ** gombbal (`E`) felszerelhető a fegyver, páncél vagy kiegészítő slotba (Kiegészítő / Ékszer / Relikvia). A felszerelt tárgyak effect szövegéből kiolvasott bónuszok (Támadás, Védelem, Életerő, Mana, Erő, Ügyesség, Intelligencia, Kritikus esély, Sebesség) ténylegesen hozzáadódnak a statokhoz és a harci értékekhez; a felszerelt tárgy `FELSZERELVE` jelölést kap.
 - **Árnyéksereg**: a **H** billentyűvel nyitható ablakban a teljesített küldetésekhez tartozó árnyékokat lehet kinyerni aranyért (pl. Goblin Árnyék, Igris, Beru, Antares Árnyék), szintet léptetni (max. 10. szint) vagy elengedni. Az árnyéksereg ereje passzívan növeli a Támadóerőt (+erő/10) és a Védelmet (+erő/20).
@@ -42,6 +44,8 @@ A `sdc1/System` SCP-s Rendszer projektjének mintájára készült, anime témá
 | `P` vagy `PET / BOT` | Pet / bot / farm / speckó feladatok |
 | `F` (JÁTÉKOSOK ablakban) | Barát hozzáadása / eltávolítása |
 | `H` | Árnyéksereg ablak |
+| `D` | Párbaj / PVP kihívások ablak |
+| `G` | Pályagenerátor (Google Maps polyline) |
 | `E` (INVENTORY ablakban) | Tárgy felszerelése / levétele |
 | `K` vagy `OSZTÁLY:` klikk | Kasztok ablak (1000 class) |
 | `KÉPERNYŐ` | Ablakmódok |
@@ -96,8 +100,9 @@ Első indításkor, ha a `users.tsv` nem létezik, a program automatikusan létr
 | `AnimeUI.h` | Teljes raylib UI (bejelentkezés, állapotlap, játékosok, küldetések, adatbázis, dungeonok, inventory, piac, kasztok, képernyő) |
 | `Auth.h` | `UserStore`, jelszó-hash, regisztráció és hitelesítés |
 | `PlatformIO.h` | Fájlolvasás/írás a raylib-en át (Android asset + belső tárhely) |
-| `TradeClient.h` | HTTP kliens és Online Piac / Lobbi API hívások (POSIX socket, JSON feldolgozás) |
-| `EmbeddedServer.h` | Beépített HTTP szerver: Online Piac + Lobbi API és weboldal (POSIX socket + szál) |
+| `TradeClient.h` | HTTP kliens és Online Piac / Lobbi / Párbaj API hívások (POSIX socket, JSON feldolgozás) |
+| `RouteGenerator.h` | Google Maps encoded polyline dekódoló, távolságszámítás és alap példaútvonal |
+| `EmbeddedServer.h` | Beépített HTTP szerver: Online Piac + Lobbi + Párbaj API és weboldal (POSIX socket + szál) |
 | `DungeonScript.h` | Régi turtle-script motor (legacy, a felület már nem használja) |
 | `anime_archive.tsv` | Adatbázis (tabbal elválasztott, 7 oszlop; 51 bejegyzés) |
 | `players.tsv` | Játékosok (8 oszlop: kategória, név, rang, szint, bounty, státusz, leírás, képességek) |
@@ -288,6 +293,12 @@ A beépített szerver (és az opcionális `server/trade_server.py`) a piac melle
 | POST | `/api/invites/<id>/accept` | meghívás elfogadása: `{"user":"név"}` – a felhasználó bekerül a tagok közé |
 | POST | `/api/invites/<id>/decline` | meghívás elutasítása: `{"user":"név"}` |
 | POST | `/api/lobbies/<id>/leave` | kilépés: `{"user":"név"}`; ha a vezér lép ki, a klán törlődik |
+| GET | `/api/duels?user=név` | a felhasználó függő (bejövő és kimenő) párbajkihívásai |
+| GET | `/api/duels/results?user=név` | a felhasználó legutóbbi párbajeredményei |
+| POST | `/api/duels` | párbajkihívás: `{"from":"név","to":"másik","from_level":5,"from_class":"...","from_attack":80,"from_defense":45,"from_hp":360,"from_speed":28,"from_crit":12}` |
+| POST | `/api/duels/<id>/accept` | kihívás elfogadása a saját snapshotoddal; a szerver kiszámolja a győztest |
+| POST | `/api/duels/<id>/decline` | kihívás elutasítása: `{"user":"név"}` |
+| POST | `/api/duels/<id>/cancel` | saját kihívás visszavonása: `{"user":"név"}` |
 
 A klán létrehozásához és a meghívások kezeléséhez ugyanaz a `SZERVER:` URL használatos, mint az Online Piaconál (`server.txt` / `server_url.txt`).
 
@@ -315,3 +326,8 @@ Egy pet / bot egyszerre egy feladaton dolgozik; a feladat befejezése után a **
 - **Mentés**: `save.txt` (a beépített szerver `embedded_server_db.txt` fájlja külön kezeli a piacot / klánokat). A `save.txt` a szintet, XP-t, statokat, aranyat, aktív kasztot, kapuk állapotát, a birtokolt tárgyak mennyiségét, a felszerelt tárgyakat, a peteket és az árnyéksereget tartalmazza.
 - **Felszerelés**: a felszerelt tárgyak effektjei a statokba és a harci értékekbe is beszámítanak (pl. IT-001 Kamish haragja: Támadás +120, Kritikus esély +15%). Egy tárgy felszerelése nem fogyasztja el azt; a slotból levéve a bónusz eltűnik.
 - **Árnyéksereg**: a 12 küldetéshez (KAPU-01 … KAPU-12) 12 kinyerhető árnyék tartozik. Kinyerni csak a teljesített küldetés után, aranyért lehet; a szintlépés ára `rang-erő × (szint+1) × 50 ₩`. Az árnyékok összereje passzívan növeli a támadást és a védelmet, és megjelenik a főoldali harci statisztikákban is.
+
+## Párbaj és Google Maps pályagenerátor
+
+- **Párbaj**: a `D` billentyűvel (vagy a JÁTÉKOSOK ablak **PÁRBAJ** gombjával) nyitható ablak a beépített szerverhez kapcsolódik. A kihívás a pillanatnyi statjaidat tartalmazza; a kihívott fél elfogadásakor a szerver hasonló pillanatképet kér tőle, kiszámolja mindkét erőt (`Támadás×2 + Védelem + Életerő/5 + Sebesség + Kritikus×3 + Szint×10`), és eldönti a győztest (holtversénynél a nagyobb sebesség, majd a kihívó dönt). Az eredmény és a legutóbbi párbaj a jobb alsó dobozban jelenik meg. A kihívásokat a beépített szerver (és az opcionális Python szerver) tárolja.
+- **Google Maps pálya**: a `G` billentyűvel (vagy a DUNGEONOK ablak **PÁLYA** gombjával) nyitható ablak bemenete egy Google Maps **encoded polyline** szöveg. A `GENERÁLÁS` gomb dekódolja a pontokat, a vászonra normalizálva kirajzolja a vertex-pályát (START zöld, CÉL arany, számozott töréspontok), kiírja a vertexek számát és a távolságot km-ben, valamint az első vertexek koordinátáit. A `ALAP PÉLDA` gomb a beépített budapesti útvonalat tölti be, a `MENTÉS (route.tsv)` gomb a dekódolt pontokat `index<TAB>lat<TAB>lng` formátumban menti. Az `overview_polyline.points` értéke a Google Maps Directions API JSON válaszából másolható be (a `routes[0].overview_polyline.points` mező).

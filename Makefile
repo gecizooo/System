@@ -5,7 +5,7 @@ TARGET = anime_system
 
 all: $(TARGET)
 
-$(TARGET): main.cpp AnimeData.h AnimeUI.h Auth.h PlatformIO.h TradeClient.h EmbeddedServer.h DungeonScript.h
+$(TARGET): main.cpp AnimeData.h AnimeUI.h Auth.h PlatformIO.h TradeClient.h EmbeddedServer.h RouteGenerator.h DungeonScript.h
 	$(CXX) $(CXXFLAGS) main.cpp -o $(TARGET) $(LDLIBS)
 
 run: $(TARGET)

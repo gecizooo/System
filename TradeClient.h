@@ -187,6 +187,8 @@ inline std::string JsonEscape(const std::string& s) {
     return out;
 }
 
+inline std::string JsonQuote(const std::string& s) { return "\"" + JsonEscape(s) + "\""; }
+
 inline std::string JsonValueAfterKey(const std::string& obj, const std::string& key, bool& found) {
     found = false;
     std::string pat = "\"" + key + "\"";
@@ -622,5 +624,134 @@ inline bool TradeLeaveLobby(const std::string& baseUrl, int lobbyId, const std::
     if (!hr.ok || !JsonGetBool(hr.body, "ok", false)) { message = TradeErrorText(hr); return false; }
     deleted = JsonGetBool(hr.body, "deleted", false);
     message = deleted ? "LOBBI / KLÁN TÖRÖLVE" : "KILÉPTÉL A LOBBYBÓL";
+    return true;
+}
+
+// ---------------------------------------------------------------- Párbaj API
+struct DuelInfo {
+    int id = 0;
+    std::string from, to, status = "pending", createdAt;
+    int fromLevel = 1, fromAttack = 0, fromDefense = 0, fromHp = 0, fromSpeed = 0, fromCrit = 0;
+    std::string fromClass;
+    int toLevel = 1, toAttack = 0, toDefense = 0, toHp = 0, toSpeed = 0, toCrit = 0;
+    std::string toClass;
+    std::string winner, resolvedAt;
+    int fromScore = 0, toScore = 0;
+};
+
+inline DuelInfo ParseDuel(const std::string& obj) {
+    DuelInfo d;
+    d.id = JsonGetInt(obj, "id", 0);
+    d.from = JsonGetString(obj, "from");
+    d.to = JsonGetString(obj, "to");
+    d.status = JsonGetString(obj, "status", "pending");
+    d.createdAt = JsonGetString(obj, "created_at");
+    d.fromLevel = JsonGetInt(obj, "from_level", 1);
+    d.fromClass = JsonGetString(obj, "from_class");
+    d.fromAttack = JsonGetInt(obj, "from_attack", 0);
+    d.fromDefense = JsonGetInt(obj, "from_defense", 0);
+    d.fromHp = JsonGetInt(obj, "from_hp", 0);
+    d.fromSpeed = JsonGetInt(obj, "from_speed", 0);
+    d.fromCrit = JsonGetInt(obj, "from_crit", 0);
+    d.toLevel = JsonGetInt(obj, "to_level", 1);
+    d.toClass = JsonGetString(obj, "to_class");
+    d.toAttack = JsonGetInt(obj, "to_attack", 0);
+    d.toDefense = JsonGetInt(obj, "to_defense", 0);
+    d.toHp = JsonGetInt(obj, "to_hp", 0);
+    d.toSpeed = JsonGetInt(obj, "to_speed", 0);
+    d.toCrit = JsonGetInt(obj, "to_crit", 0);
+    d.winner = JsonGetString(obj, "winner");
+    d.fromScore = JsonGetInt(obj, "from_score", 0);
+    d.toScore = JsonGetInt(obj, "to_score", 0);
+    d.resolvedAt = JsonGetString(obj, "resolved_at");
+    return d;
+}
+
+inline bool TradeFetchDuels(const std::string& baseUrl, const std::string& user,
+                            std::vector<DuelInfo>& out, std::string& message) {
+    out.clear();
+    std::string base = TrimTrailingSlashes(baseUrl);
+    HttpResult hr = HttpRequest("GET", base + "/api/duels?user=" + UrlEncode(user));
+    if (hr.status == 0) { message = hr.error; return false; }
+    if (!hr.ok || !JsonGetBool(hr.body, "ok", false)) { message = TradeErrorText(hr); return false; }
+    for (const auto& o : JsonGetObjectArray(hr.body, "duels")) out.push_back(ParseDuel(o));
+    message = "PÁRBAJOK FRISSÍTVE";
+    return true;
+}
+
+inline bool TradeFetchDuelResults(const std::string& baseUrl, const std::string& user,
+                                  std::vector<DuelInfo>& out, std::string& message) {
+    out.clear();
+    std::string base = TrimTrailingSlashes(baseUrl);
+    HttpResult hr = HttpRequest("GET", base + "/api/duels/results?user=" + UrlEncode(user));
+    if (hr.status == 0) { message = hr.error; return false; }
+    if (!hr.ok || !JsonGetBool(hr.body, "ok", false)) { message = TradeErrorText(hr); return false; }
+    for (const auto& o : JsonGetObjectArray(hr.body, "results")) out.push_back(ParseDuel(o));
+    message = "EREDMÉNYEK FRISSÍTVE";
+    return true;
+}
+
+inline bool TradeCreateDuel(const std::string& baseUrl, const DuelInfo& snap, DuelInfo& created, std::string& message) {
+    std::string base = TrimTrailingSlashes(baseUrl);
+    std::ostringstream body;
+    body << "{\"from\":" << JsonQuote(snap.from)
+         << ",\"to\":" << JsonQuote(snap.to)
+         << ",\"from_level\":" << snap.fromLevel
+         << ",\"from_class\":" << JsonQuote(snap.fromClass)
+         << ",\"from_attack\":" << snap.fromAttack
+         << ",\"from_defense\":" << snap.fromDefense
+         << ",\"from_hp\":" << snap.fromHp
+         << ",\"from_speed\":" << snap.fromSpeed
+         << ",\"from_crit\":" << snap.fromCrit << "}";
+    HttpResult hr = HttpRequest("POST", base + "/api/duels", body.str());
+    if (hr.status == 0) { message = hr.error; return false; }
+    if (!hr.ok || !JsonGetBool(hr.body, "ok", false)) { message = TradeErrorText(hr); return false; }
+    std::string dobj = JsonGetObject(hr.body, "duel");
+    if (dobj.empty()) { message = "Hibás szerverválasz (nincs duel)"; return false; }
+    created = ParseDuel(dobj);
+    message = "PÁRBAJ KIHÍVÁS ELKÜLDVE";
+    return true;
+}
+
+inline bool TradeAcceptDuel(const std::string& baseUrl, int id, const std::string& user,
+                            int level, const std::string& cls, int attack, int defense, int hp, int speed, int crit,
+                            DuelInfo& result, std::string& message) {
+    std::string base = TrimTrailingSlashes(baseUrl);
+    std::ostringstream body;
+    body << "{\"user\":" << JsonQuote(user)
+         << ",\"level\":" << level
+         << ",\"class\":" << JsonQuote(cls)
+         << ",\"attack\":" << attack
+         << ",\"defense\":" << defense
+         << ",\"hp\":" << hp
+         << ",\"speed\":" << speed
+         << ",\"crit\":" << crit << "}";
+    HttpResult hr = HttpRequest("POST", base + "/api/duels/" + std::to_string(id) + "/accept", body.str());
+    if (hr.status == 0) { message = hr.error; return false; }
+    if (!hr.ok || !JsonGetBool(hr.body, "ok", false)) { message = TradeErrorText(hr); return false; }
+    std::string dobj = JsonGetObject(hr.body, "duel");
+    if (dobj.empty()) { message = "Hibás szerverválasz (nincs duel)"; return false; }
+    result = ParseDuel(dobj);
+    message = "PÁRBAJ LEFOLYT";
+    return true;
+}
+
+inline bool TradeDeclineDuel(const std::string& baseUrl, int id, const std::string& user, std::string& message) {
+    std::string base = TrimTrailingSlashes(baseUrl);
+    std::string body = "{\"user\":" + JsonQuote(user) + "}";
+    HttpResult hr = HttpRequest("POST", base + "/api/duels/" + std::to_string(id) + "/decline", body);
+    if (hr.status == 0) { message = hr.error; return false; }
+    if (!hr.ok || !JsonGetBool(hr.body, "ok", false)) { message = TradeErrorText(hr); return false; }
+    message = "PÁRBAJ ELUTASÍTVA";
+    return true;
+}
+
+inline bool TradeCancelDuel(const std::string& baseUrl, int id, const std::string& user, std::string& message) {
+    std::string base = TrimTrailingSlashes(baseUrl);
+    std::string body = "{\"user\":" + JsonQuote(user) + "}";
+    HttpResult hr = HttpRequest("POST", base + "/api/duels/" + std::to_string(id) + "/cancel", body);
+    if (hr.status == 0) { message = hr.error; return false; }
+    if (!hr.ok || !JsonGetBool(hr.body, "ok", false)) { message = TradeErrorText(hr); return false; }
+    message = "PÁRBAJ KIHÍVÁS VISSZAVONVA";
     return true;
 }

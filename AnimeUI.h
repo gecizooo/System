@@ -4,6 +4,7 @@
 #include "DungeonScript.h"
 #include "Auth.h"
 #include "TradeClient.h"
+#include "RouteGenerator.h"
 #include <string>
 #include <sstream>
 #include <fstream>
@@ -13,8 +14,31 @@
 #include <ctime>
 
 struct AnimeUI {
-    enum class Window { None, Players, Quests, Database, Dungeons, Inventory, Market, Online, Lobby, Pets, Shadows, Classes, Display };
+    enum class Window { None, Players, Quests, Database, Dungeons, Inventory, Market, Online, Lobby, Pets, Shadows, Duel, Route, Classes, Display };
     Window activeWindow = Window::None;
+
+    // Pálya generátor (Google Maps polyline)
+    std::string routeInput;
+    bool routeInputFocused = false;
+    std::vector<GeoPoint> routePoints;
+    std::string routeMessage;
+    bool routeMessageGood = true;
+    double routeDistanceKm = 0.0;
+
+    // Párbaj
+    std::string duelTargetName;
+    bool duelTargetFocused = false;
+    bool duelConnected = false;
+    std::string duelStatusText = "NINCS KAPCSOLAT";
+    int duelFocus = 0; // 0 = játékos lista, 1 = kihívások listája
+    int selectedDuelPlayer = 0;
+    int duelPlayerScroll = 0;
+    int selectedDuel = 0;
+    int duelScroll = 0;
+    std::vector<DuelInfo> duels;
+    std::vector<DuelInfo> duelResults;
+    std::string duelMessage;
+    bool duelMessageGood = true;
 
     // Árnyéksereg
     int shadowFocus = 0; // 0 = kinyerhető jelöltek, 1 = árnyéksereg
@@ -244,6 +268,13 @@ struct AnimeUI {
         petFocus = 0;
         shadowMessage.clear();
         shadowFocus = 0;
+        duelTargetFocused = false;
+        duelConnected = false;
+        duelStatusText = "NINCS KAPCSOLAT";
+        duels.clear();
+        duelResults.clear();
+        duelMessage.clear();
+        duelFocus = 0;
         toastTimer = 0.0f;
         activeWindow = Window::None;
         searchFocused = false;
@@ -314,6 +345,8 @@ struct AnimeUI {
             || activeWindow == Window::Lobby
             || activeWindow == Window::Pets
             || activeWindow == Window::Shadows
+            || activeWindow == Window::Duel
+            || activeWindow == Window::Route
             || activeWindow == Window::Classes
             || (activeWindow == Window::Database && searchFocused)
             || (activeWindow == Window::Players && playerSearchFocused);
@@ -359,6 +392,8 @@ struct AnimeUI {
         InitDungeon();
         LoadServerConfig();
         LoadFriends();
+        routeInput = DefaultRoutePolyline();
+        GenerateRoute();
     }
 
     ~AnimeUI() {
@@ -477,7 +512,33 @@ struct AnimeUI {
 
     // Lobbi / klán
     static Rectangle PlayersLobbyRect()    { return Rectangle{594, 500, 130, 28}; }
+    static Rectangle PlayersDuelRect()     { return Rectangle{594, 466, 130, 28}; }
     static Rectangle PlayersFriendRect()   { return Rectangle{372, 500, 212, 28}; }
+
+    // Párbaj
+    static Rectangle DuelTargetRect()      { return Rectangle{118, 134, 240, 28}; }
+    static Rectangle DuelPlayerListRect()  { return Rectangle{42, 192, 350, 150}; }
+    static constexpr int DuelPlayerRowHeight = 30;
+    static constexpr int DuelPlayerVisibleRows = 5;
+    static Rectangle DuelInviteRect()      { return Rectangle{42, 356, 190, 30}; }
+    static Rectangle DuelConnectRect()     { return Rectangle{510, 76, 132, 28}; }
+    static Rectangle DuelRefreshRect()     { return Rectangle{650, 76, 108, 28}; }
+    static Rectangle DuelListRect()        { return Rectangle{408, 134, 350, 210}; }
+    static constexpr int DuelRowHeight = 42;
+    static constexpr int DuelVisibleRows = 5;
+    static Rectangle DuelAcceptRect()      { return Rectangle{408, 356, 110, 30}; }
+    static Rectangle DuelDeclineRect()     { return Rectangle{524, 356, 110, 30}; }
+    static Rectangle DuelCancelRect()      { return Rectangle{640, 356, 118, 30}; }
+    static Rectangle DuelResultBoxRect()   { return Rectangle{408, 398, 350, 76}; }
+
+    // Pálya / Google Maps
+    static Rectangle RouteInputRect()     { return Rectangle{42, 98, 600, 30}; }
+    static Rectangle RouteGenerateRect()  { return Rectangle{650, 98, 108, 30}; }
+    static Rectangle RouteCanvasRect()    { return Rectangle{42, 144, 480, 318}; }
+    static Rectangle RouteInfoRect()      { return Rectangle{538, 144, 220, 318}; }
+    static Rectangle RouteSampleRect()    { return Rectangle{42, 474, 150, 28}; }
+    static Rectangle RouteSaveRect()      { return Rectangle{200, 474, 170, 28}; }
+    static Rectangle DungeonsRouteRect()  { return Rectangle{332, 33, 96, 26}; }
     static Rectangle LobbyNameRect()       { return Rectangle{116, 80, 238, 28}; }
     static Rectangle LobbyCreateRect()     { return Rectangle{362, 80, 140, 28}; }
     static Rectangle LobbyConnectRect()    { return Rectangle{510, 80, 132, 28}; }
@@ -2159,6 +2220,279 @@ struct AnimeUI {
         ClampShadowSelections(state);
     }
 
+    // --------------------------------------------------------------- Párbaj logika
+    static int DuelPowerScore(int level, int atk, int def, int hp, int speed, int crit) {
+        return atk * 2 + def + hp / 5 + speed + crit * 3 + level * 10;
+    }
+
+    void ClampDuelSelections(const SystemState& state) {
+        int pn = (int)state.players.size();
+        if (pn <= 0) {
+            selectedDuelPlayer = 0;
+            duelPlayerScroll = 0;
+        } else {
+            selectedDuelPlayer = std::max(0, std::min(selectedDuelPlayer, pn - 1));
+            int maxScroll = std::max(0, pn - DuelPlayerVisibleRows);
+            duelPlayerScroll = std::max(0, std::min(duelPlayerScroll, maxScroll));
+            if (selectedDuelPlayer < duelPlayerScroll) duelPlayerScroll = selectedDuelPlayer;
+            if (selectedDuelPlayer >= duelPlayerScroll + DuelPlayerVisibleRows)
+                duelPlayerScroll = selectedDuelPlayer - DuelPlayerVisibleRows + 1;
+            duelPlayerScroll = std::max(0, std::min(duelPlayerScroll, maxScroll));
+        }
+        int dn = (int)duels.size();
+        if (dn <= 0) {
+            selectedDuel = 0;
+            duelScroll = 0;
+        } else {
+            selectedDuel = std::max(0, std::min(selectedDuel, dn - 1));
+            int maxScroll = std::max(0, dn - DuelVisibleRows);
+            duelScroll = std::max(0, std::min(duelScroll, maxScroll));
+            if (selectedDuel < duelScroll) duelScroll = selectedDuel;
+            if (selectedDuel >= duelScroll + DuelVisibleRows)
+                duelScroll = selectedDuel - DuelVisibleRows + 1;
+            duelScroll = std::max(0, std::min(duelScroll, maxScroll));
+        }
+    }
+
+    void DuelSelectPlayer(const SystemState& state, int index) {
+        if (state.players.empty()) return;
+        selectedDuelPlayer = std::max(0, std::min(index, (int)state.players.size() - 1));
+        duelTargetName = state.players[selectedDuelPlayer].name;
+        ClampDuelSelections(state);
+    }
+
+    void DuelSelectDuel(const SystemState& state, int index) {
+        if (duels.empty()) return;
+        selectedDuel = std::max(0, std::min(index, (int)duels.size() - 1));
+        ClampDuelSelections(state);
+    }
+
+    void OpenDuel(SystemState& state, const std::string& presetTarget = "") {
+        activeWindow = Window::Duel;
+        duelTargetFocused = false;
+        duelFocus = 0;
+        duelMessage.clear();
+        if (!presetTarget.empty()) {
+            duelTargetName = presetTarget;
+            for (int i = 0; i < (int)state.players.size(); i++) {
+                if (state.players[i].name == presetTarget) {
+                    selectedDuelPlayer = i;
+                    break;
+                }
+            }
+        }
+        ClampDuelSelections(state);
+        bool local = onlineServer.find("127.0.0.1") != std::string::npos ||
+                     onlineServer.find("localhost") != std::string::npos;
+        if (state.embeddedServerRunning && local) DuelRefresh(state);
+    }
+
+    void DuelRefresh(SystemState& state) {
+        onlineServer = SystemState::TrimCopy(onlineServer);
+        SaveServerConfig();
+        std::string user = loginUser.empty() ? "jatekos" : loginUser;
+        std::vector<DuelInfo> fresh;
+        std::string msg;
+        if (!TradeFetchDuels(onlineServer, user, fresh, msg)) {
+            duelConnected = false;
+            duelStatusText = "NINCS KAPCSOLAT";
+            duelMessage = msg;
+            duelMessageGood = false;
+            return;
+        }
+        duels = std::move(fresh);
+        std::vector<DuelInfo> results;
+        std::string rmsg;
+        if (TradeFetchDuelResults(onlineServer, user, results, rmsg)) {
+            duelResults = std::move(results);
+        } else {
+            duelResults.clear();
+        }
+        duelConnected = true;
+        duelStatusText = "KAPCSOLATBAN · " + std::to_string(duels.size()) + " kihívás";
+        duelMessage = "PÁRBAJOK FRISSÍTVE";
+        duelMessageGood = true;
+        ClampDuelSelections(state);
+    }
+
+    void DuelInvite(SystemState& state) {
+        std::string target = SystemState::TrimCopy(duelTargetName);
+        std::string user = loginUser.empty() ? "jatekos" : loginUser;
+        if (target.empty()) {
+            duelMessage = "ADD MEG A KIHÍVOTT JÁTÉKOS NEVÉT!";
+            duelMessageGood = false;
+            return;
+        }
+        if (target == user) {
+            duelMessage = "SAJÁT MAGADAT NEM HÍVHATOD KI PÁRBAJRA!";
+            duelMessageGood = false;
+            return;
+        }
+        DuelInfo snap;
+        snap.from = user;
+        snap.to = target;
+        snap.fromLevel = state.level;
+        const ClassEntry* ac = state.ActiveClass();
+        snap.fromClass = ac ? ac->name : state.RankTitle();
+        snap.fromAttack = state.Attack();
+        snap.fromDefense = state.Defense();
+        snap.fromHp = state.MaxHp();
+        snap.fromSpeed = state.Speed();
+        snap.fromCrit = state.CritChance();
+        DuelInfo created;
+        std::string msg;
+        if (!TradeCreateDuel(onlineServer, snap, created, msg)) {
+            duelMessage = msg;
+            duelMessageGood = false;
+            return;
+        }
+        DuelRefresh(state);
+        duelMessage = "PÁRBAJRA HÍVTAD: " + target + " (#" + std::to_string(created.id) + ")";
+        duelMessageGood = true;
+        for (int i = 0; i < (int)duels.size(); i++) {
+            if (duels[i].id == created.id) {
+                selectedDuel = i;
+                duelFocus = 1;
+                break;
+            }
+        }
+        ClampDuelSelections(state);
+    }
+
+    void DuelAcceptSelected(SystemState& state) {
+        if (duels.empty() || selectedDuel < 0 || selectedDuel >= (int)duels.size()) {
+            duelMessage = "NINCS KIVÁLASZTOTT PÁRBAJKIHÍVÁS!";
+            duelMessageGood = false;
+            return;
+        }
+        DuelInfo d = duels[selectedDuel];
+        std::string user = loginUser.empty() ? "jatekos" : loginUser;
+        if (d.to != user) {
+            duelMessage = "EZ A KIHÍVÁS NEM NEKED SZÓL!";
+            duelMessageGood = false;
+            return;
+        }
+        DuelInfo result;
+        std::string msg;
+        const ClassEntry* ac = state.ActiveClass();
+        std::string cls = ac ? ac->name : state.RankTitle();
+        bool ok = TradeAcceptDuel(onlineServer, d.id, user, state.level, cls, state.Attack(),
+                                  state.Defense(), state.MaxHp(), state.Speed(), state.CritChance(), result, msg);
+        if (!ok) {
+            duelMessage = msg;
+            duelMessageGood = false;
+            return;
+        }
+        bool won = (result.winner == user);
+        duelMessage = std::string("PÁRBAJ LEFOLYT: ") + (won ? "GYŐZTÉL!" : "VESZTETTÉL!") +
+                      " Győztes: " + result.winner + " (" + std::to_string(result.fromScore) + " : " +
+                      std::to_string(result.toScore) + ")";
+        duelMessageGood = won;
+        DuelRefresh(state);
+        duelMessage = std::string("PÁRBAJ LEFOLYT: ") + (won ? "GYŐZTÉL!" : "VESZTETTÉL!") +
+                      " Győztes: " + result.winner + " (" + std::to_string(result.fromScore) + " : " +
+                      std::to_string(result.toScore) + ")";
+        duelMessageGood = won;
+        ClampDuelSelections(state);
+    }
+
+    void DuelDeclineSelected(SystemState& state) {
+        if (duels.empty() || selectedDuel < 0 || selectedDuel >= (int)duels.size()) {
+            duelMessage = "NINCS KIVÁLASZTOTT PÁRBAJKIHÍVÁS!";
+            duelMessageGood = false;
+            return;
+        }
+        DuelInfo d = duels[selectedDuel];
+        std::string user = loginUser.empty() ? "jatekos" : loginUser;
+        if (d.to != user) {
+            duelMessage = "EZT A KIHÍVÁST CSAK A KIHÍVOTT UTASÍTHATJA EL!";
+            duelMessageGood = false;
+            return;
+        }
+        std::string msg;
+        if (!TradeDeclineDuel(onlineServer, d.id, user, msg)) {
+            duelMessage = msg;
+            duelMessageGood = false;
+            return;
+        }
+        DuelRefresh(state);
+        duelMessage = "PÁRBAJ ELUTASÍTVA: " + d.from;
+        duelMessageGood = true;
+        ClampDuelSelections(state);
+    }
+
+    void DuelCancelSelected(SystemState& state) {
+        if (duels.empty() || selectedDuel < 0 || selectedDuel >= (int)duels.size()) {
+            duelMessage = "NINCS KIVÁLASZTOTT PÁRBAJKIHÍVÁS!";
+            duelMessageGood = false;
+            return;
+        }
+        DuelInfo d = duels[selectedDuel];
+        std::string user = loginUser.empty() ? "jatekos" : loginUser;
+        if (d.from != user) {
+            duelMessage = "CSAK A KIHÍVÓ VONHATJA VISSZA A KIHÍVÁST!";
+            duelMessageGood = false;
+            return;
+        }
+        std::string msg;
+        if (!TradeCancelDuel(onlineServer, d.id, user, msg)) {
+            duelMessage = msg;
+            duelMessageGood = false;
+            return;
+        }
+        DuelRefresh(state);
+        duelMessage = "PÁRBAJKIHÍVÁS VISSZAVONVA: " + d.to;
+        duelMessageGood = true;
+        ClampDuelSelections(state);
+    }
+
+    // ------------------------------------------------- Pálya / Google Maps logika
+    void GenerateRoute() {
+        std::string trimmed = SystemState::TrimCopy(routeInput);
+        bool ok = false;
+        auto pts = DecodeGooglePolyline(trimmed, ok);
+        if (!ok || pts.empty()) {
+            routePoints.clear();
+            routeDistanceKm = 0.0;
+            routeMessage = "HIBÁS ENCODED POLYLINE! Ellenőrizd a Google Maps kódot.";
+            routeMessageGood = false;
+            return;
+        }
+        routePoints = std::move(pts);
+        routeDistanceKm = RouteDistanceKm(routePoints);
+        char buf[64];
+        std::snprintf(buf, sizeof(buf), "%.2f", routeDistanceKm);
+        routeMessage = "PÁLYA GENERÁLVA: " + std::to_string(routePoints.size()) + " vertex, " + buf + " km";
+        routeMessageGood = true;
+    }
+
+    void OpenRoute() {
+        activeWindow = Window::Route;
+        routeInputFocused = false;
+        if (routePoints.empty()) GenerateRoute();
+    }
+
+    void SaveRoute() {
+        if (routePoints.empty()) {
+            routeMessage = "NINCS MENTHETŐ PÁLYA!";
+            routeMessageGood = false;
+            return;
+        }
+        std::ostringstream out;
+        for (size_t i = 0; i < routePoints.size(); i++) {
+            char buf[128];
+            std::snprintf(buf, sizeof(buf), "%zu\t%.5f\t%.5f\n", i, routePoints[i].lat, routePoints[i].lng);
+            out << buf;
+        }
+        if (WriteTextFile("route.tsv", out.str())) {
+            routeMessage = "PÁLYA MENTVE: route.tsv (" + std::to_string(routePoints.size()) + " vertex)";
+            routeMessageGood = true;
+        } else {
+            routeMessage = "NEM SIKERÜLT MENTENI A route.tsv FÁJLT!";
+            routeMessageGood = false;
+        }
+    }
+
     // ----------------------------------------------------------- Update input
     void Update(SystemState& state, UserStore& users) {
         if (toastTimer > 0.0f) {
@@ -2219,6 +2553,12 @@ struct AnimeUI {
         }
         if (activeWindow == Window::None && IsKeyPressed(KEY_H)) {
             OpenShadows(state);
+        }
+        if (activeWindow == Window::None && IsKeyPressed(KEY_D)) {
+            OpenDuel(state);
+        }
+        if (activeWindow == Window::None && IsKeyPressed(KEY_G)) {
+            OpenRoute();
         }
 
         if (activeWindow == Window::Dungeons) {
@@ -2578,6 +2918,85 @@ struct AnimeUI {
                 else shadowUnitScroll -= (int)wheel;
                 ClampShadowSelections(state);
             }
+        } else if (activeWindow == Window::Duel) {
+            if (duelTargetFocused) {
+                int ch;
+                while ((ch = GetCharPressed()) > 0) {
+                    if (ch >= 32 && ch <= 0x17F && duelTargetName.size() < 70) {
+                        AppendUtf8(duelTargetName, (unsigned int)ch);
+                    }
+                }
+                if (IsKeyPressed(KEY_BACKSPACE)) PopUtf8(duelTargetName);
+                if (IsKeyPressed(KEY_TAB)) {
+                    duelTargetFocused = false;
+                    duelFocus = 0;
+                }
+                if (IsKeyPressed(KEY_ESCAPE)) duelTargetFocused = false;
+                if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) {
+                    duelTargetFocused = false;
+                    DuelInvite(state);
+                }
+            } else {
+                if (IsKeyPressed(KEY_TAB)) duelFocus = 1 - duelFocus;
+                if (IsKeyPressed(KEY_F5)) DuelRefresh(state);
+                if (IsKeyPressed(KEY_UP)) {
+                    if (duelFocus == 0) {
+                        if (selectedDuelPlayer > 0) DuelSelectPlayer(state, selectedDuelPlayer - 1);
+                    } else DuelSelectDuel(state, selectedDuel - 1);
+                }
+                if (IsKeyPressed(KEY_DOWN)) {
+                    if (duelFocus == 0) {
+                        if (selectedDuelPlayer + 1 < (int)state.players.size()) DuelSelectPlayer(state, selectedDuelPlayer + 1);
+                    } else DuelSelectDuel(state, selectedDuel + 1);
+                }
+                if (IsKeyPressed(KEY_PAGE_UP)) {
+                    if (duelFocus == 0) DuelSelectPlayer(state, selectedDuelPlayer - DuelPlayerVisibleRows);
+                    else DuelSelectDuel(state, selectedDuel - DuelVisibleRows);
+                }
+                if (IsKeyPressed(KEY_PAGE_DOWN)) {
+                    if (duelFocus == 0) DuelSelectPlayer(state, selectedDuelPlayer + DuelPlayerVisibleRows);
+                    else DuelSelectDuel(state, selectedDuel + DuelVisibleRows);
+                }
+                if (IsKeyPressed(KEY_HOME)) {
+                    if (duelFocus == 0) DuelSelectPlayer(state, 0);
+                    else DuelSelectDuel(state, 0);
+                }
+                if (IsKeyPressed(KEY_END)) {
+                    if (duelFocus == 0) DuelSelectPlayer(state, (int)state.players.size() - 1);
+                    else DuelSelectDuel(state, (int)duels.size() - 1);
+                }
+                if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) {
+                    if (duelFocus == 0) DuelInvite(state);
+                    else DuelAcceptSelected(state);
+                }
+                if (IsKeyPressed(KEY_DELETE) && duelFocus == 1 && !duels.empty()) {
+                    std::string user = loginUser.empty() ? "jatekos" : loginUser;
+                    const DuelInfo& d = duels[std::max(0, std::min(selectedDuel, (int)duels.size() - 1))];
+                    if (d.to == user) DuelDeclineSelected(state);
+                    else if (d.from == user) DuelCancelSelected(state);
+                }
+                float wheel = GetMouseWheelMove();
+                if (wheel != 0.0f) {
+                    if (duelFocus == 0) duelPlayerScroll -= (int)wheel;
+                    else duelScroll -= (int)wheel;
+                    ClampDuelSelections(state);
+                }
+            }
+        } else if (activeWindow == Window::Route) {
+            if (routeInputFocused) {
+                int ch;
+                while ((ch = GetCharPressed()) > 0) {
+                    if (ch >= 33 && ch <= 126 && routeInput.size() < 600) {
+                        routeInput.push_back((char)ch);
+                    }
+                }
+                if (IsKeyPressed(KEY_BACKSPACE) && !routeInput.empty()) routeInput.pop_back();
+                if (IsKeyPressed(KEY_TAB) || IsKeyPressed(KEY_ESCAPE)) routeInputFocused = false;
+                if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) GenerateRoute();
+            } else {
+                if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) GenerateRoute();
+                if (IsKeyPressed(KEY_F5)) SaveRoute();
+            }
         } else if (activeWindow == Window::Players) {
             EnsurePlayerCategories(state);
             if (playerSearchFocused) {
@@ -2603,6 +3022,15 @@ struct AnimeUI {
                 if (IsKeyPressed(KEY_SLASH)) playerSearchFocused = true;
                 if (IsKeyPressed(KEY_L)) { OpenLobby(state); return; }
                 if (IsKeyPressed(KEY_F)) { ToggleFriend(state); return; }
+                if (IsKeyPressed(KEY_D)) {
+                    std::string target;
+                    if (!playerFiltered.empty()) {
+                        int idx = playerFiltered[std::max(0, std::min(selectedPlayer, (int)playerFiltered.size() - 1))];
+                        target = state.players[idx].name;
+                    }
+                    OpenDuel(state, target);
+                    return;
+                }
             }
             if (IsKeyPressed(KEY_UP)) SelectPlayer(state, selectedPlayer - 1);
             if (IsKeyPressed(KEY_DOWN)) SelectPlayer(state, selectedPlayer + 1);
@@ -2774,6 +3202,15 @@ struct AnimeUI {
                 return;
             }
             if (CheckCollisionPointRec(mouse, PlayersLobbyRect())) { OpenLobby(state); return; }
+            if (CheckCollisionPointRec(mouse, PlayersDuelRect())) {
+                std::string target;
+                if (!playerFiltered.empty()) {
+                    int idx = playerFiltered[std::max(0, std::min(selectedPlayer, (int)playerFiltered.size() - 1))];
+                    target = state.players[idx].name;
+                }
+                OpenDuel(state, target);
+                return;
+            }
             if (CheckCollisionPointRec(mouse, PlayersFriendRect())) { ToggleFriend(state); return; }
             if (CheckCollisionPointRec(mouse, SearchRect())) {
                 playerSearchFocused = true;
@@ -2879,6 +3316,7 @@ struct AnimeUI {
                 }
                 return;
             }
+            if (CheckCollisionPointRec(mouse, DungeonsRouteRect())) { OpenRoute(); return; }
             if (CheckCollisionPointRec(mouse, DungeonEditActionRect())) { BeginDungeonEdit(state); return; }
             if (CheckCollisionPointRec(mouse, DungeonRestartRect())) { RestartDungeon(state); return; }
             if (CheckCollisionPointRec(mouse, DungeonCloseNowRect())) { CloseDungeonNow(state); return; }
@@ -3105,6 +3543,62 @@ struct AnimeUI {
                 }
                 return;
             }
+        } else if (activeWindow == Window::Duel) {
+            if (CheckCollisionPointRec(mouse, CloseRect(DbPanelRect()))) {
+                activeWindow = Window::None;
+                duelTargetFocused = false;
+                return;
+            }
+            if (CheckCollisionPointRec(mouse, DuelTargetRect())) {
+                duelTargetFocused = true;
+                return;
+            }
+            duelTargetFocused = false;
+            if (CheckCollisionPointRec(mouse, DuelConnectRect())) { DuelRefresh(state); return; }
+            if (CheckCollisionPointRec(mouse, DuelRefreshRect())) { DuelRefresh(state); return; }
+            if (CheckCollisionPointRec(mouse, DuelInviteRect())) { DuelInvite(state); return; }
+            if (CheckCollisionPointRec(mouse, DuelAcceptRect())) { DuelAcceptSelected(state); return; }
+            if (CheckCollisionPointRec(mouse, DuelDeclineRect())) { DuelDeclineSelected(state); return; }
+            if (CheckCollisionPointRec(mouse, DuelCancelRect())) { DuelCancelSelected(state); return; }
+
+            Rectangle pr = DuelPlayerListRect();
+            if (CheckCollisionPointRec(mouse, pr)) {
+                duelFocus = 0;
+                int row = (int)((mouse.y - pr.y) / DuelPlayerRowHeight);
+                int index = duelPlayerScroll + row;
+                if (row >= 0 && row < DuelPlayerVisibleRows && index < (int)state.players.size()) {
+                    DuelSelectPlayer(state, index);
+                }
+                return;
+            }
+            Rectangle dl = DuelListRect();
+            if (CheckCollisionPointRec(mouse, dl)) {
+                duelFocus = 1;
+                int row = (int)((mouse.y - dl.y) / DuelRowHeight);
+                int index = duelScroll + row;
+                if (row >= 0 && row < DuelVisibleRows && index < (int)duels.size()) {
+                    DuelSelectDuel(state, index);
+                }
+                return;
+            }
+        } else if (activeWindow == Window::Route) {
+            if (CheckCollisionPointRec(mouse, CloseRect(DbPanelRect()))) {
+                activeWindow = Window::None;
+                routeInputFocused = false;
+                return;
+            }
+            if (CheckCollisionPointRec(mouse, RouteInputRect())) {
+                routeInputFocused = true;
+                return;
+            }
+            routeInputFocused = false;
+            if (CheckCollisionPointRec(mouse, RouteGenerateRect())) { GenerateRoute(); return; }
+            if (CheckCollisionPointRec(mouse, RouteSampleRect())) {
+                routeInput = DefaultRoutePolyline();
+                GenerateRoute();
+                return;
+            }
+            if (CheckCollisionPointRec(mouse, RouteSaveRect())) { SaveRoute(); return; }
         }
     }
 
@@ -3191,9 +3685,10 @@ struct AnimeUI {
                        22, plusColor, true);
         }
 
-        DrawUIText("A pontokat a [+] gombokkal vagy a", 55, 410, 12, muted);
-        DrawUIText("[Q/W/E/R/T] billentyűkkel oszthatod el.", 55, 425, 12, muted);
-        DrawUIText("Kaszt:[K] | Lobbi:[L] | Pet:[P] | Árny:[H]", 55, 440, 12, muted);
+        DrawUIText("A pontokat a [+] gombokkal vagy a", 55, 404, 12, muted);
+        DrawUIText("[Q/W/E/R/T] billentyűkkel oszthatod el.", 55, 418, 12, muted);
+        DrawUIText("Kaszt:[K] | Lobbi:[L] | Pet:[P] | Árny:[H]", 55, 432, 12, muted);
+        DrawUIText("Párbaj:[D] | Pálya (Google Maps):[G]", 55, 446, 12, muted);
         DrawUIText(("EGYENLEG: " + FormatMoney(state.gold)).c_str(), 55, 466, 15, gold, true);
 
         // Jobb oldali harci összegzés
@@ -3454,6 +3949,7 @@ struct AnimeUI {
             selectedIsFriend = IsFriend(p.name);
         }
         DrawButton(PlayersFriendRect(), selectedIsFriend ? "BARÁT ELTÁVOLÍTÁSA" : "BARÁT HOZZÁADÁSA", accent);
+        DrawButton(PlayersDuelRect(), "PÁRBAJ", accent);
         DrawButton(PlayersLobbyRect(), "LOBBI / KLÁN", accent);
         DrawUIText("[EGÉR/FEL-LE]: Választás  |  [/]: Keresés  |  [BAL-JOBB]: Kategória  |  [F]: Barát  |  [L]: Lobbi / Klán",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
@@ -3920,6 +4416,7 @@ struct AnimeUI {
         std::string clockStr = "AKTUÁLIS IDŐ: " + FormatClock(now);
         float cw = TextWidth(clockStr.c_str(), 14, true);
         DrawUIText(clockStr.c_str(), (int)(panel.x + panel.width - 62.0f - cw), (int)panel.y + 16, 14, gold, true);
+        DrawButton(DungeonsRouteRect(), "PÁLYA", accent);
         DrawCloseButton(panel, accent);
         DrawLine((int)panel.x + 20, (int)panel.y + 48, (int)(panel.x + panel.width) - 20,
                  (int)panel.y + 48, Fade(accent, 0.4f));
@@ -5015,6 +5512,313 @@ struct AnimeUI {
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
+    void DrawDuelWindow(const SystemState& state, Color accent) {
+        const Color gold = {255, 203, 0, 255};
+        const Color muted = {135, 155, 185, 255};
+        const Color green = {0, 228, 48, 255};
+        const Color red = {255, 110, 110, 255};
+
+        Rectangle panel = DbPanelRect();
+        DrawPanel(panel, accent);
+        DrawUIText("PÁRBAJ / PVP KIHÍVÁSOK", (int)panel.x + 22, (int)panel.y + 10, 22, accent, true);
+        if (state.embeddedServerRunning) {
+            std::string es = "BEÉPÍTETT SZERVER: " + std::to_string(state.embeddedServerPort);
+            float ew = TextWidth(es.c_str(), 12, true);
+            DrawUIText(es.c_str(), (int)(panel.x + panel.width - 58.0f - ew), (int)panel.y + 17, 12, green, true);
+        }
+        DrawCloseButton(panel, accent);
+        DrawLine((int)panel.x + 20, (int)panel.y + 48, (int)(panel.x + panel.width) - 20,
+                 (int)panel.y + 48, Fade(accent, 0.4f));
+
+        DrawUIText(("ÁLLAPOT: " + duelStatusText).c_str(), 42, 82, 12,
+                   duelConnected ? green : muted, true);
+        DrawButton(DuelConnectRect(), "KAPCSOLÓDÁS", accent);
+        DrawButton(DuelRefreshRect(), "FRISSÍTÉS", accent);
+
+        // Bal oldal: párbajra hívás
+        DrawUIText("PÁRBAJRA HÍVÁS", 42, 116, 13, accent, true);
+        DrawUIText("CÉL NÉV:", 42, 142, 13, accent, true);
+        Rectangle tr = DuelTargetRect();
+        DrawRectangleRec(tr, Color{6, 11, 20, 255});
+        DrawRectangleLinesEx(tr, 1.0f, duelTargetFocused ? gold : Fade(accent, 0.45f));
+        BeginUIScissor((int)tr.x + 2, (int)tr.y + 2, (int)tr.width - 4, (int)tr.height - 4);
+        std::string targetShown = duelTargetName;
+        while (!targetShown.empty() && TextWidth(targetShown.c_str(), 13) > tr.width - 20.0f) {
+            size_t k = 1;
+            while (k < targetShown.size() && ((unsigned char)targetShown[k] & 0xC0) == 0x80) k++;
+            targetShown.erase(0, k);
+        }
+        DrawUIText(targetShown.empty() ? "pl. Cha Hae-In" : targetShown.c_str(),
+                   (int)tr.x + 8, (int)tr.y + 7, 13,
+                   targetShown.empty() ? Color{100, 115, 135, 255} : Color{230, 236, 245, 255});
+        if (duelTargetFocused && std::fmod((float)GetTime(), 1.0f) < 0.55f) {
+            float tw = std::min(TextWidth(targetShown.c_str(), 13), tr.width - 20.0f);
+            DrawRectangle((int)(tr.x + 8 + tw), (int)tr.y + 5, 2, 18, gold);
+        }
+        EndScissorMode();
+
+        DrawUIText("JÁTÉKOSOK", 42, 176, 12, muted, true);
+        Rectangle pr = DuelPlayerListRect();
+        DrawRectangleRec(pr, Color{7, 13, 24, 255});
+        DrawRectangleLinesEx(pr, 1.0f, duelFocus == 0 ? gold : Fade(accent, 0.35f));
+        int plN = (int)state.players.size();
+        BeginUIScissor((int)pr.x + 1, (int)pr.y + 1, (int)pr.width - 14, (int)pr.height - 2);
+        for (int row = 0; row < DuelPlayerVisibleRows && duelPlayerScroll + row < plN; row++) {
+            int idx = duelPlayerScroll + row;
+            const PlayerEntry& p = state.players[idx];
+            Rectangle rr = Rectangle{pr.x, pr.y + row * DuelPlayerRowHeight, pr.width, (float)DuelPlayerRowHeight};
+            bool selected = idx == selectedDuelPlayer;
+            bool hovered = CheckCollisionPointRec(GetUIMouse(), rr);
+            if (selected) DrawRectangleRec(rr, Color{28, 46, 72, 255});
+            else if (hovered) DrawRectangleRec(rr, Color{18, 30, 48, 255});
+            float cw = TextWidth(p.category.c_str(), 10, true);
+            std::string nm = FitText(p.name, 12, pr.width - 14.0f - 20.0f - cw - 8.0f, selected);
+            DrawUIText(nm.c_str(), (int)pr.x + 8, (int)rr.y + 8, 12,
+                       selected ? Color{245, 248, 255, 255} : Color{195, 208, 228, 255});
+            DrawUIText(p.category.c_str(), (int)(pr.x + pr.width - 18.0f - cw), (int)rr.y + 8, 10,
+                       PlayerCategoryColor(p.category), true);
+        }
+        EndScissorMode();
+        DrawScrollbar(pr, plN, DuelPlayerVisibleRows, duelPlayerScroll);
+        DrawButton(DuelInviteRect(), "PÁRBAJRA HÍVÁS", accent);
+        if (!duelTargetName.empty()) {
+            DrawUIText(FitText("Cél: " + duelTargetName, 12, 180.0f).c_str(), 242, 364, 12, gold);
+        }
+
+        Rectangle ib = Rectangle{42, 398, 350, 90};
+        DrawRectangleRec(ib, Color{10, 20, 36, 255});
+        DrawRectangleLinesEx(ib, 1.0f, Fade(accent, 0.35f));
+        DrawUIText("PÁRBAJ SZABÁLYOK", (int)ib.x + 10, (int)ib.y + 7, 12, accent, true);
+        DrawWrappedText("Erő = Támadás×2 + Védelem + Életerő/5 + Sebesség + Kritikus×3 + Szint×10",
+                        (int)ib.x + 10, (int)ib.y + 24, 10, (int)ib.width - 20, 13, muted);
+        DrawUIText("A kihívott fél elfogadásakor a szerver dönti el a párbajt.",
+                   (int)ib.x + 10, (int)ib.y + 64, 10, muted);
+
+        // Jobb oldal: kihívások listája
+        std::string user = loginUser.empty() ? std::string("jatekos") : loginUser;
+        int dn = (int)duels.size();
+        DrawUIText(TextFormat("PÁRBAJ KIHÍVÁSOK (%d)", dn), 408, 116, 13,
+                   duelFocus == 1 ? gold : accent, true);
+        Rectangle dl = DuelListRect();
+        DrawRectangleRec(dl, Color{7, 13, 24, 255});
+        DrawRectangleLinesEx(dl, 1.0f, duelFocus == 1 ? gold : Fade(accent, 0.35f));
+        BeginUIScissor((int)dl.x + 1, (int)dl.y + 1, (int)dl.width - 14, (int)dl.height - 2);
+        for (int row = 0; row < DuelVisibleRows && duelScroll + row < dn; row++) {
+            int idx = duelScroll + row;
+            const DuelInfo& d = duels[idx];
+            Rectangle rr = Rectangle{dl.x, dl.y + row * DuelRowHeight, dl.width, (float)DuelRowHeight};
+            bool selected = idx == selectedDuel;
+            bool hovered = CheckCollisionPointRec(GetUIMouse(), rr);
+            if (selected) DrawRectangleRec(rr, Color{28, 46, 72, 255});
+            else if (hovered) DrawRectangleRec(rr, Color{18, 30, 48, 255});
+
+            bool incoming = (d.to == user);
+            Color hc = incoming ? gold : accent;
+            int power = DuelPowerScore(d.fromLevel, d.fromAttack, d.fromDefense, d.fromHp, d.fromSpeed, d.fromCrit);
+            std::string pw = "ERŐ: " + std::to_string(power);
+            float pww = TextWidth(pw.c_str(), 10, true);
+            std::string l1 = incoming ? ("BEÉRKEZŐ: " + d.from + " (Lv." + std::to_string(d.fromLevel) + ")")
+                                      : ("KIHÍVÁS -> " + d.to);
+            l1 = FitText(l1, 13, dl.width - 14.0f - 20.0f - pww - 8.0f, selected);
+            DrawUIText(l1.c_str(), (int)dl.x + 10, (int)rr.y + 4, 13, hc, true);
+            DrawUIText(pw.c_str(), (int)(dl.x + dl.width - 18.0f - pww), (int)rr.y + 5, 10,
+                       incoming ? gold : muted, true);
+            std::string l2 = "Lv." + std::to_string(d.fromLevel) + " " + d.fromClass +
+                             " · Tám:" + std::to_string(d.fromAttack) +
+                             " Véd:" + std::to_string(d.fromDefense) +
+                             " Élet:" + std::to_string(d.fromHp) +
+                             " Seb:" + std::to_string(d.fromSpeed) +
+                             " Krit:" + std::to_string(d.fromCrit) + "%";
+            DrawUIText(FitText(l2, 10, dl.width - 14.0f - 20.0f).c_str(),
+                       (int)dl.x + 10, (int)rr.y + 22, 10, muted);
+        }
+        EndScissorMode();
+        if (dn == 0) {
+            DrawUIText("Nincs párbajkihívás. Hívj ki valakit bal oldalon, vagy frissíts!",
+                       (int)dl.x + 10, (int)dl.y + 10, 12, muted);
+        }
+        DrawScrollbar(dl, dn, DuelVisibleRows, duelScroll);
+
+        DrawButton(DuelAcceptRect(), "ELFOGADÁS", accent);
+        DrawButton(DuelDeclineRect(), "ELUTASÍTÁS", accent);
+        DrawButton(DuelCancelRect(), "VISSZAVONÁS", accent);
+
+        Rectangle rb = DuelResultBoxRect();
+        DrawRectangleRec(rb, Color{10, 20, 36, 255});
+        DrawRectangleLinesEx(rb, 1.0f, Fade(accent, 0.35f));
+        if (!duelResults.empty()) {
+            const DuelInfo& r = duelResults.back();
+            bool userWon = (r.winner == user);
+            DrawUIText("LEGUTÓBBI PÁRBAJ EREDMÉNYE", (int)rb.x + 10, (int)rb.y + 6, 11, accent, true);
+            std::string l1 = r.from + " vs " + r.to;
+            DrawUIText(FitText(l1, 13, rb.width - 20.0f, true).c_str(),
+                       (int)rb.x + 10, (int)rb.y + 22, 13, Color{235, 240, 250, 255}, true);
+            std::string l2 = "GYŐZTES: " + r.winner + "  (" + std::to_string(r.fromScore) + " : " + std::to_string(r.toScore) + ")";
+            DrawUIText(FitText(l2, 12, rb.width - 20.0f, true).c_str(),
+                       (int)rb.x + 10, (int)rb.y + 40, 12, gold, true);
+            DrawUIText(userWon ? "TE NYERTED EZT A PÁRBAJT!" : "EZT A PÁRBAJT ELVESZÍTETTED.",
+                       (int)rb.x + 10, (int)rb.y + 57, 11, userWon ? green : red, true);
+        } else {
+            DrawUIText("LEGUTÓBBI PÁRBAJ EREDMÉNYE", (int)rb.x + 10, (int)rb.y + 6, 11, accent, true);
+            DrawUIText("Itt jelenik meg az elfogadott párbaj eredménye és győztese.",
+                       (int)rb.x + 10, (int)rb.y + 26, 11, muted);
+        }
+
+        if (!duelMessage.empty()) {
+            DrawUIText(FitText(duelMessage, 12, 716.0f, true).c_str(), 42, 516, 12,
+                       duelMessageGood ? green : red, true);
+        } else {
+            DrawUIText("Válassz játékost, hívd ki párbajra, vagy fogadd el / utasítsd el a beérkező kihívásokat.",
+                       42, 516, 12, muted);
+        }
+        DrawUIText("[TAB]: Panel | [FEL-LE]: Választás | [ENTER]: Hívás / Elfogadás | [DEL]: Elutasít / Visszavon | [F5]: Frissítés",
+                   (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 11, Color{120, 140, 165, 255});
+    }
+
+    void DrawRouteWindow(const SystemState& state, Color accent) {
+        (void)state;
+        const Color gold = {255, 203, 0, 255};
+        const Color muted = {135, 155, 185, 255};
+        const Color green = {0, 228, 48, 255};
+        const Color red = {255, 110, 110, 255};
+
+        Rectangle panel = DbPanelRect();
+        DrawPanel(panel, accent);
+        DrawUIText("PÁLYA GENERÁTOR // GOOGLE MAPS", (int)panel.x + 22, (int)panel.y + 10, 22, accent, true);
+        DrawCloseButton(panel, accent);
+        DrawLine((int)panel.x + 20, (int)panel.y + 48, (int)(panel.x + panel.width) - 20,
+                 (int)panel.y + 48, Fade(accent, 0.4f));
+
+        DrawUIText("GOOGLE MAPS ENCODED POLYLINE (overview_polyline):", 42, 82, 12, accent, true);
+        Rectangle ir = RouteInputRect();
+        DrawRectangleRec(ir, Color{6, 11, 20, 255});
+        DrawRectangleLinesEx(ir, 1.0f, routeInputFocused ? gold : Fade(accent, 0.45f));
+        BeginUIScissor((int)ir.x + 2, (int)ir.y + 2, (int)ir.width - 4, (int)ir.height - 4);
+        std::string shown = routeInput;
+        while (!shown.empty() && TextWidth(shown.c_str(), 13) > ir.width - 20.0f) {
+            size_t k = 1;
+            while (k < shown.size() && ((unsigned char)shown[k] & 0xC0) == 0x80) k++;
+            shown.erase(0, k);
+        }
+        DrawUIText(shown.empty() ? "Illeszd be a Google Maps encoded polyline kódot..." : shown.c_str(),
+                   (int)ir.x + 8, (int)ir.y + 8, 13,
+                   shown.empty() ? Color{100, 115, 135, 255} : Color{230, 236, 245, 255});
+        if (routeInputFocused && std::fmod((float)GetTime(), 1.0f) < 0.55f) {
+            float tw = std::min(TextWidth(shown.c_str(), 13), ir.width - 20.0f);
+            DrawRectangle((int)(ir.x + 8 + tw), (int)ir.y + 5, 2, 20, gold);
+        }
+        EndScissorMode();
+        DrawButton(RouteGenerateRect(), "GENERÁLÁS", accent);
+
+        // Térkép / pálya vászon
+        Rectangle cv = RouteCanvasRect();
+        DrawRectangleRec(cv, Color{6, 10, 18, 255});
+        DrawRectangleLinesEx(cv, 1.0f, Fade(accent, 0.5f));
+        for (int x = (int)cv.x + 32; x < (int)(cv.x + cv.width); x += 32) {
+            DrawLine(x, (int)cv.y + 1, x, (int)(cv.y + cv.height) - 1, Color{14, 26, 44, 255});
+        }
+        for (int y = (int)cv.y + 32; y < (int)(cv.y + cv.height); y += 32) {
+            DrawLine((int)cv.x + 1, y, (int)(cv.x + cv.width) - 1, y, Color{14, 26, 44, 255});
+        }
+        DrawUIText("GOOGLE MAPS POLYLINE // VERTEX PÁLYA", (int)cv.x + 8, (int)cv.y + 6, 10, Color{90, 115, 145, 255});
+
+        if (routePoints.size() >= 2) {
+            double minLat = routePoints[0].lat, maxLat = routePoints[0].lat;
+            double minLng = routePoints[0].lng, maxLng = routePoints[0].lng;
+            for (const auto& p : routePoints) {
+                minLat = std::min(minLat, p.lat);
+                maxLat = std::max(maxLat, p.lat);
+                minLng = std::min(minLng, p.lng);
+                maxLng = std::max(maxLng, p.lng);
+            }
+            double midLat = (minLat + maxLat) * 0.5;
+            double midLng = (minLng + maxLng) * 0.5;
+            double spanLat = std::max(1e-5, maxLat - minLat);
+            double spanLng = std::max(1e-5, maxLng - minLng);
+            double innerW = cv.width - 48.0;
+            double innerH = cv.height - 48.0;
+            double scale = std::min(innerW / spanLng, innerH / spanLat);
+            double cx = cv.x + cv.width * 0.5;
+            double cy = cv.y + cv.height * 0.5 + 6.0;
+            std::vector<Vector2> screen;
+            screen.reserve(routePoints.size());
+            for (const auto& p : routePoints) {
+                float px = (float)(cx + (p.lng - midLng) * scale);
+                float py = (float)(cy - (p.lat - midLat) * scale);
+                screen.push_back(Vector2{px, py});
+            }
+            for (size_t i = 0; i + 1 < screen.size(); i++) {
+                DrawLineEx(screen[i], screen[i + 1], 7.0f, Fade(accent, 0.22f));
+                DrawLineEx(screen[i], screen[i + 1], 3.0f, accent);
+            }
+            bool showLabels = screen.size() <= 24;
+            bool showDots = screen.size() <= 300;
+            for (size_t i = 0; i < screen.size(); i++) {
+                if (showDots) {
+                    Color pc = (i == 0) ? green : (i + 1 == screen.size() ? gold : Color{235, 242, 252, 255});
+                    float rad = (i == 0 || i + 1 == screen.size()) ? 6.0f : 4.0f;
+                    DrawCircleV(screen[i], rad, pc);
+                    DrawCircleLinesV(screen[i], rad + 1.0f, Fade(BLACK, 0.6f));
+                }
+                if (showLabels) {
+                    std::string lab = std::to_string(i + 1);
+                    DrawUIText(lab.c_str(), (int)screen[i].x + 6, (int)screen[i].y - 14, 10,
+                               Color{200, 215, 235, 255}, true);
+                }
+            }
+            DrawUIText("START", (int)screen.front().x + 8, (int)screen.front().y + 6, 10, green, true);
+            DrawUIText("CÉL", (int)screen.back().x + 8, (int)screen.back().y + 6, 10, gold, true);
+        } else {
+            DrawUIText("Nincs pálya. Illessz be egy Google Maps encoded polyline-t,",
+                       (int)cv.x + 30, (int)cv.y + 140, 12, muted);
+            DrawUIText("vagy nyomd meg az ALAP PÉLDA gombot!",
+                       (int)cv.x + 30, (int)cv.y + 158, 12, muted);
+        }
+
+        // Info panel
+        Rectangle info = RouteInfoRect();
+        DrawRectangleRec(info, Color{10, 20, 36, 255});
+        DrawRectangleLinesEx(info, 1.0f, Fade(accent, 0.35f));
+        DrawUIText("PÁLYA ADATOK", (int)info.x + 10, (int)info.y + 8, 12, accent, true);
+        int y = (int)info.y + 28;
+        DrawUIText(TextFormat("VERTEXEK: %d", (int)routePoints.size()), (int)info.x + 10, y, 13, Color{235, 240, 250, 255}, true);
+        y += 22;
+        char distBuf[64];
+        std::snprintf(distBuf, sizeof(distBuf), "TÁVOLSÁG: %.2f km", routeDistanceKm);
+        DrawUIText(distBuf, (int)info.x + 10, y, 13, gold, true);
+        y += 22;
+        DrawLine((int)info.x + 10, y, (int)(info.x + info.width) - 10, y, Fade(accent, 0.3f));
+        y += 8;
+        DrawUIText("VERTEX LISTA:", (int)info.x + 10, y, 11, accent, true);
+        y += 16;
+        int shownCount = 0;
+        for (size_t i = 0; i < routePoints.size() && shownCount < 9; i++, shownCount++) {
+            char line[96];
+            std::snprintf(line, sizeof(line), "%d. %.5f, %.5f", (int)i + 1, routePoints[i].lat, routePoints[i].lng);
+            DrawUIText(line, (int)info.x + 10, y, 10, muted);
+            y += 15;
+        }
+        if ((int)routePoints.size() > shownCount) {
+            DrawUIText(TextFormat("... és még %d vertex", (int)routePoints.size() - shownCount),
+                       (int)info.x + 10, y, 10, muted);
+        }
+        y = (int)(info.y + info.height) - 18;
+        DrawUIText("Google Directions API: overview_polyline.points", (int)info.x + 10, y, 9, Color{100, 120, 148, 255});
+
+        DrawButton(RouteSampleRect(), "ALAP PÉLDA", accent);
+        DrawButton(RouteSaveRect(), "MENTÉS (route.tsv)", accent);
+
+        if (!routeMessage.empty()) {
+            DrawUIText(FitText(routeMessage, 12, 716.0f, true).c_str(), 42, 516, 12,
+                       routeMessageGood ? green : red, true);
+        } else {
+            DrawUIText("A Google Maps Directions API válaszából az overview_polyline.points értékét illeszd be, majd GENERÁLÁS.",
+                       42, 516, 12, muted);
+        }
+        DrawUIText("[ENTER]: Generálás  |  [TAB/ESC]: Mező elhagyása  |  [F5]: Mentés  |  Alapértelmezett: Budapest, Andrássy út – Hősök tere",
+                   (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 11, Color{120, 140, 165, 255});
+    }
+
     void DrawLogin() {
         const Color accent = {92, 190, 255, 255};
         const Color gold = {255, 203, 0, 255};
@@ -5156,6 +5960,8 @@ struct AnimeUI {
             else if (activeWindow == Window::Lobby) DrawLobbyWindow(state, accent);
             else if (activeWindow == Window::Pets) DrawPetsWindow(state, accent);
             else if (activeWindow == Window::Shadows) DrawShadowsWindow(state, accent);
+            else if (activeWindow == Window::Duel) DrawDuelWindow(state, accent);
+            else if (activeWindow == Window::Route) DrawRouteWindow(state, accent);
             else if (activeWindow == Window::Classes) DrawClassesWindow(state, accent);
             else DrawDisplayWindow(state, accent);
         }

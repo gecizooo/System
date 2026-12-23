@@ -42,6 +42,15 @@ struct EmbeddedServer {
         int id = 0, lobbyId = 0;
         std::string lobbyName, from, to, status = "pending", createdAt;
     };
+    struct Duel {
+        int id = 0;
+        std::string from, to, status = "pending", createdAt;
+        int fromLevel = 1, fromAttack = 0, fromDefense = 0, fromHp = 0, fromSpeed = 0, fromCrit = 0;
+        std::string fromClass;
+        int toLevel = 1, toAttack = 0, toDefense = 0, toHp = 0, toSpeed = 0, toCrit = 0;
+        std::string toClass, winner, resolvedAt;
+        int fromScore = 0, toScore = 0;
+    };
 
     std::mutex mtx;
     std::unordered_map<std::string, std::string> itemNames;
@@ -49,7 +58,8 @@ struct EmbeddedServer {
     std::vector<Claim> claims;
     std::vector<Lobby> lobbies;
     std::vector<Invite> invites;
-    int nextListingId = 1, nextClaimId = 1, nextLobbyId = 1, nextInviteId = 1;
+    std::vector<Duel> duels;
+    int nextListingId = 1, nextClaimId = 1, nextLobbyId = 1, nextInviteId = 1, nextDuelId = 1;
 
     int port = 0;
     int listenFd = -1;
@@ -212,7 +222,8 @@ private:
         claims.clear();
         lobbies.clear();
         invites.clear();
-        nextListingId = nextClaimId = nextLobbyId = nextInviteId = 1;
+        duels.clear();
+        nextListingId = nextClaimId = nextLobbyId = nextInviteId = nextDuelId = 1;
         std::string data = ReadTextFile("embedded_server_db.txt");
         std::istringstream in(data);
         std::string line;
@@ -227,6 +238,20 @@ private:
                     nextClaimId = std::stoi(f[2]);
                     nextLobbyId = std::stoi(f[3]);
                     nextInviteId = std::stoi(f[4]);
+                    if (f.size() >= 6) nextDuelId = std::stoi(f[5]);
+                } else if (f[0] == "D" && f.size() >= 24) {
+                    Duel d;
+                    d.id = std::stoi(f[1]);
+                    d.from = f[2]; d.to = f[3]; d.status = f[4]; d.createdAt = f[5];
+                    d.fromLevel = std::stoi(f[6]); d.fromClass = f[7];
+                    d.fromAttack = std::stoi(f[8]); d.fromDefense = std::stoi(f[9]);
+                    d.fromHp = std::stoi(f[10]); d.fromSpeed = std::stoi(f[11]); d.fromCrit = std::stoi(f[12]);
+                    d.toLevel = std::stoi(f[13]); d.toClass = f[14];
+                    d.toAttack = std::stoi(f[15]); d.toDefense = std::stoi(f[16]);
+                    d.toHp = std::stoi(f[17]); d.toSpeed = std::stoi(f[18]); d.toCrit = std::stoi(f[19]);
+                    d.winner = f[20]; d.fromScore = std::stoi(f[21]); d.toScore = std::stoi(f[22]);
+                    d.resolvedAt = f[23];
+                    duels.push_back(d);
                 } else if (f[0] == "L" && f.size() >= 11) {
                     Listing l;
                     l.id = std::stoi(f[1]);
@@ -281,7 +306,8 @@ private:
 
     void SaveDb() const {
         std::ostringstream out;
-        out << "IDX\t" << nextListingId << '\t' << nextClaimId << '\t' << nextLobbyId << '\t' << nextInviteId << '\n';
+        out << "IDX\t" << nextListingId << '\t' << nextClaimId << '\t' << nextLobbyId << '\t'
+            << nextInviteId << '\t' << nextDuelId << '\n';
         for (const auto& l : listings) {
             out << "L\t" << l.id << '\t' << l.seller << '\t' << l.haveCode << '\t' << l.haveQty << '\t'
                 << l.wantCode << '\t' << l.wantQty << '\t' << l.status << '\t' << l.createdAt << '\t'
@@ -300,6 +326,14 @@ private:
         for (const auto& v : invites) {
             out << "I\t" << v.id << '\t' << v.lobbyId << '\t' << v.lobbyName << '\t' << v.from << '\t'
                 << v.to << '\t' << v.status << '\t' << v.createdAt << '\n';
+        }
+        for (const auto& d : duels) {
+            out << "D\t" << d.id << '\t' << d.from << '\t' << d.to << '\t' << d.status << '\t' << d.createdAt << '\t'
+                << d.fromLevel << '\t' << d.fromClass << '\t' << d.fromAttack << '\t' << d.fromDefense << '\t'
+                << d.fromHp << '\t' << d.fromSpeed << '\t' << d.fromCrit << '\t'
+                << d.toLevel << '\t' << d.toClass << '\t' << d.toAttack << '\t' << d.toDefense << '\t'
+                << d.toHp << '\t' << d.toSpeed << '\t' << d.toCrit << '\t'
+                << d.winner << '\t' << d.fromScore << '\t' << d.toScore << '\t' << d.resolvedAt << '\n';
         }
         WriteTextFile("embedded_server_db.txt", out.str());
     }
@@ -362,6 +396,39 @@ private:
           << ",\"created_at\":" << Q(v.createdAt)
           << "}";
         return o.str();
+    }
+
+    std::string DuelJson(const Duel& d) const {
+        std::ostringstream o;
+        o << "{\"id\":" << d.id
+          << ",\"from\":" << Q(d.from)
+          << ",\"to\":" << Q(d.to)
+          << ",\"status\":" << Q(d.status)
+          << ",\"created_at\":" << Q(d.createdAt)
+          << ",\"from_level\":" << d.fromLevel
+          << ",\"from_class\":" << Q(d.fromClass)
+          << ",\"from_attack\":" << d.fromAttack
+          << ",\"from_defense\":" << d.fromDefense
+          << ",\"from_hp\":" << d.fromHp
+          << ",\"from_speed\":" << d.fromSpeed
+          << ",\"from_crit\":" << d.fromCrit
+          << ",\"to_level\":" << d.toLevel
+          << ",\"to_class\":" << Q(d.toClass)
+          << ",\"to_attack\":" << d.toAttack
+          << ",\"to_defense\":" << d.toDefense
+          << ",\"to_hp\":" << d.toHp
+          << ",\"to_speed\":" << d.toSpeed
+          << ",\"to_crit\":" << d.toCrit
+          << ",\"winner\":" << Q(d.winner)
+          << ",\"from_score\":" << d.fromScore
+          << ",\"to_score\":" << d.toScore
+          << ",\"resolved_at\":" << Q(d.resolvedAt)
+          << "}";
+        return o.str();
+    }
+
+    static int DuelScore(int attack, int defense, int hp, int speed, int crit, int level) {
+        return attack * 2 + defense + hp / 5 + speed + crit * 3 + level * 10;
     }
 
     // ------------------------------------------------------------- HTTP segédek
@@ -516,6 +583,42 @@ loadAll();setInterval(loadAll,5000);
             SendJson(fd, 200, o.str());
             return;
         }
+        if (route == "/api/duels") {
+            std::string user = QueryParam(query, "user");
+            if (user.empty()) { SendError(fd, 400, "Hiányzó user paraméter"); return; }
+            std::lock_guard<std::mutex> lock(mtx);
+            std::ostringstream o;
+            o << "{\"ok\":true,\"duels\":[";
+            bool first = true;
+            for (const auto& d : duels) {
+                if (d.status != "pending" || (d.from != user && d.to != user)) continue;
+                if (!first) o << ",";
+                first = false;
+                o << DuelJson(d);
+            }
+            o << "]}";
+            SendJson(fd, 200, o.str());
+            return;
+        }
+        if (route == "/api/duels/results") {
+            std::string user = QueryParam(query, "user");
+            if (user.empty()) { SendError(fd, 400, "Hiányzó user paraméter"); return; }
+            std::lock_guard<std::mutex> lock(mtx);
+            std::vector<const Duel*> done;
+            for (const auto& d : duels) {
+                if (d.status == "accepted" && (d.from == user || d.to == user)) done.push_back(&d);
+            }
+            std::ostringstream o;
+            o << "{\"ok\":true,\"results\":[";
+            size_t start = done.size() > 20 ? done.size() - 20 : 0;
+            for (size_t i = start; i < done.size(); i++) {
+                if (i > start) o << ",";
+                o << DuelJson(*done[i]);
+            }
+            o << "]}";
+            SendJson(fd, 200, o.str());
+            return;
+        }
         if (route == "/api/lobbies") {
             std::lock_guard<std::mutex> lock(mtx);
             std::ostringstream o;
@@ -568,6 +671,10 @@ loadAll();setInterval(loadAll,5000);
         if (MatchAction(route, "/api/listings/", "/accept", id)) { AcceptListing(fd, id, body); return; }
         if (MatchAction(route, "/api/listings/", "/cancel", id)) { CancelListing(fd, id, body); return; }
         if (route == "/api/claims/collect") { CollectClaims(fd, body); return; }
+        if (route == "/api/duels") { CreateDuel(fd, body); return; }
+        if (MatchAction(route, "/api/duels/", "/accept", id)) { AcceptDuel(fd, id, body); return; }
+        if (MatchAction(route, "/api/duels/", "/decline", id)) { SimpleDuel(fd, id, body, false); return; }
+        if (MatchAction(route, "/api/duels/", "/cancel", id)) { SimpleDuel(fd, id, body, true); return; }
         if (route == "/api/lobbies") { CreateLobby(fd, body); return; }
         if (MatchAction(route, "/api/lobbies/", "/invite", id)) { InviteToLobby(fd, id, body); return; }
         if (MatchAction(route, "/api/lobbies/", "/leave", id)) { LeaveLobby(fd, id, body); return; }
@@ -661,6 +768,87 @@ loadAll();setInterval(loadAll,5000);
         o << "],\"message\":\"Jóváírások begyűjtve\"}";
         if (changed) SaveDb();
         SendJson(fd, 200, o.str());
+    }
+
+    // ------------------------------------------------------------- Párbaj műveletek
+    void CreateDuel(int fd, const std::string& body) {
+        std::string sender = JsonGetString(body, "from");
+        std::string target = SystemState::TrimCopy(JsonGetString(body, "to"));
+        if (!ValidText(sender) || !ValidText(target)) { SendError(fd, 400, "Hibás kihívó vagy kihívott név"); return; }
+        if (sender == target) { SendError(fd, 400, "Saját magadat nem hívhatod ki párbajra"); return; }
+        std::lock_guard<std::mutex> lock(mtx);
+        for (const auto& d : duels) {
+            if (d.status == "pending" &&
+                ((d.from == sender && d.to == target) || (d.from == target && d.to == sender))) {
+                SendError(fd, 409, "Már van folyamatban lévő párbajkihívás közöttetek");
+                return;
+            }
+        }
+        Duel d;
+        d.id = nextDuelId++;
+        d.from = sender;
+        d.to = target;
+        d.createdAt = NowIso();
+        d.fromLevel = JsonGetInt(body, "from_level", 1);
+        d.fromClass = JsonGetString(body, "from_class");
+        d.fromAttack = JsonGetInt(body, "from_attack", 0);
+        d.fromDefense = JsonGetInt(body, "from_defense", 0);
+        d.fromHp = JsonGetInt(body, "from_hp", 0);
+        d.fromSpeed = JsonGetInt(body, "from_speed", 0);
+        d.fromCrit = JsonGetInt(body, "from_crit", 0);
+        duels.push_back(d);
+        SaveDb();
+        SendJson(fd, 201, "{\"ok\":true,\"duel\":" + DuelJson(d) + ",\"message\":\"Párbajkihívás elküldve\"}");
+    }
+
+    void AcceptDuel(int fd, int duelId, const std::string& body) {
+        std::string user = JsonGetString(body, "user");
+        if (!ValidText(user)) { SendError(fd, 400, "Hibás felhasználónév"); return; }
+        std::lock_guard<std::mutex> lock(mtx);
+        Duel* d = nullptr;
+        for (auto& x : duels) if (x.id == duelId) { d = &x; break; }
+        if (!d) { SendError(fd, 404, "Nem létező párbajkihívás"); return; }
+        if (d->status != "pending") { SendError(fd, 409, "Ez a párbajkihívás már nem aktív"); return; }
+        if (d->to != user) { SendError(fd, 403, "Ez a párbajkihívás nem neked szól"); return; }
+        d->toLevel = JsonGetInt(body, "level", 1);
+        d->toClass = JsonGetString(body, "class");
+        d->toAttack = JsonGetInt(body, "attack", 0);
+        d->toDefense = JsonGetInt(body, "defense", 0);
+        d->toHp = JsonGetInt(body, "hp", 0);
+        d->toSpeed = JsonGetInt(body, "speed", 0);
+        d->toCrit = JsonGetInt(body, "crit", 0);
+        d->fromScore = DuelScore(d->fromAttack, d->fromDefense, d->fromHp, d->fromSpeed, d->fromCrit, d->fromLevel);
+        d->toScore = DuelScore(d->toAttack, d->toDefense, d->toHp, d->toSpeed, d->toCrit, d->toLevel);
+        if (d->fromScore > d->toScore) d->winner = d->from;
+        else if (d->toScore > d->fromScore) d->winner = d->to;
+        else if (d->fromSpeed >= d->toSpeed) d->winner = d->from;
+        else d->winner = d->to;
+        d->status = "accepted";
+        d->resolvedAt = NowIso();
+        SaveDb();
+        SendJson(fd, 200, "{\"ok\":true,\"duel\":" + DuelJson(*d) + ",\"message\":\"Párbaj lefolyt\"}");
+    }
+
+    void SimpleDuel(int fd, int duelId, const std::string& body, bool cancel) {
+        std::string user = JsonGetString(body, "user");
+        if (!ValidText(user)) { SendError(fd, 400, "Hibás felhasználónév"); return; }
+        std::lock_guard<std::mutex> lock(mtx);
+        Duel* d = nullptr;
+        for (auto& x : duels) if (x.id == duelId) { d = &x; break; }
+        if (!d) { SendError(fd, 404, "Nem létező párbajkihívás"); return; }
+        if (d->status != "pending") { SendError(fd, 409, "Ez a párbajkihívás már nem aktív"); return; }
+        if (!cancel) {
+            if (d->to != user) { SendError(fd, 403, "Ezt a kihívást csak a kihívott utasíthatja el"); return; }
+            d->status = "declined";
+            d->resolvedAt = NowIso();
+        } else {
+            if (d->from != user) { SendError(fd, 403, "Csak a kihívó vonhatja vissza a kihívást"); return; }
+            d->status = "cancelled";
+            d->resolvedAt = NowIso();
+        }
+        SaveDb();
+        SendJson(fd, 200, "{\"ok\":true,\"duel\":" + DuelJson(*d) + ",\"message\":" +
+                          Q(cancel ? "Párbajkihívás visszavonva" : "Párbajkihívás elutasítva") + "}");
     }
 
     // ------------------------------------------------------------- Lobbi műveletek
