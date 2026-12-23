@@ -13,8 +13,17 @@
 #include <ctime>
 
 struct AnimeUI {
-    enum class Window { None, Players, Quests, Database, Dungeons, Inventory, Market, Online, Lobby, Pets, Classes, Display };
+    enum class Window { None, Players, Quests, Database, Dungeons, Inventory, Market, Online, Lobby, Pets, Shadows, Classes, Display };
     Window activeWindow = Window::None;
+
+    // Árnyéksereg
+    int shadowFocus = 0; // 0 = kinyerhető jelöltek, 1 = árnyéksereg
+    int selectedShadowCandidate = 0;
+    int shadowCandidateScroll = 0;
+    int selectedShadowUnit = 0;
+    int shadowUnitScroll = 0;
+    std::string shadowMessage;
+    bool shadowMessageGood = true;
 
     // Pet / bot / farm
     int petNewType = 2; // 0 = PET, 1 = BOT, 2 = FARM BOT, 3 = SPECKÓ
@@ -90,6 +99,10 @@ struct AnimeUI {
     int marketSide = 0; // 0 = hátizsák, 1 = piac
     std::string marketMessage;
     bool marketMessageGood = true;
+    std::string marketSearch;
+    bool marketSearchFocused = false;
+    bool marketFilterDirty = true;
+    std::vector<int> marketFiltered;
 
     // Játékosok ablak
     int selectedPlayer = 0;
@@ -229,6 +242,8 @@ struct AnimeUI {
         petNameFocused = false;
         petMessage.clear();
         petFocus = 0;
+        shadowMessage.clear();
+        shadowFocus = 0;
         toastTimer = 0.0f;
         activeWindow = Window::None;
         searchFocused = false;
@@ -298,6 +313,7 @@ struct AnimeUI {
             || activeWindow == Window::Online
             || activeWindow == Window::Lobby
             || activeWindow == Window::Pets
+            || activeWindow == Window::Shadows
             || activeWindow == Window::Classes
             || (activeWindow == Window::Database && searchFocused)
             || (activeWindow == Window::Players && playerSearchFocused);
@@ -442,6 +458,7 @@ struct AnimeUI {
     static Rectangle MarketTradeRect()     { return Rectangle{190, 490, 190, 30}; }
     static Rectangle MarketBuyRect()       { return Rectangle{388, 490, 140, 30}; }
     static Rectangle MarketOnlineRect()    { return Rectangle{534, 490, 224, 30}; }
+    static Rectangle MarketSearchRect()    { return Rectangle{256, 36, 196, 26}; }
 
     // Online piac / csere
     static constexpr int OnlineTopRowHeight = 24;
@@ -500,6 +517,19 @@ struct AnimeUI {
     static Rectangle PetCollectRect()      { return Rectangle{524, 414, 110, 30}; }
     static Rectangle PetAbortRect()        { return Rectangle{640, 414, 118, 30}; }
     static Rectangle InventoryPetsRect()   { return Rectangle{594, 500, 130, 28}; }
+    static Rectangle InventoryActionRect() { return Rectangle{372, 500, 212, 28}; }
+
+    // Árnyéksereg
+    static Rectangle ShadowCandidatesRect() { return Rectangle{42, 102, 350, 324}; }
+    static constexpr int ShadowCandidateRowHeight = 36;
+    static constexpr int ShadowCandidateVisibleRows = 9;
+    static Rectangle ShadowExtractRect()   { return Rectangle{42, 438, 160, 30}; }
+    static Rectangle ShadowArmyRect()      { return Rectangle{408, 102, 350, 180}; }
+    static constexpr int ShadowArmyRowHeight = 36;
+    static constexpr int ShadowArmyVisibleRows = 5;
+    static Rectangle ShadowInfoRect()      { return Rectangle{408, 292, 350, 112}; }
+    static Rectangle ShadowLevelUpRect()   { return Rectangle{408, 438, 170, 30}; }
+    static Rectangle ShadowReleaseRect()   { return Rectangle{586, 438, 172, 30}; }
 
     static Rectangle DungeonPanelRect()  { return Rectangle{40, 100, 720, 440}; }
     static Rectangle DungeonEditorRect() { return Rectangle{462, 184, 280, 270}; }
@@ -1141,6 +1171,43 @@ struct AnimeUI {
         return out;
     }
 
+    static int EquipSlotIndex(const std::string& type) {
+        if (type == "Fegyver") return 0;
+        if (type == "Páncél") return 1;
+        if (type == "Kiegészítő" || type == "Ékszer" || type == "Relikvia") return 2;
+        return -1;
+    }
+
+    static bool IsEquippedItem(const SystemState& state, const std::string& code) {
+        return (!code.empty() && (state.equipWeapon == code || state.equipArmor == code ||
+                                  state.equipAccessory == code));
+    }
+
+    void ToggleEquipSelected(SystemState& state) {
+        auto inv = InventoryIndices(state);
+        if (inv.empty() || selectedInventory < 0 || selectedInventory >= (int)inv.size()) {
+            ShowToast("NINCS KIVÁLASZTOTT TÁRGY!", false, 2.5f);
+            return;
+        }
+        int itemIdx = inv[selectedInventory];
+        const ItemEntry& it = state.items[itemIdx];
+        int slot = EquipSlotIndex(it.type);
+        if (slot < 0) {
+            ShowToast("EZ A TÁRGY NEM FELSZERELHETŐ!", false, 2.5f);
+            return;
+        }
+        std::string& slotRef = (slot == 0) ? state.equipWeapon
+                              : (slot == 1) ? state.equipArmor
+                                            : state.equipAccessory;
+        if (slotRef == it.code) {
+            slotRef.clear();
+            ShowToast("LEVÉVE: " + it.name, true, 2.5f);
+        } else {
+            slotRef = it.code;
+            ShowToast("FELSZERELVE: " + it.name, true, 2.5f);
+        }
+    }
+
     static Color RarityColor(const std::string& rarity) {
         if (rarity.find("S-rang") != std::string::npos) return Color{255, 203, 0, 255};
         if (rarity.find("A-rang") != std::string::npos) return Color{205, 110, 255, 255};
@@ -1169,8 +1236,30 @@ struct AnimeUI {
         ClampInventorySelection(state);
     }
 
+    void RebuildMarketFilter(const SystemState& state) {
+        marketFiltered.clear();
+        std::string needle = FoldSearch(marketSearch);
+        for (int i = 0; i < (int)state.items.size(); i++) {
+            const ItemEntry& it = state.items[i];
+            if (!needle.empty()) {
+                std::string hay = FoldSearch(it.code + " " + it.name + " " + it.type + " " + it.rarity + " " + it.effect);
+                if (hay.find(needle) == std::string::npos) continue;
+            }
+            marketFiltered.push_back(i);
+        }
+        marketFilterDirty = false;
+        ClampMarketSelection(state);
+    }
+
+    void EnsureMarketFilter(const SystemState& state) {
+        if (marketFilterDirty || marketFiltered.empty()) {
+            if (marketFilterDirty || state.items.empty()) RebuildMarketFilter(state);
+        }
+    }
+
     void ClampMarketSelection(const SystemState& state) {
-        int n = (int)state.items.size();
+        (void)state;
+        int n = (int)marketFiltered.size();
         if (n == 0) { selectedMarket = 0; marketScroll = 0; return; }
         selectedMarket = std::max(0, std::min(selectedMarket, n - 1));
         int maxScroll = std::max(0, n - MarketVisibleRows);
@@ -1182,14 +1271,28 @@ struct AnimeUI {
     }
 
     void SelectMarket(const SystemState& state, int index) {
-        if (state.items.empty()) return;
-        selectedMarket = std::max(0, std::min(index, (int)state.items.size() - 1));
+        if (marketFiltered.empty()) return;
+        selectedMarket = std::max(0, std::min(index, (int)marketFiltered.size() - 1));
         ClampMarketSelection(state);
     }
 
+    int MarketItemIndex(const SystemState& state) const {
+        (void)state;
+        if (marketFiltered.empty()) return -1;
+        int pos = std::max(0, std::min(selectedMarket, (int)marketFiltered.size() - 1));
+        return marketFiltered[pos];
+    }
+
     void DoBuy(SystemState& state) {
+        EnsureMarketFilter(state);
+        int itemIdx = MarketItemIndex(state);
+        if (itemIdx < 0) {
+            marketMessage = "NINCS KIVÁLASZTOTT PIACI TÁRGY!";
+            marketMessageGood = false;
+            return;
+        }
         std::string msg;
-        bool ok = state.BuyItem(selectedMarket, msg);
+        bool ok = state.BuyItem(itemIdx, msg);
         marketMessage = msg;
         marketMessageGood = ok;
     }
@@ -1216,8 +1319,14 @@ struct AnimeUI {
             marketMessageGood = false;
             return;
         }
+        EnsureMarketFilter(state);
         int invIdx = inv[selectedInventory];
-        int mktIdx = selectedMarket;
+        int mktIdx = MarketItemIndex(state);
+        if (mktIdx < 0) {
+            marketMessage = "NINCS KIVÁLASZTOTT PIACI TÁRGY!";
+            marketMessageGood = false;
+            return;
+        }
         std::string msg;
         bool ok = state.TradeItem(invIdx, mktIdx, msg);
         marketMessage = msg;
@@ -1874,6 +1983,182 @@ struct AnimeUI {
         petMessageGood = true;
     }
 
+    // ------------------------------------------------------- Árnyéksereg logika
+    struct ShadowCandidateDef {
+        std::string gateCode, gateName, shadowName, grade;
+        int cost = 0;
+    };
+
+    static std::vector<ShadowCandidateDef> ShadowCandidates(const SystemState& state) {
+        static const char* names[12] = {
+            "Goblin Árnyék", "Vérfarkas Árnyék", "Kőgólem Árnyék", "Ork Árnyék",
+            "Démon Őr Árnyék", "Kamish Árnyék", "Jégtündér Árnyék", "Igris",
+            "Kőszobor Árnyék", "Démon Király Árnyék", "Beru", "Antares Árnyék"
+        };
+        static const char* grades[12] = {
+            "E-rang", "D-rang", "C-rang", "B-rang", "A-rang", "S-rang",
+            "B-rang", "B-rang", "E-rang", "A-rang", "S-rang", "MONARCHA"
+        };
+        static const int costs[12] = {
+            500, 1000, 2500, 5000, 12000, 30000, 5000, 8000, 700, 15000, 35000, 80000
+        };
+        std::vector<ShadowCandidateDef> out;
+        for (int i = 0; i < (int)state.gates.size() && i < 12; i++) {
+            ShadowCandidateDef c;
+            c.gateCode = state.gates[i].code;
+            c.gateName = state.gates[i].name;
+            c.shadowName = names[i];
+            c.grade = grades[i];
+            c.cost = costs[i];
+            out.push_back(c);
+        }
+        return out;
+    }
+
+    static bool HasShadow(const SystemState& state, const std::string& name) {
+        for (const auto& s : state.shadows) {
+            if (s.name == name) return true;
+        }
+        return false;
+    }
+
+    static int ShadowUpgradeCost(const ShadowUnit& s) {
+        return SystemState::ShadowGradePower(s.grade) * (s.level + 1) * 50;
+    }
+
+    static Color ShadowGradeColor(const std::string& grade) {
+        if (grade == "MONARCHA") return Color{255, 90, 90, 255};
+        if (grade == "S-rang") return Color{255, 203, 0, 255};
+        if (grade == "A-rang") return Color{205, 110, 255, 255};
+        if (grade == "B-rang") return Color{92, 190, 255, 255};
+        if (grade == "C-rang") return Color{0, 228, 48, 255};
+        if (grade == "D-rang") return Color{170, 230, 180, 255};
+        return Color{170, 185, 205, 255};
+    }
+
+    void ClampShadowSelections(const SystemState& state) {
+        int cn = std::min(12, (int)state.gates.size());
+        if (cn <= 0) {
+            selectedShadowCandidate = 0;
+            shadowCandidateScroll = 0;
+        } else {
+            selectedShadowCandidate = std::max(0, std::min(selectedShadowCandidate, cn - 1));
+            int maxScroll = std::max(0, cn - ShadowCandidateVisibleRows);
+            shadowCandidateScroll = std::max(0, std::min(shadowCandidateScroll, maxScroll));
+            if (selectedShadowCandidate < shadowCandidateScroll)
+                shadowCandidateScroll = selectedShadowCandidate;
+            if (selectedShadowCandidate >= shadowCandidateScroll + ShadowCandidateVisibleRows)
+                shadowCandidateScroll = selectedShadowCandidate - ShadowCandidateVisibleRows + 1;
+            shadowCandidateScroll = std::max(0, std::min(shadowCandidateScroll, maxScroll));
+        }
+        int sn = (int)state.shadows.size();
+        if (sn <= 0) {
+            selectedShadowUnit = 0;
+            shadowUnitScroll = 0;
+        } else {
+            selectedShadowUnit = std::max(0, std::min(selectedShadowUnit, sn - 1));
+            int maxScroll = std::max(0, sn - ShadowArmyVisibleRows);
+            shadowUnitScroll = std::max(0, std::min(shadowUnitScroll, maxScroll));
+            if (selectedShadowUnit < shadowUnitScroll) shadowUnitScroll = selectedShadowUnit;
+            if (selectedShadowUnit >= shadowUnitScroll + ShadowArmyVisibleRows)
+                shadowUnitScroll = selectedShadowUnit - ShadowArmyVisibleRows + 1;
+            shadowUnitScroll = std::max(0, std::min(shadowUnitScroll, maxScroll));
+        }
+    }
+
+    void ShadowSelectCandidate(const SystemState& state, int index) {
+        int cn = std::min(12, (int)state.gates.size());
+        if (cn <= 0) return;
+        selectedShadowCandidate = std::max(0, std::min(index, cn - 1));
+        ClampShadowSelections(state);
+    }
+
+    void ShadowSelectUnit(const SystemState& state, int index) {
+        if (state.shadows.empty()) return;
+        selectedShadowUnit = std::max(0, std::min(index, (int)state.shadows.size() - 1));
+        ClampShadowSelections(state);
+    }
+
+    void OpenShadows(SystemState& state) {
+        activeWindow = Window::Shadows;
+        shadowFocus = 0;
+        shadowMessage.clear();
+        ClampShadowSelections(state);
+    }
+
+    void ExtractSelectedShadow(SystemState& state) {
+        auto cands = ShadowCandidates(state);
+        if (cands.empty()) return;
+        int idx = std::max(0, std::min(selectedShadowCandidate, (int)cands.size() - 1));
+        const ShadowCandidateDef& c = cands[idx];
+        if (!state.gates[idx].completed) {
+            shadowMessage = "A KAPU MÉG NEM TELJESÍTVE – ELŐBB TELJESÍTSD A KÜLDETÉSEKNÉL!";
+            shadowMessageGood = false;
+            return;
+        }
+        if (HasShadow(state, c.shadowName)) {
+            shadowMessage = "EZT AZ ÁRNYÉKOT MÁR KINYERTED!";
+            shadowMessageGood = false;
+            return;
+        }
+        if (state.gold < c.cost) {
+            shadowMessage = "NINCS ELÉG ARANY: " + FormatMoney(c.cost) + " KELL!";
+            shadowMessageGood = false;
+            return;
+        }
+        state.gold -= c.cost;
+        ShadowUnit u;
+        u.name = c.shadowName;
+        u.grade = c.grade;
+        u.level = 1;
+        u.source = c.gateCode;
+        state.shadows.push_back(u);
+        selectedShadowUnit = (int)state.shadows.size() - 1;
+        shadowMessage = "ÁRNYÉK KINYERVE: " + c.shadowName + " (" + c.grade + ")";
+        shadowMessageGood = true;
+        ClampShadowSelections(state);
+    }
+
+    void LevelUpSelectedShadow(SystemState& state) {
+        if (state.shadows.empty()) {
+            shadowMessage = "NINCS KIVÁLASZTOTT ÁRNYÉK!";
+            shadowMessageGood = false;
+            return;
+        }
+        int idx = std::max(0, std::min(selectedShadowUnit, (int)state.shadows.size() - 1));
+        ShadowUnit& s = state.shadows[idx];
+        if (s.level >= 10) {
+            shadowMessage = "MAX SZINT (10) ELÉRVE!";
+            shadowMessageGood = false;
+            return;
+        }
+        int cost = ShadowUpgradeCost(s);
+        if (state.gold < cost) {
+            shadowMessage = "NINCS ELÉG ARANY: " + FormatMoney(cost) + " KELL!";
+            shadowMessageGood = false;
+            return;
+        }
+        state.gold -= cost;
+        s.level++;
+        shadowMessage = "ÁRNYÉK SZINTLÉPÉS: " + s.name + " -> Lv." + std::to_string(s.level);
+        shadowMessageGood = true;
+        ClampShadowSelections(state);
+    }
+
+    void ReleaseSelectedShadow(SystemState& state) {
+        if (state.shadows.empty()) {
+            shadowMessage = "NINCS ELENGEDHETŐ ÁRNYÉK!";
+            shadowMessageGood = false;
+            return;
+        }
+        int idx = std::max(0, std::min(selectedShadowUnit, (int)state.shadows.size() - 1));
+        std::string name = state.shadows[idx].name;
+        state.shadows.erase(state.shadows.begin() + idx);
+        shadowMessage = "ÁRNYÉK ELENGEDVE: " + name;
+        shadowMessageGood = true;
+        ClampShadowSelections(state);
+    }
+
     // ----------------------------------------------------------- Update input
     void Update(SystemState& state, UserStore& users) {
         if (toastTimer > 0.0f) {
@@ -1932,6 +2217,9 @@ struct AnimeUI {
         if (activeWindow == Window::None && IsKeyPressed(KEY_P)) {
             OpenPets(state);
         }
+        if (activeWindow == Window::None && IsKeyPressed(KEY_H)) {
+            OpenShadows(state);
+        }
 
         if (activeWindow == Window::Dungeons) {
             if (dungeonEditing) {
@@ -1955,6 +2243,7 @@ struct AnimeUI {
             }
         } else if (activeWindow == Window::Inventory) {
             ClampInventorySelection(state);
+            if (IsKeyPressed(KEY_E)) ToggleEquipSelected(state);
             if (IsKeyPressed(KEY_UP)) SelectInventory(state, selectedInventory - 1);
             if (IsKeyPressed(KEY_DOWN)) SelectInventory(state, selectedInventory + 1);
             if (IsKeyPressed(KEY_PAGE_UP)) SelectInventory(state, selectedInventory - MarketVisibleRows);
@@ -1969,49 +2258,76 @@ struct AnimeUI {
                 ClampInventorySelection(state);
             }
         } else if (activeWindow == Window::Market) {
-            if (IsKeyPressed(KEY_O)) {
-                OpenOnline(state);
-                return;
-            }
-            if (IsKeyPressed(KEY_TAB)) marketSide = 1 - marketSide;
-            auto inv = InventoryIndices(state);
-            if (IsKeyPressed(KEY_UP)) {
-                if (marketSide == 0) SelectInventory(state, selectedInventory - 1);
-                else SelectMarket(state, selectedMarket - 1);
-            }
-            if (IsKeyPressed(KEY_DOWN)) {
-                if (marketSide == 0) SelectInventory(state, selectedInventory + 1);
-                else SelectMarket(state, selectedMarket + 1);
-            }
-            if (IsKeyPressed(KEY_PAGE_UP)) {
-                if (marketSide == 0) SelectInventory(state, selectedInventory - MarketVisibleRows);
-                else SelectMarket(state, selectedMarket - MarketVisibleRows);
-            }
-            if (IsKeyPressed(KEY_PAGE_DOWN)) {
-                if (marketSide == 0) SelectInventory(state, selectedInventory + MarketVisibleRows);
-                else SelectMarket(state, selectedMarket + MarketVisibleRows);
-            }
-            if (IsKeyPressed(KEY_HOME)) {
-                if (marketSide == 0) SelectInventory(state, 0);
-                else SelectMarket(state, 0);
-            }
-            if (IsKeyPressed(KEY_END)) {
-                if (marketSide == 0) SelectInventory(state, (int)inv.size() - 1);
-                else SelectMarket(state, (int)state.items.size() - 1);
-            }
-            if (IsKeyPressed(KEY_V)) DoBuy(state);
-            if (IsKeyPressed(KEY_E)) DoSell(state);
-            if (IsKeyPressed(KEY_C)) DoTrade(state);
-            float wheel = GetMouseWheelMove();
-            if (wheel != 0.0f) {
-                if (marketSide == 0) {
-                    int maxScroll = std::max(0, (int)inv.size() - MarketVisibleRows);
-                    inventoryScroll = std::max(0, std::min(inventoryScroll - (int)wheel, maxScroll));
-                    ClampInventorySelection(state);
-                } else {
-                    int maxScroll = std::max(0, (int)state.items.size() - MarketVisibleRows);
+            EnsureMarketFilter(state);
+            if (marketSearchFocused) {
+                int ch;
+                while ((ch = GetCharPressed()) > 0) {
+                    if (ch >= 32 && ch <= 0x17F && marketSearch.size() < 60) {
+                        AppendUtf8(marketSearch, (unsigned int)ch);
+                        RebuildMarketFilter(state);
+                        selectedMarket = 0;
+                        marketScroll = 0;
+                    }
+                }
+                if (IsKeyPressed(KEY_BACKSPACE) && !marketSearch.empty()) {
+                    PopUtf8(marketSearch);
+                    RebuildMarketFilter(state);
+                    selectedMarket = 0;
+                    marketScroll = 0;
+                }
+                if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_ESCAPE)) marketSearchFocused = false;
+                float wheel = GetMouseWheelMove();
+                if (wheel != 0.0f && marketSide == 1) {
+                    int maxScroll = std::max(0, (int)marketFiltered.size() - MarketVisibleRows);
                     marketScroll = std::max(0, std::min(marketScroll - (int)wheel, maxScroll));
                     ClampMarketSelection(state);
+                }
+            } else {
+                if (IsKeyPressed(KEY_O)) {
+                    OpenOnline(state);
+                    return;
+                }
+                if (IsKeyPressed(KEY_SLASH)) marketSearchFocused = true;
+                if (IsKeyPressed(KEY_TAB)) marketSide = 1 - marketSide;
+                auto inv = InventoryIndices(state);
+                if (IsKeyPressed(KEY_UP)) {
+                    if (marketSide == 0) SelectInventory(state, selectedInventory - 1);
+                    else SelectMarket(state, selectedMarket - 1);
+                }
+                if (IsKeyPressed(KEY_DOWN)) {
+                    if (marketSide == 0) SelectInventory(state, selectedInventory + 1);
+                    else SelectMarket(state, selectedMarket + 1);
+                }
+                if (IsKeyPressed(KEY_PAGE_UP)) {
+                    if (marketSide == 0) SelectInventory(state, selectedInventory - MarketVisibleRows);
+                    else SelectMarket(state, selectedMarket - MarketVisibleRows);
+                }
+                if (IsKeyPressed(KEY_PAGE_DOWN)) {
+                    if (marketSide == 0) SelectInventory(state, selectedInventory + MarketVisibleRows);
+                    else SelectMarket(state, selectedMarket + MarketVisibleRows);
+                }
+                if (IsKeyPressed(KEY_HOME)) {
+                    if (marketSide == 0) SelectInventory(state, 0);
+                    else SelectMarket(state, 0);
+                }
+                if (IsKeyPressed(KEY_END)) {
+                    if (marketSide == 0) SelectInventory(state, (int)inv.size() - 1);
+                    else SelectMarket(state, (int)marketFiltered.size() - 1);
+                }
+                if (IsKeyPressed(KEY_V)) DoBuy(state);
+                if (IsKeyPressed(KEY_E)) DoSell(state);
+                if (IsKeyPressed(KEY_C)) DoTrade(state);
+                float wheel = GetMouseWheelMove();
+                if (wheel != 0.0f) {
+                    if (marketSide == 0) {
+                        int maxScroll = std::max(0, (int)inv.size() - MarketVisibleRows);
+                        inventoryScroll = std::max(0, std::min(inventoryScroll - (int)wheel, maxScroll));
+                        ClampInventorySelection(state);
+                    } else {
+                        int maxScroll = std::max(0, (int)marketFiltered.size() - MarketVisibleRows);
+                        marketScroll = std::max(0, std::min(marketScroll - (int)wheel, maxScroll));
+                        ClampMarketSelection(state);
+                    }
                 }
             }
         } else if (activeWindow == Window::Online) {
@@ -2225,6 +2541,43 @@ struct AnimeUI {
                     ClampPetSelections(state);
                 }
             }
+        } else if (activeWindow == Window::Shadows) {
+            if (IsKeyPressed(KEY_TAB)) shadowFocus = 1 - shadowFocus;
+            if (IsKeyPressed(KEY_UP)) {
+                if (shadowFocus == 0) ShadowSelectCandidate(state, selectedShadowCandidate - 1);
+                else ShadowSelectUnit(state, selectedShadowUnit - 1);
+            }
+            if (IsKeyPressed(KEY_DOWN)) {
+                if (shadowFocus == 0) ShadowSelectCandidate(state, selectedShadowCandidate + 1);
+                else ShadowSelectUnit(state, selectedShadowUnit + 1);
+            }
+            if (IsKeyPressed(KEY_PAGE_UP)) {
+                if (shadowFocus == 0) ShadowSelectCandidate(state, selectedShadowCandidate - ShadowCandidateVisibleRows);
+                else ShadowSelectUnit(state, selectedShadowUnit - ShadowArmyVisibleRows);
+            }
+            if (IsKeyPressed(KEY_PAGE_DOWN)) {
+                if (shadowFocus == 0) ShadowSelectCandidate(state, selectedShadowCandidate + ShadowCandidateVisibleRows);
+                else ShadowSelectUnit(state, selectedShadowUnit + ShadowArmyVisibleRows);
+            }
+            if (IsKeyPressed(KEY_HOME)) {
+                if (shadowFocus == 0) ShadowSelectCandidate(state, 0);
+                else ShadowSelectUnit(state, 0);
+            }
+            if (IsKeyPressed(KEY_END)) {
+                if (shadowFocus == 0) ShadowSelectCandidate(state, (int)ShadowCandidates(state).size() - 1);
+                else ShadowSelectUnit(state, (int)state.shadows.size() - 1);
+            }
+            if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) {
+                if (shadowFocus == 0) ExtractSelectedShadow(state);
+                else LevelUpSelectedShadow(state);
+            }
+            if (IsKeyPressed(KEY_DELETE)) ReleaseSelectedShadow(state);
+            float wheel = GetMouseWheelMove();
+            if (wheel != 0.0f) {
+                if (shadowFocus == 0) shadowCandidateScroll -= (int)wheel;
+                else shadowUnitScroll -= (int)wheel;
+                ClampShadowSelections(state);
+            }
         } else if (activeWindow == Window::Players) {
             EnsurePlayerCategories(state);
             if (playerSearchFocused) {
@@ -2332,6 +2685,10 @@ struct AnimeUI {
                 activeWindow = Window::Market;
                 marketMessage.clear();
                 marketSide = 0;
+                marketSearchFocused = false;
+                selectedMarket = 0;
+                marketScroll = 0;
+                RebuildMarketFilter(state);
                 ClampInventorySelection(state);
                 ClampMarketSelection(state);
             } else if (CheckCollisionPointRec(mouse, DisplayButtonRect())) {
@@ -2531,6 +2888,7 @@ struct AnimeUI {
                 return;
             }
             if (CheckCollisionPointRec(mouse, InventoryPetsRect())) { OpenPets(state); return; }
+            if (CheckCollisionPointRec(mouse, InventoryActionRect())) { ToggleEquipSelected(state); return; }
             auto inv = InventoryIndices(state);
             Rectangle listRect = DbListRect();
             if (CheckCollisionPointRec(mouse, listRect)) {
@@ -2541,10 +2899,18 @@ struct AnimeUI {
                 }
             }
         } else if (activeWindow == Window::Market) {
+            EnsureMarketFilter(state);
             if (CheckCollisionPointRec(mouse, CloseRect(DbPanelRect()))) {
                 activeWindow = Window::None;
+                marketSearchFocused = false;
                 return;
             }
+            if (CheckCollisionPointRec(mouse, MarketSearchRect())) {
+                marketSearchFocused = true;
+                marketSide = 1;
+                return;
+            }
+            marketSearchFocused = false;
             auto inv = InventoryIndices(state);
             Rectangle left = MarketLeftListRect();
             Rectangle right = MarketRightListRect();
@@ -2561,7 +2927,7 @@ struct AnimeUI {
                 marketSide = 1;
                 int row = (int)((mouse.y - right.y) / MarketRowHeight);
                 int index = marketScroll + row;
-                if (row >= 0 && row < MarketVisibleRows && index < (int)state.items.size()) {
+                if (row >= 0 && row < MarketVisibleRows && index < (int)marketFiltered.size()) {
                     SelectMarket(state, index);
                 }
                 return;
@@ -2709,6 +3075,36 @@ struct AnimeUI {
                 }
                 return;
             }
+        } else if (activeWindow == Window::Shadows) {
+            if (CheckCollisionPointRec(mouse, CloseRect(DbPanelRect()))) {
+                activeWindow = Window::None;
+                return;
+            }
+            if (CheckCollisionPointRec(mouse, ShadowExtractRect())) { ExtractSelectedShadow(state); return; }
+            if (CheckCollisionPointRec(mouse, ShadowLevelUpRect())) { LevelUpSelectedShadow(state); return; }
+            if (CheckCollisionPointRec(mouse, ShadowReleaseRect())) { ReleaseSelectedShadow(state); return; }
+
+            Rectangle cr = ShadowCandidatesRect();
+            if (CheckCollisionPointRec(mouse, cr)) {
+                shadowFocus = 0;
+                int row = (int)((mouse.y - cr.y) / ShadowCandidateRowHeight);
+                int index = shadowCandidateScroll + row;
+                int cn = std::min(12, (int)state.gates.size());
+                if (row >= 0 && row < ShadowCandidateVisibleRows && index < cn) {
+                    ShadowSelectCandidate(state, index);
+                }
+                return;
+            }
+            Rectangle ar = ShadowArmyRect();
+            if (CheckCollisionPointRec(mouse, ar)) {
+                shadowFocus = 1;
+                int row = (int)((mouse.y - ar.y) / ShadowArmyRowHeight);
+                int index = shadowUnitScroll + row;
+                if (row >= 0 && row < ShadowArmyVisibleRows && index < (int)state.shadows.size()) {
+                    ShadowSelectUnit(state, index);
+                }
+                return;
+            }
         }
     }
 
@@ -2797,7 +3193,7 @@ struct AnimeUI {
 
         DrawUIText("A pontokat a [+] gombokkal vagy a", 55, 410, 12, muted);
         DrawUIText("[Q/W/E/R/T] billentyűkkel oszthatod el.", 55, 425, 12, muted);
-        DrawUIText("Kaszt: [K] (klikk) | Lobbi: [L] | Pet/Bot: [P]", 55, 440, 12, muted);
+        DrawUIText("Kaszt:[K] | Lobbi:[L] | Pet:[P] | Árny:[H]", 55, 440, 12, muted);
         DrawUIText(("EGYENLEG: " + FormatMoney(state.gold)).c_str(), 55, 466, 15, gold, true);
 
         // Jobb oldali harci összegzés
@@ -3718,6 +4114,7 @@ struct AnimeUI {
     void DrawInventoryWindow(const SystemState& state, Color accent) {
         const Color gold = {255, 203, 0, 255};
         const Color muted = {135, 155, 185, 255};
+        const Color green = {0, 228, 48, 255};
 
         Rectangle panel = DbPanelRect();
         DrawPanel(panel, accent);
@@ -3755,7 +4152,9 @@ struct AnimeUI {
             else if (hovered) DrawRectangleRec(rr, Color{18, 30, 48, 255});
 
             Color rc = RarityColor(it.rarity);
-            DrawUIText(it.code.c_str(), (int)list.x + 10, (int)rr.y + 7, 13, selected ? gold : rc, true);
+            bool equipped = IsEquippedItem(state, it.code);
+            DrawUIText(it.code.c_str(), (int)list.x + 10, (int)rr.y + 7, 13,
+                       equipped ? green : (selected ? gold : rc), true);
             std::string name = FitText(it.name, 13, list.width - 14.0f - 108.0f - 46.0f, selected);
             DrawUIText(name.c_str(), (int)list.x + 108, (int)rr.y + 7, 13,
                        selected ? Color{245, 248, 255, 255} : Color{185, 198, 218, 255});
@@ -3775,6 +4174,11 @@ struct AnimeUI {
             Color rc = RarityColor(it.rarity);
             int y = (int)list.y + 1;
             DrawUIText(it.code.c_str(), detailX, y, 19, rc, true);
+            if (IsEquippedItem(state, it.code)) {
+                const char* tag = "FELSZERELVE";
+                float tw = TextWidth(tag, 12, true);
+                DrawUIText(tag, (int)(detailX + detailWidth - tw), y + 4, 12, green, true);
+            }
             y += 25;
             y = DrawWrappedText(it.name, detailX, y, 19, detailWidth, 23, Color{245, 248, 255, 255});
             y += 5;
@@ -3798,8 +4202,19 @@ struct AnimeUI {
                        Color{255, 120, 120, 255}, true);
         }
 
+        const char* actionLabel = "NEM FELSZERELHETŐ";
+        Color actionColor = Color{110, 125, 145, 255};
+        if (n > 0) {
+            const ItemEntry& sit = state.items[inv[std::max(0, std::min(selectedInventory, n - 1))]];
+            if (EquipSlotIndex(sit.type) >= 0) {
+                bool eq = IsEquippedItem(state, sit.code);
+                actionLabel = eq ? "LEVESZ" : "FELSZERELÉS";
+                actionColor = eq ? green : accent;
+            }
+        }
+        DrawButton(InventoryActionRect(), actionLabel, actionColor);
         DrawButton(InventoryPetsRect(), "PET / BOT", accent);
-        DrawUIText("[EGÉR / FEL-LE]: Tallózás   |   Vásárlás és csere a PIAC fülön   |   [P]: Pet / Bot",
+        DrawUIText("[EGÉR / FEL-LE]: Tallózás  |  [E]: Fel/levesz  |  [P]: Pet / Bot  |  [H]: Árnyéksereg",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
@@ -3812,8 +4227,9 @@ struct AnimeUI {
         Rectangle panel = DbPanelRect();
         DrawPanel(panel, accent);
         auto inv = InventoryIndices(state);
+        EnsureMarketFilter(state);
         int invN = (int)inv.size();
-        int marketN = (int)state.items.size();
+        int marketN = (int)marketFiltered.size();
 
         DrawUIText("PIAC / CSERE", (int)panel.x + 22, (int)panel.y + 10, 22, accent, true);
         std::string goldStr = "EGYENLEG: " + FormatMoney(state.gold);
@@ -3824,8 +4240,22 @@ struct AnimeUI {
         DrawLine((int)panel.x + 20, (int)panel.y + 48, (int)(panel.x + panel.width) - 20,
                  (int)panel.y + 48, Fade(accent, 0.4f));
 
+        DrawUIText("SZŰRŐ:", 206, 42, 12, accent, true);
+        Rectangle msr = MarketSearchRect();
+        DrawRectangleRec(msr, Color{6, 11, 20, 255});
+        DrawRectangleLinesEx(msr, 1.0f, marketSearchFocused ? gold : Fade(accent, 0.45f));
+        BeginUIScissor((int)msr.x + 2, (int)msr.y + 2, (int)msr.width - 4, (int)msr.height - 4);
+        DrawUIText(marketSearch.empty() ? "Név, típus, ritkaság..." : marketSearch.c_str(),
+                   (int)msr.x + 7, (int)msr.y + 5, 13,
+                   marketSearch.empty() ? Color{100, 115, 135, 255} : Color{230, 236, 245, 255});
+        if (marketSearchFocused && std::fmod((float)GetTime(), 1.0f) < 0.55f) {
+            float tw = TextWidth(marketSearch.c_str(), 13);
+            DrawRectangle((int)(msr.x + 7 + std::min(tw, msr.width - 18.0f)), (int)msr.y + 4, 2, 17, gold);
+        }
+        EndScissorMode();
+
         DrawUIText("HÁTIZSÁK (INVENTORY)", 42, 84, 14, marketSide == 0 ? gold : accent, true);
-        DrawUIText("PIACI KÍNÁLAT", 408, 84, 14, marketSide == 1 ? gold : accent, true);
+        DrawUIText(TextFormat("PIACI KÍNÁLAT (%d)", marketN), 408, 84, 14, marketSide == 1 ? gold : accent, true);
 
         Rectangle left = MarketLeftListRect();
         Rectangle right = MarketRightListRect();
@@ -3856,10 +4286,11 @@ struct AnimeUI {
 
         BeginUIScissor((int)right.x + 1, (int)right.y + 1, (int)right.width - 14, (int)right.height - 2);
         for (int row = 0; row < MarketVisibleRows && marketScroll + row < marketN; row++) {
-            int index = marketScroll + row;
+            int pos = marketScroll + row;
+            int index = marketFiltered[pos];
             const ItemEntry& it = state.items[index];
             Rectangle rr = Rectangle{right.x, right.y + row * MarketRowHeight, right.width, (float)MarketRowHeight};
-            bool selected = index == selectedMarket;
+            bool selected = pos == selectedMarket;
             bool hovered = CheckCollisionPointRec(GetUIMouse(), rr);
             if (selected) DrawRectangleRec(rr, Color{28, 46, 72, 255});
             else if (hovered) DrawRectangleRec(rr, Color{18, 30, 48, 255});
@@ -3872,6 +4303,9 @@ struct AnimeUI {
             DrawUIText(price.c_str(), (int)(right.x + right.width - 20.0f - pw), (int)rr.y + 6, 12, gold, true);
         }
         EndScissorMode();
+        if (marketN == 0) {
+            DrawUIText("Nincs találat a szűrésre.", (int)right.x + 10, (int)right.y + 10, 12, muted);
+        }
         DrawScrollbar(right, marketN, MarketVisibleRows, marketScroll);
 
         if (!marketMessage.empty()) {
@@ -3886,7 +4320,7 @@ struct AnimeUI {
         DrawButton(MarketBuyRect(), "VÉTEL", accent);
         DrawButton(MarketOnlineRect(), "ONLINE PIAC", accent, activeWindow == Window::Online);
 
-        DrawUIText("[TAB]: Lista  |  [FEL-LE]: Választás  |  [V]: Vétel  |  [E]: Eladás  |  [C]: Csere  |  [O]: Online piac",
+        DrawUIText("[TAB]: Lista | [FEL-LE]: Választás | [/]: Szűrő | [V]: Vétel | [E]: Eladás | [C]: Csere | [O]: Online piac",
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
@@ -4426,6 +4860,161 @@ struct AnimeUI {
                    (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
     }
 
+    void DrawShadowsWindow(const SystemState& state, Color accent) {
+        const Color gold = {255, 203, 0, 255};
+        const Color muted = {135, 155, 185, 255};
+        const Color green = {0, 228, 48, 255};
+        const Color red = {255, 110, 110, 255};
+
+        Rectangle panel = DbPanelRect();
+        DrawPanel(panel, accent);
+        DrawUIText("ÁRNYÉKSEREG", (int)panel.x + 22, (int)panel.y + 10, 22, accent, true);
+        int sp = state.ShadowPower();
+        std::string powerStr = "ÁRNYÉK ERŐ: " + std::to_string(sp) + "  (Támadás +" +
+                               std::to_string(sp / 10) + ", Védelem +" + std::to_string(sp / 20) + ")";
+        float pw = TextWidth(powerStr.c_str(), 12, true);
+        DrawUIText(powerStr.c_str(), (int)(panel.x + panel.width - 58.0f - pw), (int)panel.y + 17, 12, green, true);
+        DrawCloseButton(panel, accent);
+        DrawLine((int)panel.x + 20, (int)panel.y + 48, (int)(panel.x + panel.width) - 20,
+                 (int)panel.y + 48, Fade(accent, 0.4f));
+
+        auto cands = ShadowCandidates(state);
+        int cn = (int)cands.size();
+        int sn = (int)state.shadows.size();
+
+        // Bal: kinyerhető árnyak
+        DrawUIText(TextFormat("KINYERHETŐ ÁRNYAK (%d)", cn), 42, 84, 13,
+                   shadowFocus == 0 ? gold : accent, true);
+        Rectangle cr = ShadowCandidatesRect();
+        DrawRectangleRec(cr, Color{7, 13, 24, 255});
+        DrawRectangleLinesEx(cr, 1.0f, shadowFocus == 0 ? gold : Fade(accent, 0.35f));
+        BeginUIScissor((int)cr.x + 1, (int)cr.y + 1, (int)cr.width - 14, (int)cr.height - 2);
+        for (int row = 0; row < ShadowCandidateVisibleRows && shadowCandidateScroll + row < cn; row++) {
+            int idx = shadowCandidateScroll + row;
+            const ShadowCandidateDef& c = cands[idx];
+            bool extracted = HasShadow(state, c.shadowName);
+            bool unlocked = state.gates[idx].completed;
+            Rectangle rr = Rectangle{cr.x, cr.y + row * ShadowCandidateRowHeight, cr.width, (float)ShadowCandidateRowHeight};
+            bool selected = idx == selectedShadowCandidate;
+            bool hovered = CheckCollisionPointRec(GetUIMouse(), rr);
+            if (selected) DrawRectangleRec(rr, Color{28, 46, 72, 255});
+            else if (hovered) DrawRectangleRec(rr, Color{18, 30, 48, 255});
+
+            const char* status = extracted ? "KINYERVE" : (unlocked ? "KINYERHETŐ" : "ZÁRT");
+            Color sc = extracted ? green : (unlocked ? gold : muted);
+            float sw = TextWidth(status, 10, true);
+            std::string nm = FitText(c.shadowName, 13, cr.width - 14.0f - 20.0f - sw - 8.0f, selected);
+            DrawUIText(nm.c_str(), (int)cr.x + 10, (int)rr.y + 4, 13,
+                       selected ? Color{245, 248, 255, 255}
+                                : (unlocked ? Color{230, 236, 245, 255} : Color{130, 145, 165, 255}), selected);
+            DrawUIText(status, (int)(cr.x + cr.width - 18.0f - sw), (int)rr.y + 5, 10, sc, true);
+            std::string l2 = c.gateCode + " · " + c.gateName + " · " + c.grade + " · " + FormatMoney(c.cost);
+            DrawUIText(FitText(l2, 11, cr.width - 14.0f - 20.0f).c_str(),
+                       (int)cr.x + 10, (int)rr.y + 20, 11, muted);
+        }
+        EndScissorMode();
+        DrawScrollbar(cr, cn, ShadowCandidateVisibleRows, shadowCandidateScroll);
+
+        Color exCol = accent;
+        std::string exHint = "Válassz jelöltet";
+        if (cn > 0) {
+            int idx = std::max(0, std::min(selectedShadowCandidate, cn - 1));
+            const ShadowCandidateDef& c = cands[idx];
+            bool extracted = HasShadow(state, c.shadowName);
+            bool unlocked = state.gates[idx].completed;
+            if (extracted) {
+                exCol = Color{110, 125, 145, 255};
+                exHint = "Már kinyerve";
+            } else if (!unlocked) {
+                exCol = Color{110, 125, 145, 255};
+                exHint = "Zárt kapu – előbb teljesítsd!";
+            } else if (state.gold < c.cost) {
+                exCol = Color{255, 120, 120, 255};
+                exHint = "Ár: " + FormatMoney(c.cost) + " (kevés arany)";
+            } else {
+                exHint = "Ár: " + FormatMoney(c.cost);
+            }
+        }
+        DrawButton(ShadowExtractRect(), "KINYERÉS", exCol);
+        DrawUIText(FitText(exHint, 12, 190.0f).c_str(), 210, 447, 12, gold);
+
+        // Jobb felső: árnyéksereg lista
+        DrawUIText(TextFormat("ÁRNYÉKSEREG (%d)", sn), 408, 84, 13,
+                   shadowFocus == 1 ? gold : accent, true);
+        Rectangle ar = ShadowArmyRect();
+        DrawRectangleRec(ar, Color{7, 13, 24, 255});
+        DrawRectangleLinesEx(ar, 1.0f, shadowFocus == 1 ? gold : Fade(accent, 0.35f));
+        BeginUIScissor((int)ar.x + 1, (int)ar.y + 1, (int)ar.width - 14, (int)ar.height - 2);
+        for (int row = 0; row < ShadowArmyVisibleRows && shadowUnitScroll + row < sn; row++) {
+            int idx = shadowUnitScroll + row;
+            const ShadowUnit& u = state.shadows[idx];
+            Rectangle rr = Rectangle{ar.x, ar.y + row * ShadowArmyRowHeight, ar.width, (float)ShadowArmyRowHeight};
+            bool selected = idx == selectedShadowUnit;
+            bool hovered = CheckCollisionPointRec(GetUIMouse(), rr);
+            if (selected) DrawRectangleRec(rr, Color{28, 46, 72, 255});
+            else if (hovered) DrawRectangleRec(rr, Color{18, 30, 48, 255});
+            Color gc = ShadowGradeColor(u.grade);
+            std::string lv = "Lv." + std::to_string(u.level);
+            float lw = TextWidth(lv.c_str(), 11, true);
+            std::string nm = FitText(u.name, 13, ar.width - 14.0f - 20.0f - lw - 8.0f, selected);
+            DrawUIText(nm.c_str(), (int)ar.x + 10, (int)rr.y + 4, 13,
+                       selected ? Color{245, 248, 255, 255} : gc, selected);
+            DrawUIText(lv.c_str(), (int)(ar.x + ar.width - 18.0f - lw), (int)rr.y + 5, 11, gold, true);
+            std::string l2 = u.grade + " · Erő: " +
+                             std::to_string(SystemState::ShadowGradePower(u.grade) * u.level) +
+                             " · " + u.source;
+            DrawUIText(FitText(l2, 11, ar.width - 14.0f - 20.0f).c_str(),
+                       (int)ar.x + 10, (int)rr.y + 20, 11, muted);
+        }
+        EndScissorMode();
+        if (sn == 0) DrawUIText("Még nincs árnyékkatonád. Teljesíts kaput, majd nyerj ki árnyékot!",
+                                (int)ar.x + 10, (int)ar.y + 10, 12, muted);
+        DrawScrollbar(ar, sn, ShadowArmyVisibleRows, shadowUnitScroll);
+
+        // Jobb info doboz
+        Rectangle info = ShadowInfoRect();
+        DrawRectangleRec(info, Color{10, 20, 36, 255});
+        DrawRectangleLinesEx(info, 1.0f, Fade(accent, 0.4f));
+        if (sn > 0) {
+            const ShadowUnit& u = state.shadows[std::max(0, std::min(selectedShadowUnit, sn - 1))];
+            Color gc = ShadowGradeColor(u.grade);
+            DrawUIText(FitText(u.name, 15, info.width - 20.0f, true).c_str(),
+                       (int)info.x + 10, (int)info.y + 7, 15, gc, true);
+            int unitPower = SystemState::ShadowGradePower(u.grade) * u.level;
+            DrawUIText(TextFormat("RANG: %s  |  SZINT: %d / 10  |  ERŐ: %d", u.grade.c_str(), u.level, unitPower),
+                       (int)info.x + 10, (int)info.y + 28, 12, Color{200, 212, 230, 255});
+            DrawUIText(("FORRÁS: " + u.source).c_str(), (int)info.x + 10, (int)info.y + 45, 11, muted);
+            DrawUIText(("PASSZÍV BÓNUSZ: Támadás +" + std::to_string(unitPower / 10) +
+                        ", Védelem +" + std::to_string(unitPower / 20)).c_str(),
+                       (int)info.x + 10, (int)info.y + 61, 11, gold);
+            if (u.level >= 10) {
+                DrawUIText("MAX SZINT ELÉRVE", (int)info.x + 10, (int)info.y + 79, 11, muted, true);
+            } else {
+                DrawUIText(("SZINTLÉPÉS ÁRA: " + FormatMoney(ShadowUpgradeCost(u))).c_str(),
+                           (int)info.x + 10, (int)info.y + 79, 11, gold);
+            }
+        } else {
+            DrawUIText("Válassz ki egy árnyékot a jobb felső listából.", (int)info.x + 10, (int)info.y + 12, 12, muted);
+            DrawUIText("Az árnyéksereg ereje növeli a támadásodat és a védelmedet.",
+                       (int)info.x + 10, (int)info.y + 30, 11, muted);
+        }
+
+        Color luCol = (sn > 0) ? accent : Color{110, 125, 145, 255};
+        Color relCol = (sn > 0) ? Color{255, 120, 120, 255} : Color{110, 125, 145, 255};
+        DrawButton(ShadowLevelUpRect(), "SZINTLÉPÉS", luCol);
+        DrawButton(ShadowReleaseRect(), "ELENGEDÉS", relCol);
+
+        if (!shadowMessage.empty()) {
+            DrawUIText(FitText(shadowMessage, 12, 716.0f, true).c_str(), 42, 514, 12,
+                       shadowMessageGood ? green : red, true);
+        } else {
+            DrawUIText("Teljesíts egy kaput a KÜLDETÉSEKnél, majd itt nyerd ki az árnyékát. Az árnyak passzív bónuszt adnak.",
+                       42, 514, 12, muted);
+        }
+        DrawUIText("[TAB]: Panel  |  [FEL-LE]: Választás  |  [ENTER]: Kinyerés / Szintlépés  |  [DEL]: Elengedés",
+                   (int)panel.x + 22, (int)(panel.y + panel.height) - 21, 12, Color{120, 140, 165, 255});
+    }
+
     void DrawLogin() {
         const Color accent = {92, 190, 255, 255};
         const Color gold = {255, 203, 0, 255};
@@ -4566,6 +5155,7 @@ struct AnimeUI {
             else if (activeWindow == Window::Online) DrawOnlineWindow(state, accent);
             else if (activeWindow == Window::Lobby) DrawLobbyWindow(state, accent);
             else if (activeWindow == Window::Pets) DrawPetsWindow(state, accent);
+            else if (activeWindow == Window::Shadows) DrawShadowsWindow(state, accent);
             else if (activeWindow == Window::Classes) DrawClassesWindow(state, accent);
             else DrawDisplayWindow(state, accent);
         }

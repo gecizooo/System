@@ -11,6 +11,10 @@ A `sdc1/System` SCP-s Rendszer projektjének mintájára készült, anime témá
 - **Anime adatbázis (1051 bejegyzés)**: az `anime_archive.tsv` 51 kézzel írt bejegyzése (árnyak, vadászok, szörnyek, monarchák, világ elemek, 10 manga), valamint az `anime_manga_1000.txt` 1000 tételes anime + manga listája. Utóbbi három kategóriába rendezve jelenik meg: **ANIMÉK – MANGA ALAPÚ** (882), **ANIMÉK – EREDETI** (92), **ANIMÉK – EGYÉB FORRÁS** (26). Kereséssel (cím, kód, év, forrás), kategóriaszűréssel, görgethető listával és részletes adatlappal (év, státusz, manga forrás) böngészhető.
 - **Dungeonok / Kapuk (lista + élő időzítő)**: a **DUNGEON** fülön a 30 dungeon listája látható élő állapottal (**NYITVA / KÖZELGŐ / ZÁRVA**), és minden kapunál: rang, mióta van nyitva (megnyílás időpontja), mikor zár, eltelt idő, zárásig hátralévő idő, folyamatjelző sáv, valamint az ellenfelek listája rangokkal és darabszámmal. A kiválasztott dungeon szerkeszthető (**SZERKESZTÉS** / `E`): név, rang, nyitás percekben (+ már nyitva / - még nyitva lesz), időtartam és ellenfelek; mentés a `dungeons.tsv` fájlba. **ÚJRAINDÍTÁS** (`R`) és **ZÁRÁS** (`C`) gomb is van.
 - **Kasztok (1000 class)**: a **KASZTOK** ablak (`K` billentyű vagy az állapotlapon az `OSZTÁLY:` sorra kattintva) 1000 kasztot tartalmaz: 20 archetípus × 10 elem × 5 fokozat (Kezdő, Haladó, Mester, Nagymester, Legendás). Minden kaszthoz tartozik kód (`CL-0001`–`CL-1000`), archetípus, elem, ritkaság (KÖZÖNSÉGES / RITKA / EPIKUS / LEGENDÁS / MITIKUS), szükséges szint (1 / 3 / 5 / 8 / 12), stat bónusz és leírás. Kereséssel és archetípus-szűrővel böngészhető; a kiválasztott kaszt az `OSZTÁLY:` mezőben jelenik meg, bónuszai pedig hozzáadódnak a statokhoz és a harci értékekhez (Életerő, Mana, Támadás stb.). A szinthez nem elérhető kasztok zároltak („MÉG ZÁRT”). Az adatok a `classes.tsv` fájlból töltődnek.
+- **Mentés / betöltés**: a játékos állapota (szint, XP, statok, arany, kaszt, teljesített kapuk, hátizsák-mennyiségek, felszerelés, petek/feladataik, árnyéksereg) automatikusan mentődik a `save.txt` fájlba 10 másodpercenként és kilépéskor, induláskor pedig betöltődik.
+- **Felszerelés**: az INVENTORY ablakban a kiválasztott tárgy **FELSZERELÉS** / **LEVESZ** gombbal (`E`) felszerelhető a fegyver, páncél vagy kiegészítő slotba (Kiegészítő / Ékszer / Relikvia). A felszerelt tárgyak effect szövegéből kiolvasott bónuszok (Támadás, Védelem, Életerő, Mana, Erő, Ügyesség, Intelligencia, Kritikus esély, Sebesség) ténylegesen hozzáadódnak a statokhoz és a harci értékekhez; a felszerelt tárgy `FELSZERELVE` jelölést kap.
+- **Árnyéksereg**: a **H** billentyűvel nyitható ablakban a teljesített küldetésekhez tartozó árnyékokat lehet kinyerni aranyért (pl. Goblin Árnyék, Igris, Beru, Antares Árnyék), szintet léptetni (max. 10. szint) vagy elengedni. Az árnyéksereg ereje passzívan növeli a Támadóerőt (+erő/10) és a Védelmet (+erő/20).
+- **Piaci kereső**: a PIAC ablak jobb oldali kínálata szűrhető a `SZŰRŐ:` mezővel (`/` billentyű vagy klikk) név, típus, ritkaság vagy hatás alapján – 1111 tárgynál ez elég hasznos.
 - **Barátok (add / remove friend)**: a **JÁTÉKOSOK** ablakban a kiválasztott játékosnál a **BARÁT HOZZÁADÁSA** / **BARÁT ELTÁVOLÍTÁSA** gombbal (`F` billentyű) kezelhető a barátlista. A barátok zölddel és `BARÁT` jelöléssel látszanak, a kategóriaváltóban külön **BARÁTAIM** szűrő van. A lista a `friends.txt` fájlban tárolódik.
 - **Lobbi / klán meghívás**: a **LOBBI / KLÁN** ablak (`L` billentyű, vagy a JÁTÉKOSOK ablak **LOBBI / KLÁN** gombja) klán létrehozását, játékosok meghívását és a beérkező meghívások elfogadását / elutasítását teszi lehetővé. Megadható a **klán név**, látszik a vezér, a tagok listája, a saját tagság `[TAG]` jelölése; a vezér törlése az egész klánt megszünteti. Az adatok a beépített szerveren (`/api/lobbies`, `/api/invites`) tárolódnak, és az `embedded_server_db.txt` fájlban maradnak meg.
 - **Pet / bot / farm bot / speckó feladatok**: a **PET / BOT / FARM** ablak (`P` billentyű, vagy az INVENTORY ablak **PET / BOT** gombja) petek, botok, farm botok és speckók létrehozását és feladatokkal való megbízását teszi lehetővé. Típusonként külön feladatok érhetők el (pl. Őrjárat, Kincs keresés, Piaci figyelő, XP gyűjtés, Arany farm, Tárgy farm, XP farm, Bounty vadászat, Boss farm, Klán erősítés). A feladat valós időben fut, folyamatjelző sávot mutat, majd **BESZEDÉS** gombbal (`SPACE`) a jutalom jóváíródik: arany (`₩`), tárgy a hátizsákba és/vagy XP (szintlépéssel, +3 stat ponttal). Maximum 12 pet / bot lehet.
@@ -37,6 +41,8 @@ A `sdc1/System` SCP-s Rendszer projektjének mintájára készült, anime témá
 | `L` vagy `LOBBI / KLÁN` | Lobbi / klán létrehozása, meghívás, csatlakozás |
 | `P` vagy `PET / BOT` | Pet / bot / farm / speckó feladatok |
 | `F` (JÁTÉKOSOK ablakban) | Barát hozzáadása / eltávolítása |
+| `H` | Árnyéksereg ablak |
+| `E` (INVENTORY ablakban) | Tárgy felszerelése / levétele |
 | `K` vagy `OSZTÁLY:` klikk | Kasztok ablak (1000 class) |
 | `KÉPERNYŐ` | Ablakmódok |
 | `F11` | Teljes képernyő / ablakos váltás |
@@ -53,6 +59,10 @@ Kasztok ablakban: egérrel tallózás, `FEL/LE` választás, `/` keresés, `BAL/
 Lobby / klán ablakban: `Tab` panel váltás (lobbik / játékosok / meghívások), `FEL/LE` választás, `Enter` meghívás vagy meghívás elfogadása, `Delete` meghívás elutasítása, `F5` frissítés; a `KLÁN NÉV:` mezőbe írva és `Enter`-rel klán hozható létre.
 
 Pet / bot ablakban: `Tab` panel váltás (pet / bot lista és feladat lista), `FEL/LE` választás, `Enter` feladat indítása, `SPACE` jutalom beszedése; a felső sorban típus (`PET`, `BOT`, `FARM BOT`, `SPECKÓ`) és név megadásával új hozható létre.
+
+Árnyéksereg ablakban: `Tab` panel váltás (kinyerhető árnyak / árnyéksereg), `FEL/LE` választás, `Enter` kinyerés vagy szintlépés, `Delete` elengedés.
+
+Felszerelés (INVENTORY): `E` vagy a **FELSZERELÉS / LEVESZ** gomb a kiválasztott tárgyat a megfelelő slotba teszi / leveszi.
 
 Online piacon: `Tab` panel váltás (hátizsák / katalógus / ajánlatok), `FEL/LE` választás, `Enter` ajánlat feladása vagy elfogadás, `Delete` saját ajánlat törlése, `F5` frissítés; a `SZERVER:` mezőre kattintva átírható a szerver URL (Enter: mentés és kapcsolódás).
 
@@ -92,6 +102,7 @@ Első indításkor, ha a `users.tsv` nem létezik, a program automatikusan létr
 | `anime_archive.tsv` | Adatbázis (tabbal elválasztott, 7 oszlop; 51 bejegyzés) |
 | `players.tsv` | Játékosok (8 oszlop: kategória, név, rang, szint, bounty, státusz, leírás, képességek) |
 | `users.tsv` | Felhasználók (`felhasználónév<TAB>jelszó-hash`) |
+| `save.txt` | Automatikus játékmentés (helyi, nem része a repónak) |
 | `anime_manga_1000.txt` | 1000 tételes anime + manga lista (az eredeti `/home/mart/anime_manga_1000.txt` másolata) |
 | `gate.scr` | Régi kapu térkép script (legacy) |
 | `dungeons.tsv` | Dungeonok / kapuk (7 oszlop, 30 kapu: kód, név, rang, nyitás percekben, időtartam perc, ellenfelek, leírás) |
@@ -298,3 +309,9 @@ A petek / botok / farm botok / speckók a program memóriájában élnek (alapb�
 | SPECKÓ | Klán erősítés | 50 mp | 5 000 ₩ + 100 XP |
 
 Egy pet / bot egyszerre egy feladaton dolgozik; a feladat befejezése után a **BESZEDÉS** gombbal (`SPACE`) vehető át a jutalom (a `MEGSZAKÍTÁS` gomb megszakítja a feladatot jutalom nélkül). A jutalom valóban módosítja a játékos állapotát: aranyegyenleg, hátizsák-mennyiségek és/vagy XP / szint.
+
+## Mentés, felszerelés és árnyéksereg
+
+- **Mentés**: `save.txt` (a beépített szerver `embedded_server_db.txt` fájlja külön kezeli a piacot / klánokat). A `save.txt` a szintet, XP-t, statokat, aranyat, aktív kasztot, kapuk állapotát, a birtokolt tárgyak mennyiségét, a felszerelt tárgyakat, a peteket és az árnyéksereget tartalmazza.
+- **Felszerelés**: a felszerelt tárgyak effektjei a statokba és a harci értékekbe is beszámítanak (pl. IT-001 Kamish haragja: Támadás +120, Kritikus esély +15%). Egy tárgy felszerelése nem fogyasztja el azt; a slotból levéve a bónusz eltűnik.
+- **Árnyéksereg**: a 12 küldetéshez (KAPU-01 … KAPU-12) 12 kinyerhető árnyék tartozik. Kinyerni csak a teljesített küldetés után, aranyért lehet; a szintlépés ára `rang-erő × (szint+1) × 50 ₩`. Az árnyékok összereje passzívan növeli a támadást és a védelmet, és megjelenik a főoldali harci statisztikákban is.

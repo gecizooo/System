@@ -3,6 +3,8 @@
 #include <ctime>
 #include <sstream>
 #include <string>
+#include <tuple>
+#include <utility>
 #include <vector>
 #include "PlatformIO.h"
 
@@ -99,6 +101,30 @@ struct PetBot {
     int cycles = 0;     // befejezett feladatok száma
 };
 
+struct ShadowUnit {
+    std::string name;
+    std::string grade;
+    int level = 1;
+    std::string source;
+};
+
+inline int ParsePlusValue(const std::string& text, const std::string& label, bool allowPercent = false) {
+    size_t pos = text.find(label);
+    if (pos == std::string::npos) return 0;
+    pos += label.size();
+    while (pos < text.size() && (text[pos] == ' ' || text[pos] == '+')) pos++;
+    int value = 0;
+    bool digits = false;
+    while (pos < text.size() && text[pos] >= '0' && text[pos] <= '9') {
+        value = value * 10 + (text[pos] - '0');
+        pos++;
+        digits = true;
+    }
+    if (!digits) return 0;
+    if (!allowPercent && pos < text.size() && text[pos] == '%') return 0;
+    return value;
+}
+
 struct GateResult {
     bool ok = false;
     int xpGained = 0;
@@ -146,6 +172,9 @@ struct SystemState {
     bool embeddedServerRunning = false;
     int embeddedServerPort = 0;
 
+    std::string equipWeapon, equipArmor, equipAccessory;
+    std::vector<ShadowUnit> shadows;
+
     std::vector<PetBot> pets = {
         {"Árnyékfarkas", "PET", -1, 0, 0, 0},
         {"Bánya Bot", "BOT", -1, 0, 0, 0},
@@ -177,11 +206,59 @@ struct SystemState {
         return c->bonus[statIndex];
     }
 
-    int EffStr() const { return str + ClassBonus(0); }
-    int EffAgi() const { return agi + ClassBonus(1); }
-    int EffSen() const { return sen + ClassBonus(2); }
-    int EffVit() const { return vit + ClassBonus(3); }
-    int EffInt() const { return intel + ClassBonus(4); }
+    struct EquipBonuses {
+        int attack = 0, defense = 0, hp = 0, mp = 0;
+        int str = 0, agi = 0, sen = 0, vit = 0, intel = 0;
+        int crit = 0, speed = 0;
+    };
+
+    EquipBonuses ActiveEquipBonuses() const {
+        EquipBonuses b;
+        const std::string codes[3] = {equipWeapon, equipArmor, equipAccessory};
+        for (const auto& code : codes) {
+            if (code.empty()) continue;
+            const ItemEntry* it = nullptr;
+            for (const auto& x : items) {
+                if (x.code == code) { it = &x; break; }
+            }
+            if (!it) continue;
+            b.attack += ParsePlusValue(it->effect, "Támadás +");
+            b.defense += ParsePlusValue(it->effect, "Védelem +");
+            b.hp += ParsePlusValue(it->effect, "Életerő +");
+            b.mp += ParsePlusValue(it->effect, "Mana +");
+            b.str += ParsePlusValue(it->effect, "Erő +");
+            b.agi += ParsePlusValue(it->effect, "Ügyesség +");
+            b.sen += ParsePlusValue(it->effect, "Érzékelés +");
+            b.vit += ParsePlusValue(it->effect, "Vitalitás +");
+            b.intel += ParsePlusValue(it->effect, "Intelligencia +");
+            b.crit += ParsePlusValue(it->effect, "Kritikus esély +", true);
+            b.speed += ParsePlusValue(it->effect, "Sebesség +");
+        }
+        return b;
+    }
+
+    static int ShadowGradePower(const std::string& grade) {
+        if (grade == "E-rang") return 20;
+        if (grade == "D-rang") return 40;
+        if (grade == "C-rang") return 70;
+        if (grade == "B-rang") return 110;
+        if (grade == "A-rang") return 170;
+        if (grade == "S-rang") return 260;
+        if (grade == "MONARCHA") return 400;
+        return 20;
+    }
+
+    int ShadowPower() const {
+        int total = 0;
+        for (const auto& s : shadows) total += ShadowGradePower(s.grade) * s.level;
+        return total;
+    }
+
+    int EffStr() const { return str + ClassBonus(0) + ActiveEquipBonuses().str; }
+    int EffAgi() const { return agi + ClassBonus(1) + ActiveEquipBonuses().agi; }
+    int EffSen() const { return sen + ClassBonus(2) + ActiveEquipBonuses().sen; }
+    int EffVit() const { return vit + ClassBonus(3) + ActiveEquipBonuses().vit; }
+    int EffInt() const { return intel + ClassBonus(4) + ActiveEquipBonuses().intel; }
 
     int XpToNext() const { return 100 + (level - 1) * 50; }
 
@@ -204,13 +281,13 @@ struct SystemState {
         return "E-RANGÚ VADÁSZ";
     }
 
-    int MaxHp() const { return 100 + EffVit() * 20 + level * 15; }
-    int MaxMp() const { return 50 + EffInt() * 15 + level * 10; }
-    int Attack() const { return 10 + EffStr() * 3 + level * 2; }
-    int Defense() const { return 5 + EffVit() * 2 + level; }
-    int Speed() const { return 10 + EffAgi() * 2; }
-    int CritChance() const { return 5 + EffSen() / 2; }
-    int ManaRegen() const { return 3 + EffInt(); }
+    int MaxHp() const { return 100 + EffVit() * 20 + level * 15 + ActiveEquipBonuses().hp; }
+    int MaxMp() const { return 50 + EffInt() * 15 + level * 10 + ActiveEquipBonuses().mp; }
+    int Attack() const { return 10 + EffStr() * 3 + level * 2 + ActiveEquipBonuses().attack + ShadowPower() / 10; }
+    int Defense() const { return 5 + EffVit() * 2 + level + ActiveEquipBonuses().defense + ShadowPower() / 20; }
+    int Speed() const { return 10 + EffAgi() * 2 + ActiveEquipBonuses().speed; }
+    int CritChance() const { return 5 + EffSen() / 2 + ActiveEquipBonuses().crit; }
+    int ManaRegen() const { return 3 + EffInt() + ActiveEquipBonuses().mp / 50; }
 
     int CompletedGates() const {
         int n = 0;
@@ -604,6 +681,141 @@ struct SystemState {
         }
         res.newLevel = level;
         return res;
+    }
+
+    bool SaveGame(const std::string& filename) const {
+        std::ostringstream out;
+        out << "VER\t1\n";
+        out << "LEVEL\t" << level << "\n";
+        out << "XP\t" << xp << "\n";
+        out << "POINTS\t" << statPoints << "\n";
+        out << "STATS\t" << str << '\t' << agi << '\t' << sen << '\t' << vit << '\t' << intel << "\n";
+        out << "GOLD\t" << gold << "\n";
+        std::string cls;
+        if (activeClass >= 0 && activeClass < (int)classes.size()) cls = classes[activeClass].name;
+        out << "CLASS\t" << cls << "\n";
+        out << "EQUIP\t" << equipWeapon << '\t' << equipArmor << '\t' << equipAccessory << "\n";
+        for (const auto& g : gates) {
+            out << "GATE\t" << g.code << '\t' << g.current << '\t' << (g.completed ? 1 : 0) << "\n";
+        }
+        for (const auto& it : items) {
+            if (it.quantity > 0) out << "ITEM\t" << it.code << '\t' << it.quantity << "\n";
+        }
+        for (const auto& p : pets) {
+            out << "PET\t" << p.name << '\t' << p.type << '\t' << p.taskId << '\t'
+                << p.taskStarted << '\t' << p.taskEnds << '\t' << p.cycles << "\n";
+        }
+        for (const auto& s : shadows) {
+            out << "SHADOW\t" << s.name << '\t' << s.grade << '\t' << s.level << '\t' << s.source << "\n";
+        }
+        return WriteTextFile(filename, out.str());
+    }
+
+    bool LoadGame(const std::string& filename) {
+        std::string data = ReadTextFile(filename);
+        if (data.empty()) return false;
+        std::istringstream in(data);
+        std::string line;
+        bool valid = false;
+        int nLevel = 1, nXp = 0, nPoints = 0, nGold = 300000;
+        int nStats[5] = {10, 10, 10, 10, 10};
+        std::string nClass, nEquip[3];
+        std::vector<std::tuple<std::string, int, int>> savedGates;
+        std::vector<std::pair<std::string, int>> savedItems;
+        std::vector<PetBot> savedPets;
+        std::vector<ShadowUnit> savedShadows;
+        while (std::getline(in, line)) {
+            if (!line.empty() && line.back() == '\r') line.pop_back();
+            if (line.empty()) continue;
+            std::vector<std::string> f;
+            size_t start = 0;
+            while (true) {
+                size_t pos = line.find('\t', start);
+                if (pos == std::string::npos) {
+                    f.push_back(line.substr(start));
+                    break;
+                }
+                f.push_back(line.substr(start, pos - start));
+                start = pos + 1;
+            }
+            if (f.empty()) continue;
+            try {
+                if (f[0] == "VER") valid = true;
+                else if (f[0] == "LEVEL" && f.size() >= 2) nLevel = std::stoi(f[1]);
+                else if (f[0] == "XP" && f.size() >= 2) nXp = std::stoi(f[1]);
+                else if (f[0] == "POINTS" && f.size() >= 2) nPoints = std::stoi(f[1]);
+                else if (f[0] == "STATS" && f.size() >= 6) {
+                    for (int i = 0; i < 5; i++) nStats[i] = std::stoi(f[1 + i]);
+                } else if (f[0] == "GOLD" && f.size() >= 2) nGold = std::stoi(f[1]);
+                else if (f[0] == "CLASS" && f.size() >= 2) nClass = f[1];
+                else if (f[0] == "EQUIP" && f.size() >= 4) {
+                    nEquip[0] = f[1];
+                    nEquip[1] = f[2];
+                    nEquip[2] = f[3];
+                } else if (f[0] == "GATE" && f.size() >= 4) {
+                    savedGates.push_back({f[1], std::stoi(f[2]), std::stoi(f[3])});
+                } else if (f[0] == "ITEM" && f.size() >= 3) {
+                    savedItems.push_back({f[1], std::stoi(f[2])});
+                } else if (f[0] == "PET" && f.size() >= 7) {
+                    PetBot p;
+                    p.name = f[1];
+                    p.type = f[2];
+                    p.taskId = std::stoi(f[3]);
+                    p.taskStarted = std::stoll(f[4]);
+                    p.taskEnds = std::stoll(f[5]);
+                    p.cycles = std::stoi(f[6]);
+                    savedPets.push_back(p);
+                } else if (f[0] == "SHADOW" && f.size() >= 5) {
+                    ShadowUnit s;
+                    s.name = f[1];
+                    s.grade = f[2];
+                    s.level = std::stoi(f[3]);
+                    s.source = f[4];
+                    savedShadows.push_back(s);
+                }
+            } catch (...) {
+                continue;
+            }
+        }
+        if (!valid) return false;
+        level = std::max(1, nLevel);
+        xp = std::max(0, nXp);
+        statPoints = std::max(0, nPoints);
+        for (int i = 0; i < 5; i++) {
+            if (nStats[i] < 1) nStats[i] = 1;
+        }
+        str = nStats[0];
+        agi = nStats[1];
+        sen = nStats[2];
+        vit = nStats[3];
+        intel = nStats[4];
+        gold = std::max(0, nGold);
+        activeClass = -1;
+        if (!nClass.empty()) SelectClassName(nClass);
+        equipWeapon = nEquip[0];
+        equipArmor = nEquip[1];
+        equipAccessory = nEquip[2];
+        for (const auto& gs : savedGates) {
+            for (auto& g : gates) {
+                if (g.code == std::get<0>(gs)) {
+                    g.current = std::get<1>(gs);
+                    g.completed = (std::get<2>(gs) != 0);
+                    break;
+                }
+            }
+        }
+        for (auto& it : items) it.quantity = 0;
+        for (const auto& si : savedItems) {
+            for (auto& it : items) {
+                if (it.code == si.first) {
+                    it.quantity = std::max(0, si.second);
+                    break;
+                }
+            }
+        }
+        pets = savedPets;
+        shadows = savedShadows;
+        return true;
     }
 
     void AllocateStat(int statIndex) {

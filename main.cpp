@@ -168,6 +168,7 @@ int main(int argc, char** argv) {
                 systemState.SelectClassName(systemState.classes[0].name);
             }
         }
+        systemState.LoadGame("save.txt");
 
         UserStore users;
         users.Load("users.tsv");
@@ -186,6 +187,7 @@ int main(int argc, char** argv) {
             animeUI.onlineServer = "http://127.0.0.1:" + std::to_string(embeddedPort);
         }
 
+        double lastAutoSave = GetTime();
         while (!WindowShouldClose()) {
             // Statisztika pontok elosztása (Q, W, E, R, T)
             if (animeUI.loggedIn && !animeUI.CapturesKeyboard()) {
@@ -199,10 +201,17 @@ int main(int argc, char** argv) {
             // Bejelentkezés, ablakok, gombok és a "+" kezelése
             animeUI.Update(systemState, users);
 
+            // Automatikus mentés 10 másodpercenként
+            if (GetTime() - lastAutoSave >= 10.0) {
+                systemState.SaveGame("save.txt");
+                lastAutoSave = GetTime();
+            }
+
             BeginDrawing();
                 animeUI.Draw(systemState);
             EndDrawing();
         }
+        systemState.SaveGame("save.txt");
     }
 
     embeddedServer.Stop();
