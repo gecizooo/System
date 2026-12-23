@@ -1,0 +1,1000 @@
+CL-0001	Tűz Harcos – Kezdő	Harcos	Tűz	KÖZÖNSÉGES	1	4	0	0	1	0	Tűz elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Most ismerkedik a kaszt alapjaival.
+CL-0002	Tűz Harcos – Haladó	Harcos	Tűz	RITKA	3	8	0	0	2	0	Tűz elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Már rutinosan használja a kaszt képességeit.
+CL-0003	Tűz Harcos – Mester	Harcos	Tűz	EPIKUS	5	12	0	0	3	0	Tűz elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mesteri szinten uralja a kaszt erejét.
+CL-0004	Tűz Harcos – Nagymester	Harcos	Tűz	LEGENDÁS	8	16	0	0	4	0	Tűz elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0005	Tűz Harcos – Legendás	Harcos	Tűz	MITIKUS	12	20	0	0	5	0	Tűz elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0006	Jég Harcos – Kezdő	Harcos	Jég	KÖZÖNSÉGES	1	3	0	0	2	0	Jég elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Most ismerkedik a kaszt alapjaival.
+CL-0007	Jég Harcos – Haladó	Harcos	Jég	RITKA	3	6	0	0	4	0	Jég elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Már rutinosan használja a kaszt képességeit.
+CL-0008	Jég Harcos – Mester	Harcos	Jég	EPIKUS	5	9	0	0	6	0	Jég elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mesteri szinten uralja a kaszt erejét.
+CL-0009	Jég Harcos – Nagymester	Harcos	Jég	LEGENDÁS	8	12	0	0	8	0	Jég elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0010	Jég Harcos – Legendás	Harcos	Jég	MITIKUS	12	15	0	0	10	0	Jég elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0011	Villám Harcos – Kezdő	Harcos	Villám	KÖZÖNSÉGES	1	3	1	0	1	0	Villám elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Most ismerkedik a kaszt alapjaival.
+CL-0012	Villám Harcos – Haladó	Harcos	Villám	RITKA	3	6	2	0	2	0	Villám elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Már rutinosan használja a kaszt képességeit.
+CL-0013	Villám Harcos – Mester	Harcos	Villám	EPIKUS	5	9	3	0	3	0	Villám elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mesteri szinten uralja a kaszt erejét.
+CL-0014	Villám Harcos – Nagymester	Harcos	Villám	LEGENDÁS	8	12	4	0	4	0	Villám elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0015	Villám Harcos – Legendás	Harcos	Villám	MITIKUS	12	15	5	0	5	0	Villám elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0016	Árnyék Harcos – Kezdő	Harcos	Árnyék	KÖZÖNSÉGES	1	3	0	1	1	0	Árnyék elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Most ismerkedik a kaszt alapjaival.
+CL-0017	Árnyék Harcos – Haladó	Harcos	Árnyék	RITKA	3	6	0	2	2	0	Árnyék elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Már rutinosan használja a kaszt képességeit.
+CL-0018	Árnyék Harcos – Mester	Harcos	Árnyék	EPIKUS	5	9	0	3	3	0	Árnyék elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mesteri szinten uralja a kaszt erejét.
+CL-0019	Árnyék Harcos – Nagymester	Harcos	Árnyék	LEGENDÁS	8	12	0	4	4	0	Árnyék elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0020	Árnyék Harcos – Legendás	Harcos	Árnyék	MITIKUS	12	15	0	5	5	0	Árnyék elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0021	Fény Harcos – Kezdő	Harcos	Fény	KÖZÖNSÉGES	1	3	0	0	1	1	Fény elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Most ismerkedik a kaszt alapjaival.
+CL-0022	Fény Harcos – Haladó	Harcos	Fény	RITKA	3	6	0	0	2	2	Fény elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Már rutinosan használja a kaszt képességeit.
+CL-0023	Fény Harcos – Mester	Harcos	Fény	EPIKUS	5	9	0	0	3	3	Fény elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mesteri szinten uralja a kaszt erejét.
+CL-0024	Fény Harcos – Nagymester	Harcos	Fény	LEGENDÁS	8	12	0	0	4	4	Fény elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0025	Fény Harcos – Legendás	Harcos	Fény	MITIKUS	12	15	0	0	5	5	Fény elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0026	Vér Harcos – Kezdő	Harcos	Vér	KÖZÖNSÉGES	1	4	0	0	1	0	Vér elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Most ismerkedik a kaszt alapjaival.
+CL-0027	Vér Harcos – Haladó	Harcos	Vér	RITKA	3	8	0	0	2	0	Vér elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Már rutinosan használja a kaszt képességeit.
+CL-0028	Vér Harcos – Mester	Harcos	Vér	EPIKUS	5	12	0	0	3	0	Vér elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mesteri szinten uralja a kaszt erejét.
+CL-0029	Vér Harcos – Nagymester	Harcos	Vér	LEGENDÁS	8	16	0	0	4	0	Vér elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0030	Vér Harcos – Legendás	Harcos	Vér	MITIKUS	12	20	0	0	5	0	Vér elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0031	Méreg Harcos – Kezdő	Harcos	Méreg	KÖZÖNSÉGES	1	3	0	1	1	0	Méreg elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Most ismerkedik a kaszt alapjaival.
+CL-0032	Méreg Harcos – Haladó	Harcos	Méreg	RITKA	3	6	0	2	2	0	Méreg elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Már rutinosan használja a kaszt képességeit.
+CL-0033	Méreg Harcos – Mester	Harcos	Méreg	EPIKUS	5	9	0	3	3	0	Méreg elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mesteri szinten uralja a kaszt erejét.
+CL-0034	Méreg Harcos – Nagymester	Harcos	Méreg	LEGENDÁS	8	12	0	4	4	0	Méreg elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0035	Méreg Harcos – Legendás	Harcos	Méreg	MITIKUS	12	15	0	5	5	0	Méreg elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0036	Szél Harcos – Kezdő	Harcos	Szél	KÖZÖNSÉGES	1	3	1	0	1	0	Szél elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Most ismerkedik a kaszt alapjaival.
+CL-0037	Szél Harcos – Haladó	Harcos	Szél	RITKA	3	6	2	0	2	0	Szél elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Már rutinosan használja a kaszt képességeit.
+CL-0038	Szél Harcos – Mester	Harcos	Szél	EPIKUS	5	9	3	0	3	0	Szél elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mesteri szinten uralja a kaszt erejét.
+CL-0039	Szél Harcos – Nagymester	Harcos	Szél	LEGENDÁS	8	12	4	0	4	0	Szél elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0040	Szél Harcos – Legendás	Harcos	Szél	MITIKUS	12	15	5	0	5	0	Szél elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0041	Föld Harcos – Kezdő	Harcos	Föld	KÖZÖNSÉGES	1	3	0	0	2	0	Föld elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Most ismerkedik a kaszt alapjaival.
+CL-0042	Föld Harcos – Haladó	Harcos	Föld	RITKA	3	6	0	0	4	0	Föld elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Már rutinosan használja a kaszt képességeit.
+CL-0043	Föld Harcos – Mester	Harcos	Föld	EPIKUS	5	9	0	0	6	0	Föld elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mesteri szinten uralja a kaszt erejét.
+CL-0044	Föld Harcos – Nagymester	Harcos	Föld	LEGENDÁS	8	12	0	0	8	0	Föld elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0045	Föld Harcos – Legendás	Harcos	Föld	MITIKUS	12	15	0	0	10	0	Föld elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0046	Kristály Harcos – Kezdő	Harcos	Kristály	KÖZÖNSÉGES	1	3	0	0	1	1	Kristály elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Most ismerkedik a kaszt alapjaival.
+CL-0047	Kristály Harcos – Haladó	Harcos	Kristály	RITKA	3	6	0	0	2	2	Kristály elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Már rutinosan használja a kaszt képességeit.
+CL-0048	Kristály Harcos – Mester	Harcos	Kristály	EPIKUS	5	9	0	0	3	3	Kristály elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mesteri szinten uralja a kaszt erejét.
+CL-0049	Kristály Harcos – Nagymester	Harcos	Kristály	LEGENDÁS	8	12	0	0	4	4	Kristály elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0050	Kristály Harcos – Legendás	Harcos	Kristály	MITIKUS	12	15	0	0	5	5	Kristály elemű harcos. Közelharcos, aki az erejére és kitartására támaszkodik. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0051	Tűz Kardmester – Kezdő	Kardmester	Tűz	KÖZÖNSÉGES	1	3	2	0	0	0	Tűz elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Most ismerkedik a kaszt alapjaival.
+CL-0052	Tűz Kardmester – Haladó	Kardmester	Tűz	RITKA	3	6	4	0	0	0	Tűz elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Már rutinosan használja a kaszt képességeit.
+CL-0053	Tűz Kardmester – Mester	Kardmester	Tűz	EPIKUS	5	9	6	0	0	0	Tűz elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mesteri szinten uralja a kaszt erejét.
+CL-0054	Tűz Kardmester – Nagymester	Kardmester	Tűz	LEGENDÁS	8	12	8	0	0	0	Tűz elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0055	Tűz Kardmester – Legendás	Kardmester	Tűz	MITIKUS	12	15	10	0	0	0	Tűz elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0056	Jég Kardmester – Kezdő	Kardmester	Jég	KÖZÖNSÉGES	1	2	2	0	1	0	Jég elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Most ismerkedik a kaszt alapjaival.
+CL-0057	Jég Kardmester – Haladó	Kardmester	Jég	RITKA	3	4	4	0	2	0	Jég elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Már rutinosan használja a kaszt képességeit.
+CL-0058	Jég Kardmester – Mester	Kardmester	Jég	EPIKUS	5	6	6	0	3	0	Jég elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mesteri szinten uralja a kaszt erejét.
+CL-0059	Jég Kardmester – Nagymester	Kardmester	Jég	LEGENDÁS	8	8	8	0	4	0	Jég elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0060	Jég Kardmester – Legendás	Kardmester	Jég	MITIKUS	12	10	10	0	5	0	Jég elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0061	Villám Kardmester – Kezdő	Kardmester	Villám	KÖZÖNSÉGES	1	2	3	0	0	0	Villám elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Most ismerkedik a kaszt alapjaival.
+CL-0062	Villám Kardmester – Haladó	Kardmester	Villám	RITKA	3	4	6	0	0	0	Villám elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Már rutinosan használja a kaszt képességeit.
+CL-0063	Villám Kardmester – Mester	Kardmester	Villám	EPIKUS	5	6	9	0	0	0	Villám elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mesteri szinten uralja a kaszt erejét.
+CL-0064	Villám Kardmester – Nagymester	Kardmester	Villám	LEGENDÁS	8	8	12	0	0	0	Villám elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0065	Villám Kardmester – Legendás	Kardmester	Villám	MITIKUS	12	10	15	0	0	0	Villám elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0066	Árnyék Kardmester – Kezdő	Kardmester	Árnyék	KÖZÖNSÉGES	1	2	2	1	0	0	Árnyék elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Most ismerkedik a kaszt alapjaival.
+CL-0067	Árnyék Kardmester – Haladó	Kardmester	Árnyék	RITKA	3	4	4	2	0	0	Árnyék elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Már rutinosan használja a kaszt képességeit.
+CL-0068	Árnyék Kardmester – Mester	Kardmester	Árnyék	EPIKUS	5	6	6	3	0	0	Árnyék elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mesteri szinten uralja a kaszt erejét.
+CL-0069	Árnyék Kardmester – Nagymester	Kardmester	Árnyék	LEGENDÁS	8	8	8	4	0	0	Árnyék elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0070	Árnyék Kardmester – Legendás	Kardmester	Árnyék	MITIKUS	12	10	10	5	0	0	Árnyék elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0071	Fény Kardmester – Kezdő	Kardmester	Fény	KÖZÖNSÉGES	1	2	2	0	0	1	Fény elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Most ismerkedik a kaszt alapjaival.
+CL-0072	Fény Kardmester – Haladó	Kardmester	Fény	RITKA	3	4	4	0	0	2	Fény elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Már rutinosan használja a kaszt képességeit.
+CL-0073	Fény Kardmester – Mester	Kardmester	Fény	EPIKUS	5	6	6	0	0	3	Fény elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mesteri szinten uralja a kaszt erejét.
+CL-0074	Fény Kardmester – Nagymester	Kardmester	Fény	LEGENDÁS	8	8	8	0	0	4	Fény elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0075	Fény Kardmester – Legendás	Kardmester	Fény	MITIKUS	12	10	10	0	0	5	Fény elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0076	Vér Kardmester – Kezdő	Kardmester	Vér	KÖZÖNSÉGES	1	3	2	0	0	0	Vér elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Most ismerkedik a kaszt alapjaival.
+CL-0077	Vér Kardmester – Haladó	Kardmester	Vér	RITKA	3	6	4	0	0	0	Vér elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Már rutinosan használja a kaszt képességeit.
+CL-0078	Vér Kardmester – Mester	Kardmester	Vér	EPIKUS	5	9	6	0	0	0	Vér elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mesteri szinten uralja a kaszt erejét.
+CL-0079	Vér Kardmester – Nagymester	Kardmester	Vér	LEGENDÁS	8	12	8	0	0	0	Vér elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0080	Vér Kardmester – Legendás	Kardmester	Vér	MITIKUS	12	15	10	0	0	0	Vér elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0081	Méreg Kardmester – Kezdő	Kardmester	Méreg	KÖZÖNSÉGES	1	2	2	1	0	0	Méreg elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Most ismerkedik a kaszt alapjaival.
+CL-0082	Méreg Kardmester – Haladó	Kardmester	Méreg	RITKA	3	4	4	2	0	0	Méreg elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Már rutinosan használja a kaszt képességeit.
+CL-0083	Méreg Kardmester – Mester	Kardmester	Méreg	EPIKUS	5	6	6	3	0	0	Méreg elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mesteri szinten uralja a kaszt erejét.
+CL-0084	Méreg Kardmester – Nagymester	Kardmester	Méreg	LEGENDÁS	8	8	8	4	0	0	Méreg elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0085	Méreg Kardmester – Legendás	Kardmester	Méreg	MITIKUS	12	10	10	5	0	0	Méreg elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0086	Szél Kardmester – Kezdő	Kardmester	Szél	KÖZÖNSÉGES	1	2	3	0	0	0	Szél elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Most ismerkedik a kaszt alapjaival.
+CL-0087	Szél Kardmester – Haladó	Kardmester	Szél	RITKA	3	4	6	0	0	0	Szél elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Már rutinosan használja a kaszt képességeit.
+CL-0088	Szél Kardmester – Mester	Kardmester	Szél	EPIKUS	5	6	9	0	0	0	Szél elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mesteri szinten uralja a kaszt erejét.
+CL-0089	Szél Kardmester – Nagymester	Kardmester	Szél	LEGENDÁS	8	8	12	0	0	0	Szél elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0090	Szél Kardmester – Legendás	Kardmester	Szél	MITIKUS	12	10	15	0	0	0	Szél elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0091	Föld Kardmester – Kezdő	Kardmester	Föld	KÖZÖNSÉGES	1	2	2	0	1	0	Föld elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Most ismerkedik a kaszt alapjaival.
+CL-0092	Föld Kardmester – Haladó	Kardmester	Föld	RITKA	3	4	4	0	2	0	Föld elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Már rutinosan használja a kaszt képességeit.
+CL-0093	Föld Kardmester – Mester	Kardmester	Föld	EPIKUS	5	6	6	0	3	0	Föld elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mesteri szinten uralja a kaszt erejét.
+CL-0094	Föld Kardmester – Nagymester	Kardmester	Föld	LEGENDÁS	8	8	8	0	4	0	Föld elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0095	Föld Kardmester – Legendás	Kardmester	Föld	MITIKUS	12	10	10	0	5	0	Föld elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0096	Kristály Kardmester – Kezdő	Kardmester	Kristály	KÖZÖNSÉGES	1	2	2	0	0	1	Kristály elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Most ismerkedik a kaszt alapjaival.
+CL-0097	Kristály Kardmester – Haladó	Kardmester	Kristály	RITKA	3	4	4	0	0	2	Kristály elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Már rutinosan használja a kaszt képességeit.
+CL-0098	Kristály Kardmester – Mester	Kardmester	Kristály	EPIKUS	5	6	6	0	0	3	Kristály elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mesteri szinten uralja a kaszt erejét.
+CL-0099	Kristály Kardmester – Nagymester	Kardmester	Kristály	LEGENDÁS	8	8	8	0	0	4	Kristály elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0100	Kristály Kardmester – Legendás	Kardmester	Kristály	MITIKUS	12	10	10	0	0	5	Kristály elemű kardmester. Kétkezes kardforgató, aki gyors és pontos csapásokra épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0101	Tűz Pajzsharcos – Kezdő	Pajzsharcos	Tűz	KÖZÖNSÉGES	1	2	0	0	3	0	Tűz elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Most ismerkedik a kaszt alapjaival.
+CL-0102	Tűz Pajzsharcos – Haladó	Pajzsharcos	Tűz	RITKA	3	4	0	0	6	0	Tűz elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Már rutinosan használja a kaszt képességeit.
+CL-0103	Tűz Pajzsharcos – Mester	Pajzsharcos	Tűz	EPIKUS	5	6	0	0	9	0	Tűz elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mesteri szinten uralja a kaszt erejét.
+CL-0104	Tűz Pajzsharcos – Nagymester	Pajzsharcos	Tűz	LEGENDÁS	8	8	0	0	12	0	Tűz elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0105	Tűz Pajzsharcos – Legendás	Pajzsharcos	Tűz	MITIKUS	12	10	0	0	15	0	Tűz elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0106	Jég Pajzsharcos – Kezdő	Pajzsharcos	Jég	KÖZÖNSÉGES	1	1	0	0	4	0	Jég elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Most ismerkedik a kaszt alapjaival.
+CL-0107	Jég Pajzsharcos – Haladó	Pajzsharcos	Jég	RITKA	3	2	0	0	8	0	Jég elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Már rutinosan használja a kaszt képességeit.
+CL-0108	Jég Pajzsharcos – Mester	Pajzsharcos	Jég	EPIKUS	5	3	0	0	12	0	Jég elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mesteri szinten uralja a kaszt erejét.
+CL-0109	Jég Pajzsharcos – Nagymester	Pajzsharcos	Jég	LEGENDÁS	8	4	0	0	16	0	Jég elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0110	Jég Pajzsharcos – Legendás	Pajzsharcos	Jég	MITIKUS	12	5	0	0	20	0	Jég elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0111	Villám Pajzsharcos – Kezdő	Pajzsharcos	Villám	KÖZÖNSÉGES	1	1	1	0	3	0	Villám elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Most ismerkedik a kaszt alapjaival.
+CL-0112	Villám Pajzsharcos – Haladó	Pajzsharcos	Villám	RITKA	3	2	2	0	6	0	Villám elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Már rutinosan használja a kaszt képességeit.
+CL-0113	Villám Pajzsharcos – Mester	Pajzsharcos	Villám	EPIKUS	5	3	3	0	9	0	Villám elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mesteri szinten uralja a kaszt erejét.
+CL-0114	Villám Pajzsharcos – Nagymester	Pajzsharcos	Villám	LEGENDÁS	8	4	4	0	12	0	Villám elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0115	Villám Pajzsharcos – Legendás	Pajzsharcos	Villám	MITIKUS	12	5	5	0	15	0	Villám elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0116	Árnyék Pajzsharcos – Kezdő	Pajzsharcos	Árnyék	KÖZÖNSÉGES	1	1	0	1	3	0	Árnyék elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Most ismerkedik a kaszt alapjaival.
+CL-0117	Árnyék Pajzsharcos – Haladó	Pajzsharcos	Árnyék	RITKA	3	2	0	2	6	0	Árnyék elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Már rutinosan használja a kaszt képességeit.
+CL-0118	Árnyék Pajzsharcos – Mester	Pajzsharcos	Árnyék	EPIKUS	5	3	0	3	9	0	Árnyék elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mesteri szinten uralja a kaszt erejét.
+CL-0119	Árnyék Pajzsharcos – Nagymester	Pajzsharcos	Árnyék	LEGENDÁS	8	4	0	4	12	0	Árnyék elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0120	Árnyék Pajzsharcos – Legendás	Pajzsharcos	Árnyék	MITIKUS	12	5	0	5	15	0	Árnyék elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0121	Fény Pajzsharcos – Kezdő	Pajzsharcos	Fény	KÖZÖNSÉGES	1	1	0	0	3	1	Fény elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Most ismerkedik a kaszt alapjaival.
+CL-0122	Fény Pajzsharcos – Haladó	Pajzsharcos	Fény	RITKA	3	2	0	0	6	2	Fény elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Már rutinosan használja a kaszt képességeit.
+CL-0123	Fény Pajzsharcos – Mester	Pajzsharcos	Fény	EPIKUS	5	3	0	0	9	3	Fény elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mesteri szinten uralja a kaszt erejét.
+CL-0124	Fény Pajzsharcos – Nagymester	Pajzsharcos	Fény	LEGENDÁS	8	4	0	0	12	4	Fény elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0125	Fény Pajzsharcos – Legendás	Pajzsharcos	Fény	MITIKUS	12	5	0	0	15	5	Fény elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0126	Vér Pajzsharcos – Kezdő	Pajzsharcos	Vér	KÖZÖNSÉGES	1	2	0	0	3	0	Vér elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Most ismerkedik a kaszt alapjaival.
+CL-0127	Vér Pajzsharcos – Haladó	Pajzsharcos	Vér	RITKA	3	4	0	0	6	0	Vér elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Már rutinosan használja a kaszt képességeit.
+CL-0128	Vér Pajzsharcos – Mester	Pajzsharcos	Vér	EPIKUS	5	6	0	0	9	0	Vér elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mesteri szinten uralja a kaszt erejét.
+CL-0129	Vér Pajzsharcos – Nagymester	Pajzsharcos	Vér	LEGENDÁS	8	8	0	0	12	0	Vér elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0130	Vér Pajzsharcos – Legendás	Pajzsharcos	Vér	MITIKUS	12	10	0	0	15	0	Vér elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0131	Méreg Pajzsharcos – Kezdő	Pajzsharcos	Méreg	KÖZÖNSÉGES	1	1	0	1	3	0	Méreg elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Most ismerkedik a kaszt alapjaival.
+CL-0132	Méreg Pajzsharcos – Haladó	Pajzsharcos	Méreg	RITKA	3	2	0	2	6	0	Méreg elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Már rutinosan használja a kaszt képességeit.
+CL-0133	Méreg Pajzsharcos – Mester	Pajzsharcos	Méreg	EPIKUS	5	3	0	3	9	0	Méreg elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mesteri szinten uralja a kaszt erejét.
+CL-0134	Méreg Pajzsharcos – Nagymester	Pajzsharcos	Méreg	LEGENDÁS	8	4	0	4	12	0	Méreg elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0135	Méreg Pajzsharcos – Legendás	Pajzsharcos	Méreg	MITIKUS	12	5	0	5	15	0	Méreg elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0136	Szél Pajzsharcos – Kezdő	Pajzsharcos	Szél	KÖZÖNSÉGES	1	1	1	0	3	0	Szél elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Most ismerkedik a kaszt alapjaival.
+CL-0137	Szél Pajzsharcos – Haladó	Pajzsharcos	Szél	RITKA	3	2	2	0	6	0	Szél elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Már rutinosan használja a kaszt képességeit.
+CL-0138	Szél Pajzsharcos – Mester	Pajzsharcos	Szél	EPIKUS	5	3	3	0	9	0	Szél elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mesteri szinten uralja a kaszt erejét.
+CL-0139	Szél Pajzsharcos – Nagymester	Pajzsharcos	Szél	LEGENDÁS	8	4	4	0	12	0	Szél elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0140	Szél Pajzsharcos – Legendás	Pajzsharcos	Szél	MITIKUS	12	5	5	0	15	0	Szél elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0141	Föld Pajzsharcos – Kezdő	Pajzsharcos	Föld	KÖZÖNSÉGES	1	1	0	0	4	0	Föld elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Most ismerkedik a kaszt alapjaival.
+CL-0142	Föld Pajzsharcos – Haladó	Pajzsharcos	Föld	RITKA	3	2	0	0	8	0	Föld elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Már rutinosan használja a kaszt képességeit.
+CL-0143	Föld Pajzsharcos – Mester	Pajzsharcos	Föld	EPIKUS	5	3	0	0	12	0	Föld elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mesteri szinten uralja a kaszt erejét.
+CL-0144	Föld Pajzsharcos – Nagymester	Pajzsharcos	Föld	LEGENDÁS	8	4	0	0	16	0	Föld elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0145	Föld Pajzsharcos – Legendás	Pajzsharcos	Föld	MITIKUS	12	5	0	0	20	0	Föld elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0146	Kristály Pajzsharcos – Kezdő	Pajzsharcos	Kristály	KÖZÖNSÉGES	1	1	0	0	3	1	Kristály elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Most ismerkedik a kaszt alapjaival.
+CL-0147	Kristály Pajzsharcos – Haladó	Pajzsharcos	Kristály	RITKA	3	2	0	0	6	2	Kristály elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Már rutinosan használja a kaszt képességeit.
+CL-0148	Kristály Pajzsharcos – Mester	Pajzsharcos	Kristály	EPIKUS	5	3	0	0	9	3	Kristály elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mesteri szinten uralja a kaszt erejét.
+CL-0149	Kristály Pajzsharcos – Nagymester	Pajzsharcos	Kristály	LEGENDÁS	8	4	0	0	12	4	Kristály elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0150	Kristály Pajzsharcos – Legendás	Pajzsharcos	Kristály	MITIKUS	12	5	0	0	15	5	Kristály elemű pajzsharcos. Páncélos védelmező, aki pajzsával védi a csapatot. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0151	Tűz Berserker – Kezdő	Berserker	Tűz	KÖZÖNSÉGES	1	5	0	0	0	0	Tűz elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Most ismerkedik a kaszt alapjaival.
+CL-0152	Tűz Berserker – Haladó	Berserker	Tűz	RITKA	3	10	0	0	0	0	Tűz elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Már rutinosan használja a kaszt képességeit.
+CL-0153	Tűz Berserker – Mester	Berserker	Tűz	EPIKUS	5	15	0	0	0	0	Tűz elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mesteri szinten uralja a kaszt erejét.
+CL-0154	Tűz Berserker – Nagymester	Berserker	Tűz	LEGENDÁS	8	20	0	0	0	0	Tűz elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0155	Tűz Berserker – Legendás	Berserker	Tűz	MITIKUS	12	25	0	0	0	0	Tűz elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0156	Jég Berserker – Kezdő	Berserker	Jég	KÖZÖNSÉGES	1	4	0	0	1	0	Jég elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Most ismerkedik a kaszt alapjaival.
+CL-0157	Jég Berserker – Haladó	Berserker	Jég	RITKA	3	8	0	0	2	0	Jég elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Már rutinosan használja a kaszt képességeit.
+CL-0158	Jég Berserker – Mester	Berserker	Jég	EPIKUS	5	12	0	0	3	0	Jég elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mesteri szinten uralja a kaszt erejét.
+CL-0159	Jég Berserker – Nagymester	Berserker	Jég	LEGENDÁS	8	16	0	0	4	0	Jég elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0160	Jég Berserker – Legendás	Berserker	Jég	MITIKUS	12	20	0	0	5	0	Jég elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0161	Villám Berserker – Kezdő	Berserker	Villám	KÖZÖNSÉGES	1	4	1	0	0	0	Villám elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Most ismerkedik a kaszt alapjaival.
+CL-0162	Villám Berserker – Haladó	Berserker	Villám	RITKA	3	8	2	0	0	0	Villám elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Már rutinosan használja a kaszt képességeit.
+CL-0163	Villám Berserker – Mester	Berserker	Villám	EPIKUS	5	12	3	0	0	0	Villám elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mesteri szinten uralja a kaszt erejét.
+CL-0164	Villám Berserker – Nagymester	Berserker	Villám	LEGENDÁS	8	16	4	0	0	0	Villám elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0165	Villám Berserker – Legendás	Berserker	Villám	MITIKUS	12	20	5	0	0	0	Villám elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0166	Árnyék Berserker – Kezdő	Berserker	Árnyék	KÖZÖNSÉGES	1	4	0	1	0	0	Árnyék elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Most ismerkedik a kaszt alapjaival.
+CL-0167	Árnyék Berserker – Haladó	Berserker	Árnyék	RITKA	3	8	0	2	0	0	Árnyék elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Már rutinosan használja a kaszt képességeit.
+CL-0168	Árnyék Berserker – Mester	Berserker	Árnyék	EPIKUS	5	12	0	3	0	0	Árnyék elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mesteri szinten uralja a kaszt erejét.
+CL-0169	Árnyék Berserker – Nagymester	Berserker	Árnyék	LEGENDÁS	8	16	0	4	0	0	Árnyék elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0170	Árnyék Berserker – Legendás	Berserker	Árnyék	MITIKUS	12	20	0	5	0	0	Árnyék elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0171	Fény Berserker – Kezdő	Berserker	Fény	KÖZÖNSÉGES	1	4	0	0	0	1	Fény elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Most ismerkedik a kaszt alapjaival.
+CL-0172	Fény Berserker – Haladó	Berserker	Fény	RITKA	3	8	0	0	0	2	Fény elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Már rutinosan használja a kaszt képességeit.
+CL-0173	Fény Berserker – Mester	Berserker	Fény	EPIKUS	5	12	0	0	0	3	Fény elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mesteri szinten uralja a kaszt erejét.
+CL-0174	Fény Berserker – Nagymester	Berserker	Fény	LEGENDÁS	8	16	0	0	0	4	Fény elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0175	Fény Berserker – Legendás	Berserker	Fény	MITIKUS	12	20	0	0	0	5	Fény elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0176	Vér Berserker – Kezdő	Berserker	Vér	KÖZÖNSÉGES	1	5	0	0	0	0	Vér elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Most ismerkedik a kaszt alapjaival.
+CL-0177	Vér Berserker – Haladó	Berserker	Vér	RITKA	3	10	0	0	0	0	Vér elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Már rutinosan használja a kaszt képességeit.
+CL-0178	Vér Berserker – Mester	Berserker	Vér	EPIKUS	5	15	0	0	0	0	Vér elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mesteri szinten uralja a kaszt erejét.
+CL-0179	Vér Berserker – Nagymester	Berserker	Vér	LEGENDÁS	8	20	0	0	0	0	Vér elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0180	Vér Berserker – Legendás	Berserker	Vér	MITIKUS	12	25	0	0	0	0	Vér elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0181	Méreg Berserker – Kezdő	Berserker	Méreg	KÖZÖNSÉGES	1	4	0	1	0	0	Méreg elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Most ismerkedik a kaszt alapjaival.
+CL-0182	Méreg Berserker – Haladó	Berserker	Méreg	RITKA	3	8	0	2	0	0	Méreg elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Már rutinosan használja a kaszt képességeit.
+CL-0183	Méreg Berserker – Mester	Berserker	Méreg	EPIKUS	5	12	0	3	0	0	Méreg elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mesteri szinten uralja a kaszt erejét.
+CL-0184	Méreg Berserker – Nagymester	Berserker	Méreg	LEGENDÁS	8	16	0	4	0	0	Méreg elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0185	Méreg Berserker – Legendás	Berserker	Méreg	MITIKUS	12	20	0	5	0	0	Méreg elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0186	Szél Berserker – Kezdő	Berserker	Szél	KÖZÖNSÉGES	1	4	1	0	0	0	Szél elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Most ismerkedik a kaszt alapjaival.
+CL-0187	Szél Berserker – Haladó	Berserker	Szél	RITKA	3	8	2	0	0	0	Szél elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Már rutinosan használja a kaszt képességeit.
+CL-0188	Szél Berserker – Mester	Berserker	Szél	EPIKUS	5	12	3	0	0	0	Szél elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mesteri szinten uralja a kaszt erejét.
+CL-0189	Szél Berserker – Nagymester	Berserker	Szél	LEGENDÁS	8	16	4	0	0	0	Szél elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0190	Szél Berserker – Legendás	Berserker	Szél	MITIKUS	12	20	5	0	0	0	Szél elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0191	Föld Berserker – Kezdő	Berserker	Föld	KÖZÖNSÉGES	1	4	0	0	1	0	Föld elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Most ismerkedik a kaszt alapjaival.
+CL-0192	Föld Berserker – Haladó	Berserker	Föld	RITKA	3	8	0	0	2	0	Föld elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Már rutinosan használja a kaszt képességeit.
+CL-0193	Föld Berserker – Mester	Berserker	Föld	EPIKUS	5	12	0	0	3	0	Föld elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mesteri szinten uralja a kaszt erejét.
+CL-0194	Föld Berserker – Nagymester	Berserker	Föld	LEGENDÁS	8	16	0	0	4	0	Föld elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0195	Föld Berserker – Legendás	Berserker	Föld	MITIKUS	12	20	0	0	5	0	Föld elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0196	Kristály Berserker – Kezdő	Berserker	Kristály	KÖZÖNSÉGES	1	4	0	0	0	1	Kristály elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Most ismerkedik a kaszt alapjaival.
+CL-0197	Kristály Berserker – Haladó	Berserker	Kristály	RITKA	3	8	0	0	0	2	Kristály elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Már rutinosan használja a kaszt képességeit.
+CL-0198	Kristály Berserker – Mester	Berserker	Kristály	EPIKUS	5	12	0	0	0	3	Kristály elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mesteri szinten uralja a kaszt erejét.
+CL-0199	Kristály Berserker – Nagymester	Berserker	Kristály	LEGENDÁS	8	16	0	0	0	4	Kristály elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0200	Kristály Berserker – Legendás	Berserker	Kristály	MITIKUS	12	20	0	0	0	5	Kristály elemű berserker. Mámorban harcoló harcos, aki mindent a nyers erőre tesz fel. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0201	Tűz Lovag – Kezdő	Lovag	Tűz	KÖZÖNSÉGES	1	3	0	0	2	0	Tűz elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Most ismerkedik a kaszt alapjaival.
+CL-0202	Tűz Lovag – Haladó	Lovag	Tűz	RITKA	3	6	0	0	4	0	Tűz elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Már rutinosan használja a kaszt képességeit.
+CL-0203	Tűz Lovag – Mester	Lovag	Tűz	EPIKUS	5	9	0	0	6	0	Tűz elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mesteri szinten uralja a kaszt erejét.
+CL-0204	Tűz Lovag – Nagymester	Lovag	Tűz	LEGENDÁS	8	12	0	0	8	0	Tűz elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0205	Tűz Lovag – Legendás	Lovag	Tűz	MITIKUS	12	15	0	0	10	0	Tűz elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0206	Jég Lovag – Kezdő	Lovag	Jég	KÖZÖNSÉGES	1	2	0	0	3	0	Jég elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Most ismerkedik a kaszt alapjaival.
+CL-0207	Jég Lovag – Haladó	Lovag	Jég	RITKA	3	4	0	0	6	0	Jég elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Már rutinosan használja a kaszt képességeit.
+CL-0208	Jég Lovag – Mester	Lovag	Jég	EPIKUS	5	6	0	0	9	0	Jég elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mesteri szinten uralja a kaszt erejét.
+CL-0209	Jég Lovag – Nagymester	Lovag	Jég	LEGENDÁS	8	8	0	0	12	0	Jég elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0210	Jég Lovag – Legendás	Lovag	Jég	MITIKUS	12	10	0	0	15	0	Jég elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0211	Villám Lovag – Kezdő	Lovag	Villám	KÖZÖNSÉGES	1	2	1	0	2	0	Villám elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Most ismerkedik a kaszt alapjaival.
+CL-0212	Villám Lovag – Haladó	Lovag	Villám	RITKA	3	4	2	0	4	0	Villám elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Már rutinosan használja a kaszt képességeit.
+CL-0213	Villám Lovag – Mester	Lovag	Villám	EPIKUS	5	6	3	0	6	0	Villám elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mesteri szinten uralja a kaszt erejét.
+CL-0214	Villám Lovag – Nagymester	Lovag	Villám	LEGENDÁS	8	8	4	0	8	0	Villám elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0215	Villám Lovag – Legendás	Lovag	Villám	MITIKUS	12	10	5	0	10	0	Villám elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0216	Árnyék Lovag – Kezdő	Lovag	Árnyék	KÖZÖNSÉGES	1	2	0	1	2	0	Árnyék elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Most ismerkedik a kaszt alapjaival.
+CL-0217	Árnyék Lovag – Haladó	Lovag	Árnyék	RITKA	3	4	0	2	4	0	Árnyék elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Már rutinosan használja a kaszt képességeit.
+CL-0218	Árnyék Lovag – Mester	Lovag	Árnyék	EPIKUS	5	6	0	3	6	0	Árnyék elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mesteri szinten uralja a kaszt erejét.
+CL-0219	Árnyék Lovag – Nagymester	Lovag	Árnyék	LEGENDÁS	8	8	0	4	8	0	Árnyék elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0220	Árnyék Lovag – Legendás	Lovag	Árnyék	MITIKUS	12	10	0	5	10	0	Árnyék elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0221	Fény Lovag – Kezdő	Lovag	Fény	KÖZÖNSÉGES	1	2	0	0	2	1	Fény elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Most ismerkedik a kaszt alapjaival.
+CL-0222	Fény Lovag – Haladó	Lovag	Fény	RITKA	3	4	0	0	4	2	Fény elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Már rutinosan használja a kaszt képességeit.
+CL-0223	Fény Lovag – Mester	Lovag	Fény	EPIKUS	5	6	0	0	6	3	Fény elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mesteri szinten uralja a kaszt erejét.
+CL-0224	Fény Lovag – Nagymester	Lovag	Fény	LEGENDÁS	8	8	0	0	8	4	Fény elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0225	Fény Lovag – Legendás	Lovag	Fény	MITIKUS	12	10	0	0	10	5	Fény elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0226	Vér Lovag – Kezdő	Lovag	Vér	KÖZÖNSÉGES	1	3	0	0	2	0	Vér elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Most ismerkedik a kaszt alapjaival.
+CL-0227	Vér Lovag – Haladó	Lovag	Vér	RITKA	3	6	0	0	4	0	Vér elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Már rutinosan használja a kaszt képességeit.
+CL-0228	Vér Lovag – Mester	Lovag	Vér	EPIKUS	5	9	0	0	6	0	Vér elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mesteri szinten uralja a kaszt erejét.
+CL-0229	Vér Lovag – Nagymester	Lovag	Vér	LEGENDÁS	8	12	0	0	8	0	Vér elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0230	Vér Lovag – Legendás	Lovag	Vér	MITIKUS	12	15	0	0	10	0	Vér elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0231	Méreg Lovag – Kezdő	Lovag	Méreg	KÖZÖNSÉGES	1	2	0	1	2	0	Méreg elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Most ismerkedik a kaszt alapjaival.
+CL-0232	Méreg Lovag – Haladó	Lovag	Méreg	RITKA	3	4	0	2	4	0	Méreg elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Már rutinosan használja a kaszt képességeit.
+CL-0233	Méreg Lovag – Mester	Lovag	Méreg	EPIKUS	5	6	0	3	6	0	Méreg elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mesteri szinten uralja a kaszt erejét.
+CL-0234	Méreg Lovag – Nagymester	Lovag	Méreg	LEGENDÁS	8	8	0	4	8	0	Méreg elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0235	Méreg Lovag – Legendás	Lovag	Méreg	MITIKUS	12	10	0	5	10	0	Méreg elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0236	Szél Lovag – Kezdő	Lovag	Szél	KÖZÖNSÉGES	1	2	1	0	2	0	Szél elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Most ismerkedik a kaszt alapjaival.
+CL-0237	Szél Lovag – Haladó	Lovag	Szél	RITKA	3	4	2	0	4	0	Szél elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Már rutinosan használja a kaszt képességeit.
+CL-0238	Szél Lovag – Mester	Lovag	Szél	EPIKUS	5	6	3	0	6	0	Szél elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mesteri szinten uralja a kaszt erejét.
+CL-0239	Szél Lovag – Nagymester	Lovag	Szél	LEGENDÁS	8	8	4	0	8	0	Szél elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0240	Szél Lovag – Legendás	Lovag	Szél	MITIKUS	12	10	5	0	10	0	Szél elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0241	Föld Lovag – Kezdő	Lovag	Föld	KÖZÖNSÉGES	1	2	0	0	3	0	Föld elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Most ismerkedik a kaszt alapjaival.
+CL-0242	Föld Lovag – Haladó	Lovag	Föld	RITKA	3	4	0	0	6	0	Föld elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Már rutinosan használja a kaszt képességeit.
+CL-0243	Föld Lovag – Mester	Lovag	Föld	EPIKUS	5	6	0	0	9	0	Föld elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mesteri szinten uralja a kaszt erejét.
+CL-0244	Föld Lovag – Nagymester	Lovag	Föld	LEGENDÁS	8	8	0	0	12	0	Föld elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0245	Föld Lovag – Legendás	Lovag	Föld	MITIKUS	12	10	0	0	15	0	Föld elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0246	Kristály Lovag – Kezdő	Lovag	Kristály	KÖZÖNSÉGES	1	2	0	0	2	1	Kristály elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Most ismerkedik a kaszt alapjaival.
+CL-0247	Kristály Lovag – Haladó	Lovag	Kristály	RITKA	3	4	0	0	4	2	Kristály elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Már rutinosan használja a kaszt képességeit.
+CL-0248	Kristály Lovag – Mester	Lovag	Kristály	EPIKUS	5	6	0	0	6	3	Kristály elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mesteri szinten uralja a kaszt erejét.
+CL-0249	Kristály Lovag – Nagymester	Lovag	Kristály	LEGENDÁS	8	8	0	0	8	4	Kristály elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0250	Kristály Lovag – Legendás	Lovag	Kristály	MITIKUS	12	10	0	0	10	5	Kristály elemű lovag. Becsületszabály szerint harcoló páncélos bajnok. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0251	Tűz Sötét Lovag – Kezdő	Sötét Lovag	Tűz	KÖZÖNSÉGES	1	4	0	0	1	1	Tűz elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Most ismerkedik a kaszt alapjaival.
+CL-0252	Tűz Sötét Lovag – Haladó	Sötét Lovag	Tűz	RITKA	3	8	0	0	2	2	Tűz elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Már rutinosan használja a kaszt képességeit.
+CL-0253	Tűz Sötét Lovag – Mester	Sötét Lovag	Tűz	EPIKUS	5	12	0	0	3	3	Tűz elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mesteri szinten uralja a kaszt erejét.
+CL-0254	Tűz Sötét Lovag – Nagymester	Sötét Lovag	Tűz	LEGENDÁS	8	16	0	0	4	4	Tűz elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0255	Tűz Sötét Lovag – Legendás	Sötét Lovag	Tűz	MITIKUS	12	20	0	0	5	5	Tűz elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0256	Jég Sötét Lovag – Kezdő	Sötét Lovag	Jég	KÖZÖNSÉGES	1	3	0	0	2	1	Jég elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Most ismerkedik a kaszt alapjaival.
+CL-0257	Jég Sötét Lovag – Haladó	Sötét Lovag	Jég	RITKA	3	6	0	0	4	2	Jég elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Már rutinosan használja a kaszt képességeit.
+CL-0258	Jég Sötét Lovag – Mester	Sötét Lovag	Jég	EPIKUS	5	9	0	0	6	3	Jég elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mesteri szinten uralja a kaszt erejét.
+CL-0259	Jég Sötét Lovag – Nagymester	Sötét Lovag	Jég	LEGENDÁS	8	12	0	0	8	4	Jég elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0260	Jég Sötét Lovag – Legendás	Sötét Lovag	Jég	MITIKUS	12	15	0	0	10	5	Jég elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0261	Villám Sötét Lovag – Kezdő	Sötét Lovag	Villám	KÖZÖNSÉGES	1	3	1	0	1	1	Villám elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Most ismerkedik a kaszt alapjaival.
+CL-0262	Villám Sötét Lovag – Haladó	Sötét Lovag	Villám	RITKA	3	6	2	0	2	2	Villám elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Már rutinosan használja a kaszt képességeit.
+CL-0263	Villám Sötét Lovag – Mester	Sötét Lovag	Villám	EPIKUS	5	9	3	0	3	3	Villám elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mesteri szinten uralja a kaszt erejét.
+CL-0264	Villám Sötét Lovag – Nagymester	Sötét Lovag	Villám	LEGENDÁS	8	12	4	0	4	4	Villám elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0265	Villám Sötét Lovag – Legendás	Sötét Lovag	Villám	MITIKUS	12	15	5	0	5	5	Villám elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0266	Árnyék Sötét Lovag – Kezdő	Sötét Lovag	Árnyék	KÖZÖNSÉGES	1	3	0	1	1	1	Árnyék elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Most ismerkedik a kaszt alapjaival.
+CL-0267	Árnyék Sötét Lovag – Haladó	Sötét Lovag	Árnyék	RITKA	3	6	0	2	2	2	Árnyék elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Már rutinosan használja a kaszt képességeit.
+CL-0268	Árnyék Sötét Lovag – Mester	Sötét Lovag	Árnyék	EPIKUS	5	9	0	3	3	3	Árnyék elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mesteri szinten uralja a kaszt erejét.
+CL-0269	Árnyék Sötét Lovag – Nagymester	Sötét Lovag	Árnyék	LEGENDÁS	8	12	0	4	4	4	Árnyék elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0270	Árnyék Sötét Lovag – Legendás	Sötét Lovag	Árnyék	MITIKUS	12	15	0	5	5	5	Árnyék elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0271	Fény Sötét Lovag – Kezdő	Sötét Lovag	Fény	KÖZÖNSÉGES	1	3	0	0	1	2	Fény elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Most ismerkedik a kaszt alapjaival.
+CL-0272	Fény Sötét Lovag – Haladó	Sötét Lovag	Fény	RITKA	3	6	0	0	2	4	Fény elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Már rutinosan használja a kaszt képességeit.
+CL-0273	Fény Sötét Lovag – Mester	Sötét Lovag	Fény	EPIKUS	5	9	0	0	3	6	Fény elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mesteri szinten uralja a kaszt erejét.
+CL-0274	Fény Sötét Lovag – Nagymester	Sötét Lovag	Fény	LEGENDÁS	8	12	0	0	4	8	Fény elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0275	Fény Sötét Lovag – Legendás	Sötét Lovag	Fény	MITIKUS	12	15	0	0	5	10	Fény elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0276	Vér Sötét Lovag – Kezdő	Sötét Lovag	Vér	KÖZÖNSÉGES	1	4	0	0	1	1	Vér elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Most ismerkedik a kaszt alapjaival.
+CL-0277	Vér Sötét Lovag – Haladó	Sötét Lovag	Vér	RITKA	3	8	0	0	2	2	Vér elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Már rutinosan használja a kaszt képességeit.
+CL-0278	Vér Sötét Lovag – Mester	Sötét Lovag	Vér	EPIKUS	5	12	0	0	3	3	Vér elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mesteri szinten uralja a kaszt erejét.
+CL-0279	Vér Sötét Lovag – Nagymester	Sötét Lovag	Vér	LEGENDÁS	8	16	0	0	4	4	Vér elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0280	Vér Sötét Lovag – Legendás	Sötét Lovag	Vér	MITIKUS	12	20	0	0	5	5	Vér elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0281	Méreg Sötét Lovag – Kezdő	Sötét Lovag	Méreg	KÖZÖNSÉGES	1	3	0	1	1	1	Méreg elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Most ismerkedik a kaszt alapjaival.
+CL-0282	Méreg Sötét Lovag – Haladó	Sötét Lovag	Méreg	RITKA	3	6	0	2	2	2	Méreg elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Már rutinosan használja a kaszt képességeit.
+CL-0283	Méreg Sötét Lovag – Mester	Sötét Lovag	Méreg	EPIKUS	5	9	0	3	3	3	Méreg elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mesteri szinten uralja a kaszt erejét.
+CL-0284	Méreg Sötét Lovag – Nagymester	Sötét Lovag	Méreg	LEGENDÁS	8	12	0	4	4	4	Méreg elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0285	Méreg Sötét Lovag – Legendás	Sötét Lovag	Méreg	MITIKUS	12	15	0	5	5	5	Méreg elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0286	Szél Sötét Lovag – Kezdő	Sötét Lovag	Szél	KÖZÖNSÉGES	1	3	1	0	1	1	Szél elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Most ismerkedik a kaszt alapjaival.
+CL-0287	Szél Sötét Lovag – Haladó	Sötét Lovag	Szél	RITKA	3	6	2	0	2	2	Szél elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Már rutinosan használja a kaszt képességeit.
+CL-0288	Szél Sötét Lovag – Mester	Sötét Lovag	Szél	EPIKUS	5	9	3	0	3	3	Szél elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mesteri szinten uralja a kaszt erejét.
+CL-0289	Szél Sötét Lovag – Nagymester	Sötét Lovag	Szél	LEGENDÁS	8	12	4	0	4	4	Szél elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0290	Szél Sötét Lovag – Legendás	Sötét Lovag	Szél	MITIKUS	12	15	5	0	5	5	Szél elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0291	Föld Sötét Lovag – Kezdő	Sötét Lovag	Föld	KÖZÖNSÉGES	1	3	0	0	2	1	Föld elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Most ismerkedik a kaszt alapjaival.
+CL-0292	Föld Sötét Lovag – Haladó	Sötét Lovag	Föld	RITKA	3	6	0	0	4	2	Föld elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Már rutinosan használja a kaszt képességeit.
+CL-0293	Föld Sötét Lovag – Mester	Sötét Lovag	Föld	EPIKUS	5	9	0	0	6	3	Föld elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mesteri szinten uralja a kaszt erejét.
+CL-0294	Föld Sötét Lovag – Nagymester	Sötét Lovag	Föld	LEGENDÁS	8	12	0	0	8	4	Föld elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0295	Föld Sötét Lovag – Legendás	Sötét Lovag	Föld	MITIKUS	12	15	0	0	10	5	Föld elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0296	Kristály Sötét Lovag – Kezdő	Sötét Lovag	Kristály	KÖZÖNSÉGES	1	3	0	0	1	2	Kristály elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Most ismerkedik a kaszt alapjaival.
+CL-0297	Kristály Sötét Lovag – Haladó	Sötét Lovag	Kristály	RITKA	3	6	0	0	2	4	Kristály elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Már rutinosan használja a kaszt képességeit.
+CL-0298	Kristály Sötét Lovag – Mester	Sötét Lovag	Kristály	EPIKUS	5	9	0	0	3	6	Kristály elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mesteri szinten uralja a kaszt erejét.
+CL-0299	Kristály Sötét Lovag – Nagymester	Sötét Lovag	Kristály	LEGENDÁS	8	12	0	0	4	8	Kristály elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0300	Kristály Sötét Lovag – Legendás	Sötét Lovag	Kristály	MITIKUS	12	15	0	0	5	10	Kristály elemű sötét lovag. Sötét erővel átitatott kard, amely a védelemből is támad. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0301	Tűz Tolvaj – Kezdő	Tolvaj	Tűz	KÖZÖNSÉGES	1	1	4	0	0	0	Tűz elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Most ismerkedik a kaszt alapjaival.
+CL-0302	Tűz Tolvaj – Haladó	Tolvaj	Tűz	RITKA	3	2	8	0	0	0	Tűz elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Már rutinosan használja a kaszt képességeit.
+CL-0303	Tűz Tolvaj – Mester	Tolvaj	Tűz	EPIKUS	5	3	12	0	0	0	Tűz elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mesteri szinten uralja a kaszt erejét.
+CL-0304	Tűz Tolvaj – Nagymester	Tolvaj	Tűz	LEGENDÁS	8	4	16	0	0	0	Tűz elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0305	Tűz Tolvaj – Legendás	Tolvaj	Tűz	MITIKUS	12	5	20	0	0	0	Tűz elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0306	Jég Tolvaj – Kezdő	Tolvaj	Jég	KÖZÖNSÉGES	1	0	4	0	1	0	Jég elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Most ismerkedik a kaszt alapjaival.
+CL-0307	Jég Tolvaj – Haladó	Tolvaj	Jég	RITKA	3	0	8	0	2	0	Jég elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Már rutinosan használja a kaszt képességeit.
+CL-0308	Jég Tolvaj – Mester	Tolvaj	Jég	EPIKUS	5	0	12	0	3	0	Jég elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mesteri szinten uralja a kaszt erejét.
+CL-0309	Jég Tolvaj – Nagymester	Tolvaj	Jég	LEGENDÁS	8	0	16	0	4	0	Jég elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0310	Jég Tolvaj – Legendás	Tolvaj	Jég	MITIKUS	12	0	20	0	5	0	Jég elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0311	Villám Tolvaj – Kezdő	Tolvaj	Villám	KÖZÖNSÉGES	1	0	5	0	0	0	Villám elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Most ismerkedik a kaszt alapjaival.
+CL-0312	Villám Tolvaj – Haladó	Tolvaj	Villám	RITKA	3	0	10	0	0	0	Villám elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Már rutinosan használja a kaszt képességeit.
+CL-0313	Villám Tolvaj – Mester	Tolvaj	Villám	EPIKUS	5	0	15	0	0	0	Villám elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mesteri szinten uralja a kaszt erejét.
+CL-0314	Villám Tolvaj – Nagymester	Tolvaj	Villám	LEGENDÁS	8	0	20	0	0	0	Villám elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0315	Villám Tolvaj – Legendás	Tolvaj	Villám	MITIKUS	12	0	25	0	0	0	Villám elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0316	Árnyék Tolvaj – Kezdő	Tolvaj	Árnyék	KÖZÖNSÉGES	1	0	4	1	0	0	Árnyék elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Most ismerkedik a kaszt alapjaival.
+CL-0317	Árnyék Tolvaj – Haladó	Tolvaj	Árnyék	RITKA	3	0	8	2	0	0	Árnyék elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Már rutinosan használja a kaszt képességeit.
+CL-0318	Árnyék Tolvaj – Mester	Tolvaj	Árnyék	EPIKUS	5	0	12	3	0	0	Árnyék elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mesteri szinten uralja a kaszt erejét.
+CL-0319	Árnyék Tolvaj – Nagymester	Tolvaj	Árnyék	LEGENDÁS	8	0	16	4	0	0	Árnyék elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0320	Árnyék Tolvaj – Legendás	Tolvaj	Árnyék	MITIKUS	12	0	20	5	0	0	Árnyék elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0321	Fény Tolvaj – Kezdő	Tolvaj	Fény	KÖZÖNSÉGES	1	0	4	0	0	1	Fény elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Most ismerkedik a kaszt alapjaival.
+CL-0322	Fény Tolvaj – Haladó	Tolvaj	Fény	RITKA	3	0	8	0	0	2	Fény elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Már rutinosan használja a kaszt képességeit.
+CL-0323	Fény Tolvaj – Mester	Tolvaj	Fény	EPIKUS	5	0	12	0	0	3	Fény elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mesteri szinten uralja a kaszt erejét.
+CL-0324	Fény Tolvaj – Nagymester	Tolvaj	Fény	LEGENDÁS	8	0	16	0	0	4	Fény elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0325	Fény Tolvaj – Legendás	Tolvaj	Fény	MITIKUS	12	0	20	0	0	5	Fény elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0326	Vér Tolvaj – Kezdő	Tolvaj	Vér	KÖZÖNSÉGES	1	1	4	0	0	0	Vér elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Most ismerkedik a kaszt alapjaival.
+CL-0327	Vér Tolvaj – Haladó	Tolvaj	Vér	RITKA	3	2	8	0	0	0	Vér elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Már rutinosan használja a kaszt képességeit.
+CL-0328	Vér Tolvaj – Mester	Tolvaj	Vér	EPIKUS	5	3	12	0	0	0	Vér elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mesteri szinten uralja a kaszt erejét.
+CL-0329	Vér Tolvaj – Nagymester	Tolvaj	Vér	LEGENDÁS	8	4	16	0	0	0	Vér elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0330	Vér Tolvaj – Legendás	Tolvaj	Vér	MITIKUS	12	5	20	0	0	0	Vér elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0331	Méreg Tolvaj – Kezdő	Tolvaj	Méreg	KÖZÖNSÉGES	1	0	4	1	0	0	Méreg elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Most ismerkedik a kaszt alapjaival.
+CL-0332	Méreg Tolvaj – Haladó	Tolvaj	Méreg	RITKA	3	0	8	2	0	0	Méreg elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Már rutinosan használja a kaszt képességeit.
+CL-0333	Méreg Tolvaj – Mester	Tolvaj	Méreg	EPIKUS	5	0	12	3	0	0	Méreg elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mesteri szinten uralja a kaszt erejét.
+CL-0334	Méreg Tolvaj – Nagymester	Tolvaj	Méreg	LEGENDÁS	8	0	16	4	0	0	Méreg elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0335	Méreg Tolvaj – Legendás	Tolvaj	Méreg	MITIKUS	12	0	20	5	0	0	Méreg elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0336	Szél Tolvaj – Kezdő	Tolvaj	Szél	KÖZÖNSÉGES	1	0	5	0	0	0	Szél elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Most ismerkedik a kaszt alapjaival.
+CL-0337	Szél Tolvaj – Haladó	Tolvaj	Szél	RITKA	3	0	10	0	0	0	Szél elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Már rutinosan használja a kaszt képességeit.
+CL-0338	Szél Tolvaj – Mester	Tolvaj	Szél	EPIKUS	5	0	15	0	0	0	Szél elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mesteri szinten uralja a kaszt erejét.
+CL-0339	Szél Tolvaj – Nagymester	Tolvaj	Szél	LEGENDÁS	8	0	20	0	0	0	Szél elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0340	Szél Tolvaj – Legendás	Tolvaj	Szél	MITIKUS	12	0	25	0	0	0	Szél elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0341	Föld Tolvaj – Kezdő	Tolvaj	Föld	KÖZÖNSÉGES	1	0	4	0	1	0	Föld elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Most ismerkedik a kaszt alapjaival.
+CL-0342	Föld Tolvaj – Haladó	Tolvaj	Föld	RITKA	3	0	8	0	2	0	Föld elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Már rutinosan használja a kaszt képességeit.
+CL-0343	Föld Tolvaj – Mester	Tolvaj	Föld	EPIKUS	5	0	12	0	3	0	Föld elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mesteri szinten uralja a kaszt erejét.
+CL-0344	Föld Tolvaj – Nagymester	Tolvaj	Föld	LEGENDÁS	8	0	16	0	4	0	Föld elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0345	Föld Tolvaj – Legendás	Tolvaj	Föld	MITIKUS	12	0	20	0	5	0	Föld elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0346	Kristály Tolvaj – Kezdő	Tolvaj	Kristály	KÖZÖNSÉGES	1	0	4	0	0	1	Kristály elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Most ismerkedik a kaszt alapjaival.
+CL-0347	Kristály Tolvaj – Haladó	Tolvaj	Kristály	RITKA	3	0	8	0	0	2	Kristály elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Már rutinosan használja a kaszt képességeit.
+CL-0348	Kristály Tolvaj – Mester	Tolvaj	Kristály	EPIKUS	5	0	12	0	0	3	Kristály elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mesteri szinten uralja a kaszt erejét.
+CL-0349	Kristály Tolvaj – Nagymester	Tolvaj	Kristály	LEGENDÁS	8	0	16	0	0	4	Kristály elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0350	Kristály Tolvaj – Legendás	Tolvaj	Kristály	MITIKUS	12	0	20	0	0	5	Kristály elemű tolvaj. Gyors és fürge alak, aki a zsákmány és a menekülés mestere. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0351	Tűz Orgyilkos – Kezdő	Orgyilkos	Tűz	KÖZÖNSÉGES	1	1	3	2	0	0	Tűz elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Most ismerkedik a kaszt alapjaival.
+CL-0352	Tűz Orgyilkos – Haladó	Orgyilkos	Tűz	RITKA	3	2	6	4	0	0	Tűz elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Már rutinosan használja a kaszt képességeit.
+CL-0353	Tűz Orgyilkos – Mester	Orgyilkos	Tűz	EPIKUS	5	3	9	6	0	0	Tűz elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mesteri szinten uralja a kaszt erejét.
+CL-0354	Tűz Orgyilkos – Nagymester	Orgyilkos	Tűz	LEGENDÁS	8	4	12	8	0	0	Tűz elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0355	Tűz Orgyilkos – Legendás	Orgyilkos	Tűz	MITIKUS	12	5	15	10	0	0	Tűz elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0356	Jég Orgyilkos – Kezdő	Orgyilkos	Jég	KÖZÖNSÉGES	1	0	3	2	1	0	Jég elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Most ismerkedik a kaszt alapjaival.
+CL-0357	Jég Orgyilkos – Haladó	Orgyilkos	Jég	RITKA	3	0	6	4	2	0	Jég elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Már rutinosan használja a kaszt képességeit.
+CL-0358	Jég Orgyilkos – Mester	Orgyilkos	Jég	EPIKUS	5	0	9	6	3	0	Jég elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mesteri szinten uralja a kaszt erejét.
+CL-0359	Jég Orgyilkos – Nagymester	Orgyilkos	Jég	LEGENDÁS	8	0	12	8	4	0	Jég elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0360	Jég Orgyilkos – Legendás	Orgyilkos	Jég	MITIKUS	12	0	15	10	5	0	Jég elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0361	Villám Orgyilkos – Kezdő	Orgyilkos	Villám	KÖZÖNSÉGES	1	0	4	2	0	0	Villám elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Most ismerkedik a kaszt alapjaival.
+CL-0362	Villám Orgyilkos – Haladó	Orgyilkos	Villám	RITKA	3	0	8	4	0	0	Villám elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Már rutinosan használja a kaszt képességeit.
+CL-0363	Villám Orgyilkos – Mester	Orgyilkos	Villám	EPIKUS	5	0	12	6	0	0	Villám elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mesteri szinten uralja a kaszt erejét.
+CL-0364	Villám Orgyilkos – Nagymester	Orgyilkos	Villám	LEGENDÁS	8	0	16	8	0	0	Villám elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0365	Villám Orgyilkos – Legendás	Orgyilkos	Villám	MITIKUS	12	0	20	10	0	0	Villám elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0366	Árnyék Orgyilkos – Kezdő	Orgyilkos	Árnyék	KÖZÖNSÉGES	1	0	3	3	0	0	Árnyék elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Most ismerkedik a kaszt alapjaival.
+CL-0367	Árnyék Orgyilkos – Haladó	Orgyilkos	Árnyék	RITKA	3	0	6	6	0	0	Árnyék elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Már rutinosan használja a kaszt képességeit.
+CL-0368	Árnyék Orgyilkos – Mester	Orgyilkos	Árnyék	EPIKUS	5	0	9	9	0	0	Árnyék elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mesteri szinten uralja a kaszt erejét.
+CL-0369	Árnyék Orgyilkos – Nagymester	Orgyilkos	Árnyék	LEGENDÁS	8	0	12	12	0	0	Árnyék elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0370	Árnyék Orgyilkos – Legendás	Orgyilkos	Árnyék	MITIKUS	12	0	15	15	0	0	Árnyék elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0371	Fény Orgyilkos – Kezdő	Orgyilkos	Fény	KÖZÖNSÉGES	1	0	3	2	0	1	Fény elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Most ismerkedik a kaszt alapjaival.
+CL-0372	Fény Orgyilkos – Haladó	Orgyilkos	Fény	RITKA	3	0	6	4	0	2	Fény elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Már rutinosan használja a kaszt képességeit.
+CL-0373	Fény Orgyilkos – Mester	Orgyilkos	Fény	EPIKUS	5	0	9	6	0	3	Fény elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mesteri szinten uralja a kaszt erejét.
+CL-0374	Fény Orgyilkos – Nagymester	Orgyilkos	Fény	LEGENDÁS	8	0	12	8	0	4	Fény elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0375	Fény Orgyilkos – Legendás	Orgyilkos	Fény	MITIKUS	12	0	15	10	0	5	Fény elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0376	Vér Orgyilkos – Kezdő	Orgyilkos	Vér	KÖZÖNSÉGES	1	1	3	2	0	0	Vér elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Most ismerkedik a kaszt alapjaival.
+CL-0377	Vér Orgyilkos – Haladó	Orgyilkos	Vér	RITKA	3	2	6	4	0	0	Vér elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Már rutinosan használja a kaszt képességeit.
+CL-0378	Vér Orgyilkos – Mester	Orgyilkos	Vér	EPIKUS	5	3	9	6	0	0	Vér elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mesteri szinten uralja a kaszt erejét.
+CL-0379	Vér Orgyilkos – Nagymester	Orgyilkos	Vér	LEGENDÁS	8	4	12	8	0	0	Vér elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0380	Vér Orgyilkos – Legendás	Orgyilkos	Vér	MITIKUS	12	5	15	10	0	0	Vér elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0381	Méreg Orgyilkos – Kezdő	Orgyilkos	Méreg	KÖZÖNSÉGES	1	0	3	3	0	0	Méreg elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Most ismerkedik a kaszt alapjaival.
+CL-0382	Méreg Orgyilkos – Haladó	Orgyilkos	Méreg	RITKA	3	0	6	6	0	0	Méreg elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Már rutinosan használja a kaszt képességeit.
+CL-0383	Méreg Orgyilkos – Mester	Orgyilkos	Méreg	EPIKUS	5	0	9	9	0	0	Méreg elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mesteri szinten uralja a kaszt erejét.
+CL-0384	Méreg Orgyilkos – Nagymester	Orgyilkos	Méreg	LEGENDÁS	8	0	12	12	0	0	Méreg elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0385	Méreg Orgyilkos – Legendás	Orgyilkos	Méreg	MITIKUS	12	0	15	15	0	0	Méreg elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0386	Szél Orgyilkos – Kezdő	Orgyilkos	Szél	KÖZÖNSÉGES	1	0	4	2	0	0	Szél elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Most ismerkedik a kaszt alapjaival.
+CL-0387	Szél Orgyilkos – Haladó	Orgyilkos	Szél	RITKA	3	0	8	4	0	0	Szél elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Már rutinosan használja a kaszt képességeit.
+CL-0388	Szél Orgyilkos – Mester	Orgyilkos	Szél	EPIKUS	5	0	12	6	0	0	Szél elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mesteri szinten uralja a kaszt erejét.
+CL-0389	Szél Orgyilkos – Nagymester	Orgyilkos	Szél	LEGENDÁS	8	0	16	8	0	0	Szél elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0390	Szél Orgyilkos – Legendás	Orgyilkos	Szél	MITIKUS	12	0	20	10	0	0	Szél elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0391	Föld Orgyilkos – Kezdő	Orgyilkos	Föld	KÖZÖNSÉGES	1	0	3	2	1	0	Föld elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Most ismerkedik a kaszt alapjaival.
+CL-0392	Föld Orgyilkos – Haladó	Orgyilkos	Föld	RITKA	3	0	6	4	2	0	Föld elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Már rutinosan használja a kaszt képességeit.
+CL-0393	Föld Orgyilkos – Mester	Orgyilkos	Föld	EPIKUS	5	0	9	6	3	0	Föld elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mesteri szinten uralja a kaszt erejét.
+CL-0394	Föld Orgyilkos – Nagymester	Orgyilkos	Föld	LEGENDÁS	8	0	12	8	4	0	Föld elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0395	Föld Orgyilkos – Legendás	Orgyilkos	Föld	MITIKUS	12	0	15	10	5	0	Föld elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0396	Kristály Orgyilkos – Kezdő	Orgyilkos	Kristály	KÖZÖNSÉGES	1	0	3	2	0	1	Kristály elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Most ismerkedik a kaszt alapjaival.
+CL-0397	Kristály Orgyilkos – Haladó	Orgyilkos	Kristály	RITKA	3	0	6	4	0	2	Kristály elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Már rutinosan használja a kaszt képességeit.
+CL-0398	Kristály Orgyilkos – Mester	Orgyilkos	Kristály	EPIKUS	5	0	9	6	0	3	Kristály elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mesteri szinten uralja a kaszt erejét.
+CL-0399	Kristály Orgyilkos – Nagymester	Orgyilkos	Kristály	LEGENDÁS	8	0	12	8	0	4	Kristály elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0400	Kristály Orgyilkos – Legendás	Orgyilkos	Kristály	MITIKUS	12	0	15	10	0	5	Kristály elemű orgyilkos. Hátulról támadó gyilkos, aki a gyenge pontokat keresi. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0401	Tűz Árnyékvadász – Kezdő	Árnyékvadász	Tűz	KÖZÖNSÉGES	1	1	2	2	0	1	Tűz elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Most ismerkedik a kaszt alapjaival.
+CL-0402	Tűz Árnyékvadász – Haladó	Árnyékvadász	Tűz	RITKA	3	2	4	4	0	2	Tűz elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Már rutinosan használja a kaszt képességeit.
+CL-0403	Tűz Árnyékvadász – Mester	Árnyékvadász	Tűz	EPIKUS	5	3	6	6	0	3	Tűz elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0404	Tűz Árnyékvadász – Nagymester	Árnyékvadász	Tűz	LEGENDÁS	8	4	8	8	0	4	Tűz elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0405	Tűz Árnyékvadász – Legendás	Árnyékvadász	Tűz	MITIKUS	12	5	10	10	0	5	Tűz elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0406	Jég Árnyékvadász – Kezdő	Árnyékvadász	Jég	KÖZÖNSÉGES	1	0	2	2	1	1	Jég elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Most ismerkedik a kaszt alapjaival.
+CL-0407	Jég Árnyékvadász – Haladó	Árnyékvadász	Jég	RITKA	3	0	4	4	2	2	Jég elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Már rutinosan használja a kaszt képességeit.
+CL-0408	Jég Árnyékvadász – Mester	Árnyékvadász	Jég	EPIKUS	5	0	6	6	3	3	Jég elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0409	Jég Árnyékvadász – Nagymester	Árnyékvadász	Jég	LEGENDÁS	8	0	8	8	4	4	Jég elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0410	Jég Árnyékvadász – Legendás	Árnyékvadász	Jég	MITIKUS	12	0	10	10	5	5	Jég elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0411	Villám Árnyékvadász – Kezdő	Árnyékvadász	Villám	KÖZÖNSÉGES	1	0	3	2	0	1	Villám elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Most ismerkedik a kaszt alapjaival.
+CL-0412	Villám Árnyékvadász – Haladó	Árnyékvadász	Villám	RITKA	3	0	6	4	0	2	Villám elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Már rutinosan használja a kaszt képességeit.
+CL-0413	Villám Árnyékvadász – Mester	Árnyékvadász	Villám	EPIKUS	5	0	9	6	0	3	Villám elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0414	Villám Árnyékvadász – Nagymester	Árnyékvadász	Villám	LEGENDÁS	8	0	12	8	0	4	Villám elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0415	Villám Árnyékvadász – Legendás	Árnyékvadász	Villám	MITIKUS	12	0	15	10	0	5	Villám elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0416	Árnyék Árnyékvadász – Kezdő	Árnyékvadász	Árnyék	KÖZÖNSÉGES	1	0	2	3	0	1	Árnyék elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Most ismerkedik a kaszt alapjaival.
+CL-0417	Árnyék Árnyékvadász – Haladó	Árnyékvadász	Árnyék	RITKA	3	0	4	6	0	2	Árnyék elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Már rutinosan használja a kaszt képességeit.
+CL-0418	Árnyék Árnyékvadász – Mester	Árnyékvadász	Árnyék	EPIKUS	5	0	6	9	0	3	Árnyék elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0419	Árnyék Árnyékvadász – Nagymester	Árnyékvadász	Árnyék	LEGENDÁS	8	0	8	12	0	4	Árnyék elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0420	Árnyék Árnyékvadász – Legendás	Árnyékvadász	Árnyék	MITIKUS	12	0	10	15	0	5	Árnyék elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0421	Fény Árnyékvadász – Kezdő	Árnyékvadász	Fény	KÖZÖNSÉGES	1	0	2	2	0	2	Fény elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Most ismerkedik a kaszt alapjaival.
+CL-0422	Fény Árnyékvadász – Haladó	Árnyékvadász	Fény	RITKA	3	0	4	4	0	4	Fény elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Már rutinosan használja a kaszt képességeit.
+CL-0423	Fény Árnyékvadász – Mester	Árnyékvadász	Fény	EPIKUS	5	0	6	6	0	6	Fény elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0424	Fény Árnyékvadász – Nagymester	Árnyékvadász	Fény	LEGENDÁS	8	0	8	8	0	8	Fény elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0425	Fény Árnyékvadász – Legendás	Árnyékvadász	Fény	MITIKUS	12	0	10	10	0	10	Fény elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0426	Vér Árnyékvadász – Kezdő	Árnyékvadász	Vér	KÖZÖNSÉGES	1	1	2	2	0	1	Vér elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Most ismerkedik a kaszt alapjaival.
+CL-0427	Vér Árnyékvadász – Haladó	Árnyékvadász	Vér	RITKA	3	2	4	4	0	2	Vér elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Már rutinosan használja a kaszt képességeit.
+CL-0428	Vér Árnyékvadász – Mester	Árnyékvadász	Vér	EPIKUS	5	3	6	6	0	3	Vér elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0429	Vér Árnyékvadász – Nagymester	Árnyékvadász	Vér	LEGENDÁS	8	4	8	8	0	4	Vér elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0430	Vér Árnyékvadász – Legendás	Árnyékvadász	Vér	MITIKUS	12	5	10	10	0	5	Vér elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0431	Méreg Árnyékvadász – Kezdő	Árnyékvadász	Méreg	KÖZÖNSÉGES	1	0	2	3	0	1	Méreg elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Most ismerkedik a kaszt alapjaival.
+CL-0432	Méreg Árnyékvadász – Haladó	Árnyékvadász	Méreg	RITKA	3	0	4	6	0	2	Méreg elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Már rutinosan használja a kaszt képességeit.
+CL-0433	Méreg Árnyékvadász – Mester	Árnyékvadász	Méreg	EPIKUS	5	0	6	9	0	3	Méreg elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0434	Méreg Árnyékvadász – Nagymester	Árnyékvadász	Méreg	LEGENDÁS	8	0	8	12	0	4	Méreg elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0435	Méreg Árnyékvadász – Legendás	Árnyékvadász	Méreg	MITIKUS	12	0	10	15	0	5	Méreg elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0436	Szél Árnyékvadász – Kezdő	Árnyékvadász	Szél	KÖZÖNSÉGES	1	0	3	2	0	1	Szél elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Most ismerkedik a kaszt alapjaival.
+CL-0437	Szél Árnyékvadász – Haladó	Árnyékvadász	Szél	RITKA	3	0	6	4	0	2	Szél elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Már rutinosan használja a kaszt képességeit.
+CL-0438	Szél Árnyékvadász – Mester	Árnyékvadász	Szél	EPIKUS	5	0	9	6	0	3	Szél elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0439	Szél Árnyékvadász – Nagymester	Árnyékvadász	Szél	LEGENDÁS	8	0	12	8	0	4	Szél elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0440	Szél Árnyékvadász – Legendás	Árnyékvadász	Szél	MITIKUS	12	0	15	10	0	5	Szél elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0441	Föld Árnyékvadász – Kezdő	Árnyékvadász	Föld	KÖZÖNSÉGES	1	0	2	2	1	1	Föld elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Most ismerkedik a kaszt alapjaival.
+CL-0442	Föld Árnyékvadász – Haladó	Árnyékvadász	Föld	RITKA	3	0	4	4	2	2	Föld elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Már rutinosan használja a kaszt képességeit.
+CL-0443	Föld Árnyékvadász – Mester	Árnyékvadász	Föld	EPIKUS	5	0	6	6	3	3	Föld elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0444	Föld Árnyékvadász – Nagymester	Árnyékvadász	Föld	LEGENDÁS	8	0	8	8	4	4	Föld elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0445	Föld Árnyékvadász – Legendás	Árnyékvadász	Föld	MITIKUS	12	0	10	10	5	5	Föld elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0446	Kristály Árnyékvadász – Kezdő	Árnyékvadász	Kristály	KÖZÖNSÉGES	1	0	2	2	0	2	Kristály elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Most ismerkedik a kaszt alapjaival.
+CL-0447	Kristály Árnyékvadász – Haladó	Árnyékvadász	Kristály	RITKA	3	0	4	4	0	4	Kristály elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Már rutinosan használja a kaszt képességeit.
+CL-0448	Kristály Árnyékvadász – Mester	Árnyékvadász	Kristály	EPIKUS	5	0	6	6	0	6	Kristály elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0449	Kristály Árnyékvadász – Nagymester	Árnyékvadász	Kristály	LEGENDÁS	8	0	8	8	0	8	Kristály elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0450	Kristály Árnyékvadász – Legendás	Árnyékvadász	Kristály	MITIKUS	12	0	10	10	0	10	Kristály elemű árnyékvadász. Árnyékok között mozgó vadász, aki a sötétből csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0451	Tűz Íjász – Kezdő	Íjász	Tűz	KÖZÖNSÉGES	1	1	3	1	0	0	Tűz elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Most ismerkedik a kaszt alapjaival.
+CL-0452	Tűz Íjász – Haladó	Íjász	Tűz	RITKA	3	2	6	2	0	0	Tűz elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Már rutinosan használja a kaszt képességeit.
+CL-0453	Tűz Íjász – Mester	Íjász	Tűz	EPIKUS	5	3	9	3	0	0	Tűz elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mesteri szinten uralja a kaszt erejét.
+CL-0454	Tűz Íjász – Nagymester	Íjász	Tűz	LEGENDÁS	8	4	12	4	0	0	Tűz elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0455	Tűz Íjász – Legendás	Íjász	Tűz	MITIKUS	12	5	15	5	0	0	Tűz elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0456	Jég Íjász – Kezdő	Íjász	Jég	KÖZÖNSÉGES	1	0	3	1	1	0	Jég elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Most ismerkedik a kaszt alapjaival.
+CL-0457	Jég Íjász – Haladó	Íjász	Jég	RITKA	3	0	6	2	2	0	Jég elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Már rutinosan használja a kaszt képességeit.
+CL-0458	Jég Íjász – Mester	Íjász	Jég	EPIKUS	5	0	9	3	3	0	Jég elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mesteri szinten uralja a kaszt erejét.
+CL-0459	Jég Íjász – Nagymester	Íjász	Jég	LEGENDÁS	8	0	12	4	4	0	Jég elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0460	Jég Íjász – Legendás	Íjász	Jég	MITIKUS	12	0	15	5	5	0	Jég elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0461	Villám Íjász – Kezdő	Íjász	Villám	KÖZÖNSÉGES	1	0	4	1	0	0	Villám elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Most ismerkedik a kaszt alapjaival.
+CL-0462	Villám Íjász – Haladó	Íjász	Villám	RITKA	3	0	8	2	0	0	Villám elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Már rutinosan használja a kaszt képességeit.
+CL-0463	Villám Íjász – Mester	Íjász	Villám	EPIKUS	5	0	12	3	0	0	Villám elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mesteri szinten uralja a kaszt erejét.
+CL-0464	Villám Íjász – Nagymester	Íjász	Villám	LEGENDÁS	8	0	16	4	0	0	Villám elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0465	Villám Íjász – Legendás	Íjász	Villám	MITIKUS	12	0	20	5	0	0	Villám elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0466	Árnyék Íjász – Kezdő	Íjász	Árnyék	KÖZÖNSÉGES	1	0	3	2	0	0	Árnyék elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Most ismerkedik a kaszt alapjaival.
+CL-0467	Árnyék Íjász – Haladó	Íjász	Árnyék	RITKA	3	0	6	4	0	0	Árnyék elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Már rutinosan használja a kaszt képességeit.
+CL-0468	Árnyék Íjász – Mester	Íjász	Árnyék	EPIKUS	5	0	9	6	0	0	Árnyék elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mesteri szinten uralja a kaszt erejét.
+CL-0469	Árnyék Íjász – Nagymester	Íjász	Árnyék	LEGENDÁS	8	0	12	8	0	0	Árnyék elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0470	Árnyék Íjász – Legendás	Íjász	Árnyék	MITIKUS	12	0	15	10	0	0	Árnyék elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0471	Fény Íjász – Kezdő	Íjász	Fény	KÖZÖNSÉGES	1	0	3	1	0	1	Fény elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Most ismerkedik a kaszt alapjaival.
+CL-0472	Fény Íjász – Haladó	Íjász	Fény	RITKA	3	0	6	2	0	2	Fény elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Már rutinosan használja a kaszt képességeit.
+CL-0473	Fény Íjász – Mester	Íjász	Fény	EPIKUS	5	0	9	3	0	3	Fény elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mesteri szinten uralja a kaszt erejét.
+CL-0474	Fény Íjász – Nagymester	Íjász	Fény	LEGENDÁS	8	0	12	4	0	4	Fény elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0475	Fény Íjász – Legendás	Íjász	Fény	MITIKUS	12	0	15	5	0	5	Fény elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0476	Vér Íjász – Kezdő	Íjász	Vér	KÖZÖNSÉGES	1	1	3	1	0	0	Vér elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Most ismerkedik a kaszt alapjaival.
+CL-0477	Vér Íjász – Haladó	Íjász	Vér	RITKA	3	2	6	2	0	0	Vér elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Már rutinosan használja a kaszt képességeit.
+CL-0478	Vér Íjász – Mester	Íjász	Vér	EPIKUS	5	3	9	3	0	0	Vér elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mesteri szinten uralja a kaszt erejét.
+CL-0479	Vér Íjász – Nagymester	Íjász	Vér	LEGENDÁS	8	4	12	4	0	0	Vér elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0480	Vér Íjász – Legendás	Íjász	Vér	MITIKUS	12	5	15	5	0	0	Vér elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0481	Méreg Íjász – Kezdő	Íjász	Méreg	KÖZÖNSÉGES	1	0	3	2	0	0	Méreg elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Most ismerkedik a kaszt alapjaival.
+CL-0482	Méreg Íjász – Haladó	Íjász	Méreg	RITKA	3	0	6	4	0	0	Méreg elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Már rutinosan használja a kaszt képességeit.
+CL-0483	Méreg Íjász – Mester	Íjász	Méreg	EPIKUS	5	0	9	6	0	0	Méreg elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mesteri szinten uralja a kaszt erejét.
+CL-0484	Méreg Íjász – Nagymester	Íjász	Méreg	LEGENDÁS	8	0	12	8	0	0	Méreg elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0485	Méreg Íjász – Legendás	Íjász	Méreg	MITIKUS	12	0	15	10	0	0	Méreg elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0486	Szél Íjász – Kezdő	Íjász	Szél	KÖZÖNSÉGES	1	0	4	1	0	0	Szél elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Most ismerkedik a kaszt alapjaival.
+CL-0487	Szél Íjász – Haladó	Íjász	Szél	RITKA	3	0	8	2	0	0	Szél elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Már rutinosan használja a kaszt képességeit.
+CL-0488	Szél Íjász – Mester	Íjász	Szél	EPIKUS	5	0	12	3	0	0	Szél elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mesteri szinten uralja a kaszt erejét.
+CL-0489	Szél Íjász – Nagymester	Íjász	Szél	LEGENDÁS	8	0	16	4	0	0	Szél elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0490	Szél Íjász – Legendás	Íjász	Szél	MITIKUS	12	0	20	5	0	0	Szél elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0491	Föld Íjász – Kezdő	Íjász	Föld	KÖZÖNSÉGES	1	0	3	1	1	0	Föld elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Most ismerkedik a kaszt alapjaival.
+CL-0492	Föld Íjász – Haladó	Íjász	Föld	RITKA	3	0	6	2	2	0	Föld elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Már rutinosan használja a kaszt képességeit.
+CL-0493	Föld Íjász – Mester	Íjász	Föld	EPIKUS	5	0	9	3	3	0	Föld elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mesteri szinten uralja a kaszt erejét.
+CL-0494	Föld Íjász – Nagymester	Íjász	Föld	LEGENDÁS	8	0	12	4	4	0	Föld elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0495	Föld Íjász – Legendás	Íjász	Föld	MITIKUS	12	0	15	5	5	0	Föld elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0496	Kristály Íjász – Kezdő	Íjász	Kristály	KÖZÖNSÉGES	1	0	3	1	0	1	Kristály elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Most ismerkedik a kaszt alapjaival.
+CL-0497	Kristály Íjász – Haladó	Íjász	Kristály	RITKA	3	0	6	2	0	2	Kristály elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Már rutinosan használja a kaszt képességeit.
+CL-0498	Kristály Íjász – Mester	Íjász	Kristály	EPIKUS	5	0	9	3	0	3	Kristály elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mesteri szinten uralja a kaszt erejét.
+CL-0499	Kristály Íjász – Nagymester	Íjász	Kristály	LEGENDÁS	8	0	12	4	0	4	Kristály elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0500	Kristály Íjász – Legendás	Íjász	Kristály	MITIKUS	12	0	15	5	0	5	Kristály elemű íjász. Távolsági harcos, aki biztos kézzel és éles szemmel lő. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0501	Tűz Mágus – Kezdő	Mágus	Tűz	KÖZÖNSÉGES	1	1	0	0	0	4	Tűz elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Most ismerkedik a kaszt alapjaival.
+CL-0502	Tűz Mágus – Haladó	Mágus	Tűz	RITKA	3	2	0	0	0	8	Tűz elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Már rutinosan használja a kaszt képességeit.
+CL-0503	Tűz Mágus – Mester	Mágus	Tűz	EPIKUS	5	3	0	0	0	12	Tűz elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mesteri szinten uralja a kaszt erejét.
+CL-0504	Tűz Mágus – Nagymester	Mágus	Tűz	LEGENDÁS	8	4	0	0	0	16	Tűz elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0505	Tűz Mágus – Legendás	Mágus	Tűz	MITIKUS	12	5	0	0	0	20	Tűz elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0506	Jég Mágus – Kezdő	Mágus	Jég	KÖZÖNSÉGES	1	0	0	0	1	4	Jég elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Most ismerkedik a kaszt alapjaival.
+CL-0507	Jég Mágus – Haladó	Mágus	Jég	RITKA	3	0	0	0	2	8	Jég elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Már rutinosan használja a kaszt képességeit.
+CL-0508	Jég Mágus – Mester	Mágus	Jég	EPIKUS	5	0	0	0	3	12	Jég elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mesteri szinten uralja a kaszt erejét.
+CL-0509	Jég Mágus – Nagymester	Mágus	Jég	LEGENDÁS	8	0	0	0	4	16	Jég elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0510	Jég Mágus – Legendás	Mágus	Jég	MITIKUS	12	0	0	0	5	20	Jég elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0511	Villám Mágus – Kezdő	Mágus	Villám	KÖZÖNSÉGES	1	0	1	0	0	4	Villám elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Most ismerkedik a kaszt alapjaival.
+CL-0512	Villám Mágus – Haladó	Mágus	Villám	RITKA	3	0	2	0	0	8	Villám elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Már rutinosan használja a kaszt képességeit.
+CL-0513	Villám Mágus – Mester	Mágus	Villám	EPIKUS	5	0	3	0	0	12	Villám elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mesteri szinten uralja a kaszt erejét.
+CL-0514	Villám Mágus – Nagymester	Mágus	Villám	LEGENDÁS	8	0	4	0	0	16	Villám elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0515	Villám Mágus – Legendás	Mágus	Villám	MITIKUS	12	0	5	0	0	20	Villám elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0516	Árnyék Mágus – Kezdő	Mágus	Árnyék	KÖZÖNSÉGES	1	0	0	1	0	4	Árnyék elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Most ismerkedik a kaszt alapjaival.
+CL-0517	Árnyék Mágus – Haladó	Mágus	Árnyék	RITKA	3	0	0	2	0	8	Árnyék elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Már rutinosan használja a kaszt képességeit.
+CL-0518	Árnyék Mágus – Mester	Mágus	Árnyék	EPIKUS	5	0	0	3	0	12	Árnyék elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mesteri szinten uralja a kaszt erejét.
+CL-0519	Árnyék Mágus – Nagymester	Mágus	Árnyék	LEGENDÁS	8	0	0	4	0	16	Árnyék elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0520	Árnyék Mágus – Legendás	Mágus	Árnyék	MITIKUS	12	0	0	5	0	20	Árnyék elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0521	Fény Mágus – Kezdő	Mágus	Fény	KÖZÖNSÉGES	1	0	0	0	0	5	Fény elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Most ismerkedik a kaszt alapjaival.
+CL-0522	Fény Mágus – Haladó	Mágus	Fény	RITKA	3	0	0	0	0	10	Fény elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Már rutinosan használja a kaszt képességeit.
+CL-0523	Fény Mágus – Mester	Mágus	Fény	EPIKUS	5	0	0	0	0	15	Fény elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mesteri szinten uralja a kaszt erejét.
+CL-0524	Fény Mágus – Nagymester	Mágus	Fény	LEGENDÁS	8	0	0	0	0	20	Fény elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0525	Fény Mágus – Legendás	Mágus	Fény	MITIKUS	12	0	0	0	0	25	Fény elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0526	Vér Mágus – Kezdő	Mágus	Vér	KÖZÖNSÉGES	1	1	0	0	0	4	Vér elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Most ismerkedik a kaszt alapjaival.
+CL-0527	Vér Mágus – Haladó	Mágus	Vér	RITKA	3	2	0	0	0	8	Vér elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Már rutinosan használja a kaszt képességeit.
+CL-0528	Vér Mágus – Mester	Mágus	Vér	EPIKUS	5	3	0	0	0	12	Vér elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mesteri szinten uralja a kaszt erejét.
+CL-0529	Vér Mágus – Nagymester	Mágus	Vér	LEGENDÁS	8	4	0	0	0	16	Vér elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0530	Vér Mágus – Legendás	Mágus	Vér	MITIKUS	12	5	0	0	0	20	Vér elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0531	Méreg Mágus – Kezdő	Mágus	Méreg	KÖZÖNSÉGES	1	0	0	1	0	4	Méreg elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Most ismerkedik a kaszt alapjaival.
+CL-0532	Méreg Mágus – Haladó	Mágus	Méreg	RITKA	3	0	0	2	0	8	Méreg elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Már rutinosan használja a kaszt képességeit.
+CL-0533	Méreg Mágus – Mester	Mágus	Méreg	EPIKUS	5	0	0	3	0	12	Méreg elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mesteri szinten uralja a kaszt erejét.
+CL-0534	Méreg Mágus – Nagymester	Mágus	Méreg	LEGENDÁS	8	0	0	4	0	16	Méreg elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0535	Méreg Mágus – Legendás	Mágus	Méreg	MITIKUS	12	0	0	5	0	20	Méreg elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0536	Szél Mágus – Kezdő	Mágus	Szél	KÖZÖNSÉGES	1	0	1	0	0	4	Szél elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Most ismerkedik a kaszt alapjaival.
+CL-0537	Szél Mágus – Haladó	Mágus	Szél	RITKA	3	0	2	0	0	8	Szél elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Már rutinosan használja a kaszt képességeit.
+CL-0538	Szél Mágus – Mester	Mágus	Szél	EPIKUS	5	0	3	0	0	12	Szél elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mesteri szinten uralja a kaszt erejét.
+CL-0539	Szél Mágus – Nagymester	Mágus	Szél	LEGENDÁS	8	0	4	0	0	16	Szél elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0540	Szél Mágus – Legendás	Mágus	Szél	MITIKUS	12	0	5	0	0	20	Szél elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0541	Föld Mágus – Kezdő	Mágus	Föld	KÖZÖNSÉGES	1	0	0	0	1	4	Föld elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Most ismerkedik a kaszt alapjaival.
+CL-0542	Föld Mágus – Haladó	Mágus	Föld	RITKA	3	0	0	0	2	8	Föld elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Már rutinosan használja a kaszt képességeit.
+CL-0543	Föld Mágus – Mester	Mágus	Föld	EPIKUS	5	0	0	0	3	12	Föld elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mesteri szinten uralja a kaszt erejét.
+CL-0544	Föld Mágus – Nagymester	Mágus	Föld	LEGENDÁS	8	0	0	0	4	16	Föld elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0545	Föld Mágus – Legendás	Mágus	Föld	MITIKUS	12	0	0	0	5	20	Föld elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0546	Kristály Mágus – Kezdő	Mágus	Kristály	KÖZÖNSÉGES	1	0	0	0	0	5	Kristály elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Most ismerkedik a kaszt alapjaival.
+CL-0547	Kristály Mágus – Haladó	Mágus	Kristály	RITKA	3	0	0	0	0	10	Kristály elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Már rutinosan használja a kaszt képességeit.
+CL-0548	Kristály Mágus – Mester	Mágus	Kristály	EPIKUS	5	0	0	0	0	15	Kristály elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mesteri szinten uralja a kaszt erejét.
+CL-0549	Kristály Mágus – Nagymester	Mágus	Kristály	LEGENDÁS	8	0	0	0	0	20	Kristály elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0550	Kristály Mágus – Legendás	Mágus	Kristály	MITIKUS	12	0	0	0	0	25	Kristály elemű mágus. Elemi varázslatokat szóró tudós, aki a manájára épít. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0551	Tűz Nekromanta – Kezdő	Nekromanta	Tűz	KÖZÖNSÉGES	1	1	0	1	0	3	Tűz elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Most ismerkedik a kaszt alapjaival.
+CL-0552	Tűz Nekromanta – Haladó	Nekromanta	Tűz	RITKA	3	2	0	2	0	6	Tűz elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Már rutinosan használja a kaszt képességeit.
+CL-0553	Tűz Nekromanta – Mester	Nekromanta	Tűz	EPIKUS	5	3	0	3	0	9	Tűz elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mesteri szinten uralja a kaszt erejét.
+CL-0554	Tűz Nekromanta – Nagymester	Nekromanta	Tűz	LEGENDÁS	8	4	0	4	0	12	Tűz elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0555	Tűz Nekromanta – Legendás	Nekromanta	Tűz	MITIKUS	12	5	0	5	0	15	Tűz elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0556	Jég Nekromanta – Kezdő	Nekromanta	Jég	KÖZÖNSÉGES	1	0	0	1	1	3	Jég elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Most ismerkedik a kaszt alapjaival.
+CL-0557	Jég Nekromanta – Haladó	Nekromanta	Jég	RITKA	3	0	0	2	2	6	Jég elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Már rutinosan használja a kaszt képességeit.
+CL-0558	Jég Nekromanta – Mester	Nekromanta	Jég	EPIKUS	5	0	0	3	3	9	Jég elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mesteri szinten uralja a kaszt erejét.
+CL-0559	Jég Nekromanta – Nagymester	Nekromanta	Jég	LEGENDÁS	8	0	0	4	4	12	Jég elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0560	Jég Nekromanta – Legendás	Nekromanta	Jég	MITIKUS	12	0	0	5	5	15	Jég elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0561	Villám Nekromanta – Kezdő	Nekromanta	Villám	KÖZÖNSÉGES	1	0	1	1	0	3	Villám elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Most ismerkedik a kaszt alapjaival.
+CL-0562	Villám Nekromanta – Haladó	Nekromanta	Villám	RITKA	3	0	2	2	0	6	Villám elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Már rutinosan használja a kaszt képességeit.
+CL-0563	Villám Nekromanta – Mester	Nekromanta	Villám	EPIKUS	5	0	3	3	0	9	Villám elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mesteri szinten uralja a kaszt erejét.
+CL-0564	Villám Nekromanta – Nagymester	Nekromanta	Villám	LEGENDÁS	8	0	4	4	0	12	Villám elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0565	Villám Nekromanta – Legendás	Nekromanta	Villám	MITIKUS	12	0	5	5	0	15	Villám elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0566	Árnyék Nekromanta – Kezdő	Nekromanta	Árnyék	KÖZÖNSÉGES	1	0	0	2	0	3	Árnyék elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Most ismerkedik a kaszt alapjaival.
+CL-0567	Árnyék Nekromanta – Haladó	Nekromanta	Árnyék	RITKA	3	0	0	4	0	6	Árnyék elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Már rutinosan használja a kaszt képességeit.
+CL-0568	Árnyék Nekromanta – Mester	Nekromanta	Árnyék	EPIKUS	5	0	0	6	0	9	Árnyék elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mesteri szinten uralja a kaszt erejét.
+CL-0569	Árnyék Nekromanta – Nagymester	Nekromanta	Árnyék	LEGENDÁS	8	0	0	8	0	12	Árnyék elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0570	Árnyék Nekromanta – Legendás	Nekromanta	Árnyék	MITIKUS	12	0	0	10	0	15	Árnyék elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0571	Fény Nekromanta – Kezdő	Nekromanta	Fény	KÖZÖNSÉGES	1	0	0	1	0	4	Fény elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Most ismerkedik a kaszt alapjaival.
+CL-0572	Fény Nekromanta – Haladó	Nekromanta	Fény	RITKA	3	0	0	2	0	8	Fény elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Már rutinosan használja a kaszt képességeit.
+CL-0573	Fény Nekromanta – Mester	Nekromanta	Fény	EPIKUS	5	0	0	3	0	12	Fény elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mesteri szinten uralja a kaszt erejét.
+CL-0574	Fény Nekromanta – Nagymester	Nekromanta	Fény	LEGENDÁS	8	0	0	4	0	16	Fény elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0575	Fény Nekromanta – Legendás	Nekromanta	Fény	MITIKUS	12	0	0	5	0	20	Fény elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0576	Vér Nekromanta – Kezdő	Nekromanta	Vér	KÖZÖNSÉGES	1	1	0	1	0	3	Vér elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Most ismerkedik a kaszt alapjaival.
+CL-0577	Vér Nekromanta – Haladó	Nekromanta	Vér	RITKA	3	2	0	2	0	6	Vér elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Már rutinosan használja a kaszt képességeit.
+CL-0578	Vér Nekromanta – Mester	Nekromanta	Vér	EPIKUS	5	3	0	3	0	9	Vér elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mesteri szinten uralja a kaszt erejét.
+CL-0579	Vér Nekromanta – Nagymester	Nekromanta	Vér	LEGENDÁS	8	4	0	4	0	12	Vér elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0580	Vér Nekromanta – Legendás	Nekromanta	Vér	MITIKUS	12	5	0	5	0	15	Vér elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0581	Méreg Nekromanta – Kezdő	Nekromanta	Méreg	KÖZÖNSÉGES	1	0	0	2	0	3	Méreg elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Most ismerkedik a kaszt alapjaival.
+CL-0582	Méreg Nekromanta – Haladó	Nekromanta	Méreg	RITKA	3	0	0	4	0	6	Méreg elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Már rutinosan használja a kaszt képességeit.
+CL-0583	Méreg Nekromanta – Mester	Nekromanta	Méreg	EPIKUS	5	0	0	6	0	9	Méreg elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mesteri szinten uralja a kaszt erejét.
+CL-0584	Méreg Nekromanta – Nagymester	Nekromanta	Méreg	LEGENDÁS	8	0	0	8	0	12	Méreg elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0585	Méreg Nekromanta – Legendás	Nekromanta	Méreg	MITIKUS	12	0	0	10	0	15	Méreg elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0586	Szél Nekromanta – Kezdő	Nekromanta	Szél	KÖZÖNSÉGES	1	0	1	1	0	3	Szél elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Most ismerkedik a kaszt alapjaival.
+CL-0587	Szél Nekromanta – Haladó	Nekromanta	Szél	RITKA	3	0	2	2	0	6	Szél elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Már rutinosan használja a kaszt képességeit.
+CL-0588	Szél Nekromanta – Mester	Nekromanta	Szél	EPIKUS	5	0	3	3	0	9	Szél elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mesteri szinten uralja a kaszt erejét.
+CL-0589	Szél Nekromanta – Nagymester	Nekromanta	Szél	LEGENDÁS	8	0	4	4	0	12	Szél elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0590	Szél Nekromanta – Legendás	Nekromanta	Szél	MITIKUS	12	0	5	5	0	15	Szél elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0591	Föld Nekromanta – Kezdő	Nekromanta	Föld	KÖZÖNSÉGES	1	0	0	1	1	3	Föld elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Most ismerkedik a kaszt alapjaival.
+CL-0592	Föld Nekromanta – Haladó	Nekromanta	Föld	RITKA	3	0	0	2	2	6	Föld elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Már rutinosan használja a kaszt képességeit.
+CL-0593	Föld Nekromanta – Mester	Nekromanta	Föld	EPIKUS	5	0	0	3	3	9	Föld elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mesteri szinten uralja a kaszt erejét.
+CL-0594	Föld Nekromanta – Nagymester	Nekromanta	Föld	LEGENDÁS	8	0	0	4	4	12	Föld elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0595	Föld Nekromanta – Legendás	Nekromanta	Föld	MITIKUS	12	0	0	5	5	15	Föld elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0596	Kristály Nekromanta – Kezdő	Nekromanta	Kristály	KÖZÖNSÉGES	1	0	0	1	0	4	Kristály elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Most ismerkedik a kaszt alapjaival.
+CL-0597	Kristály Nekromanta – Haladó	Nekromanta	Kristály	RITKA	3	0	0	2	0	8	Kristály elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Már rutinosan használja a kaszt képességeit.
+CL-0598	Kristály Nekromanta – Mester	Nekromanta	Kristály	EPIKUS	5	0	0	3	0	12	Kristály elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mesteri szinten uralja a kaszt erejét.
+CL-0599	Kristály Nekromanta – Nagymester	Nekromanta	Kristály	LEGENDÁS	8	0	0	4	0	16	Kristály elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0600	Kristály Nekromanta – Legendás	Nekromanta	Kristály	MITIKUS	12	0	0	5	0	20	Kristály elemű nekromanta. Holtak szellemét és csontjait irányító sötét mágus. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0601	Tűz Idéző – Kezdő	Idéző	Tűz	KÖZÖNSÉGES	1	1	0	0	1	3	Tűz elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Most ismerkedik a kaszt alapjaival.
+CL-0602	Tűz Idéző – Haladó	Idéző	Tűz	RITKA	3	2	0	0	2	6	Tűz elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Már rutinosan használja a kaszt képességeit.
+CL-0603	Tűz Idéző – Mester	Idéző	Tűz	EPIKUS	5	3	0	0	3	9	Tűz elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mesteri szinten uralja a kaszt erejét.
+CL-0604	Tűz Idéző – Nagymester	Idéző	Tűz	LEGENDÁS	8	4	0	0	4	12	Tűz elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0605	Tűz Idéző – Legendás	Idéző	Tűz	MITIKUS	12	5	0	0	5	15	Tűz elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0606	Jég Idéző – Kezdő	Idéző	Jég	KÖZÖNSÉGES	1	0	0	0	2	3	Jég elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Most ismerkedik a kaszt alapjaival.
+CL-0607	Jég Idéző – Haladó	Idéző	Jég	RITKA	3	0	0	0	4	6	Jég elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Már rutinosan használja a kaszt képességeit.
+CL-0608	Jég Idéző – Mester	Idéző	Jég	EPIKUS	5	0	0	0	6	9	Jég elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mesteri szinten uralja a kaszt erejét.
+CL-0609	Jég Idéző – Nagymester	Idéző	Jég	LEGENDÁS	8	0	0	0	8	12	Jég elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0610	Jég Idéző – Legendás	Idéző	Jég	MITIKUS	12	0	0	0	10	15	Jég elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0611	Villám Idéző – Kezdő	Idéző	Villám	KÖZÖNSÉGES	1	0	1	0	1	3	Villám elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Most ismerkedik a kaszt alapjaival.
+CL-0612	Villám Idéző – Haladó	Idéző	Villám	RITKA	3	0	2	0	2	6	Villám elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Már rutinosan használja a kaszt képességeit.
+CL-0613	Villám Idéző – Mester	Idéző	Villám	EPIKUS	5	0	3	0	3	9	Villám elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mesteri szinten uralja a kaszt erejét.
+CL-0614	Villám Idéző – Nagymester	Idéző	Villám	LEGENDÁS	8	0	4	0	4	12	Villám elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0615	Villám Idéző – Legendás	Idéző	Villám	MITIKUS	12	0	5	0	5	15	Villám elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0616	Árnyék Idéző – Kezdő	Idéző	Árnyék	KÖZÖNSÉGES	1	0	0	1	1	3	Árnyék elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Most ismerkedik a kaszt alapjaival.
+CL-0617	Árnyék Idéző – Haladó	Idéző	Árnyék	RITKA	3	0	0	2	2	6	Árnyék elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Már rutinosan használja a kaszt képességeit.
+CL-0618	Árnyék Idéző – Mester	Idéző	Árnyék	EPIKUS	5	0	0	3	3	9	Árnyék elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mesteri szinten uralja a kaszt erejét.
+CL-0619	Árnyék Idéző – Nagymester	Idéző	Árnyék	LEGENDÁS	8	0	0	4	4	12	Árnyék elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0620	Árnyék Idéző – Legendás	Idéző	Árnyék	MITIKUS	12	0	0	5	5	15	Árnyék elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0621	Fény Idéző – Kezdő	Idéző	Fény	KÖZÖNSÉGES	1	0	0	0	1	4	Fény elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Most ismerkedik a kaszt alapjaival.
+CL-0622	Fény Idéző – Haladó	Idéző	Fény	RITKA	3	0	0	0	2	8	Fény elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Már rutinosan használja a kaszt képességeit.
+CL-0623	Fény Idéző – Mester	Idéző	Fény	EPIKUS	5	0	0	0	3	12	Fény elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mesteri szinten uralja a kaszt erejét.
+CL-0624	Fény Idéző – Nagymester	Idéző	Fény	LEGENDÁS	8	0	0	0	4	16	Fény elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0625	Fény Idéző – Legendás	Idéző	Fény	MITIKUS	12	0	0	0	5	20	Fény elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0626	Vér Idéző – Kezdő	Idéző	Vér	KÖZÖNSÉGES	1	1	0	0	1	3	Vér elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Most ismerkedik a kaszt alapjaival.
+CL-0627	Vér Idéző – Haladó	Idéző	Vér	RITKA	3	2	0	0	2	6	Vér elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Már rutinosan használja a kaszt képességeit.
+CL-0628	Vér Idéző – Mester	Idéző	Vér	EPIKUS	5	3	0	0	3	9	Vér elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mesteri szinten uralja a kaszt erejét.
+CL-0629	Vér Idéző – Nagymester	Idéző	Vér	LEGENDÁS	8	4	0	0	4	12	Vér elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0630	Vér Idéző – Legendás	Idéző	Vér	MITIKUS	12	5	0	0	5	15	Vér elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0631	Méreg Idéző – Kezdő	Idéző	Méreg	KÖZÖNSÉGES	1	0	0	1	1	3	Méreg elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Most ismerkedik a kaszt alapjaival.
+CL-0632	Méreg Idéző – Haladó	Idéző	Méreg	RITKA	3	0	0	2	2	6	Méreg elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Már rutinosan használja a kaszt képességeit.
+CL-0633	Méreg Idéző – Mester	Idéző	Méreg	EPIKUS	5	0	0	3	3	9	Méreg elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mesteri szinten uralja a kaszt erejét.
+CL-0634	Méreg Idéző – Nagymester	Idéző	Méreg	LEGENDÁS	8	0	0	4	4	12	Méreg elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0635	Méreg Idéző – Legendás	Idéző	Méreg	MITIKUS	12	0	0	5	5	15	Méreg elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0636	Szél Idéző – Kezdő	Idéző	Szél	KÖZÖNSÉGES	1	0	1	0	1	3	Szél elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Most ismerkedik a kaszt alapjaival.
+CL-0637	Szél Idéző – Haladó	Idéző	Szél	RITKA	3	0	2	0	2	6	Szél elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Már rutinosan használja a kaszt képességeit.
+CL-0638	Szél Idéző – Mester	Idéző	Szél	EPIKUS	5	0	3	0	3	9	Szél elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mesteri szinten uralja a kaszt erejét.
+CL-0639	Szél Idéző – Nagymester	Idéző	Szél	LEGENDÁS	8	0	4	0	4	12	Szél elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0640	Szél Idéző – Legendás	Idéző	Szél	MITIKUS	12	0	5	0	5	15	Szél elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0641	Föld Idéző – Kezdő	Idéző	Föld	KÖZÖNSÉGES	1	0	0	0	2	3	Föld elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Most ismerkedik a kaszt alapjaival.
+CL-0642	Föld Idéző – Haladó	Idéző	Föld	RITKA	3	0	0	0	4	6	Föld elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Már rutinosan használja a kaszt képességeit.
+CL-0643	Föld Idéző – Mester	Idéző	Föld	EPIKUS	5	0	0	0	6	9	Föld elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mesteri szinten uralja a kaszt erejét.
+CL-0644	Föld Idéző – Nagymester	Idéző	Föld	LEGENDÁS	8	0	0	0	8	12	Föld elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0645	Föld Idéző – Legendás	Idéző	Föld	MITIKUS	12	0	0	0	10	15	Föld elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0646	Kristály Idéző – Kezdő	Idéző	Kristály	KÖZÖNSÉGES	1	0	0	0	1	4	Kristály elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Most ismerkedik a kaszt alapjaival.
+CL-0647	Kristály Idéző – Haladó	Idéző	Kristály	RITKA	3	0	0	0	2	8	Kristály elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Már rutinosan használja a kaszt képességeit.
+CL-0648	Kristály Idéző – Mester	Idéző	Kristály	EPIKUS	5	0	0	0	3	12	Kristály elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mesteri szinten uralja a kaszt erejét.
+CL-0649	Kristály Idéző – Nagymester	Idéző	Kristály	LEGENDÁS	8	0	0	0	4	16	Kristály elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0650	Kristály Idéző – Legendás	Idéző	Kristály	MITIKUS	12	0	0	0	5	20	Kristály elemű idéző. Szellemeket és lényeket megidéző misztikus hívó. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0651	Tűz Szerzetes – Kezdő	Szerzetes	Tűz	KÖZÖNSÉGES	1	1	0	0	2	2	Tűz elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Most ismerkedik a kaszt alapjaival.
+CL-0652	Tűz Szerzetes – Haladó	Szerzetes	Tűz	RITKA	3	2	0	0	4	4	Tűz elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Már rutinosan használja a kaszt képességeit.
+CL-0653	Tűz Szerzetes – Mester	Szerzetes	Tűz	EPIKUS	5	3	0	0	6	6	Tűz elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mesteri szinten uralja a kaszt erejét.
+CL-0654	Tűz Szerzetes – Nagymester	Szerzetes	Tűz	LEGENDÁS	8	4	0	0	8	8	Tűz elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0655	Tűz Szerzetes – Legendás	Szerzetes	Tűz	MITIKUS	12	5	0	0	10	10	Tűz elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0656	Jég Szerzetes – Kezdő	Szerzetes	Jég	KÖZÖNSÉGES	1	0	0	0	3	2	Jég elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Most ismerkedik a kaszt alapjaival.
+CL-0657	Jég Szerzetes – Haladó	Szerzetes	Jég	RITKA	3	0	0	0	6	4	Jég elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Már rutinosan használja a kaszt képességeit.
+CL-0658	Jég Szerzetes – Mester	Szerzetes	Jég	EPIKUS	5	0	0	0	9	6	Jég elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mesteri szinten uralja a kaszt erejét.
+CL-0659	Jég Szerzetes – Nagymester	Szerzetes	Jég	LEGENDÁS	8	0	0	0	12	8	Jég elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0660	Jég Szerzetes – Legendás	Szerzetes	Jég	MITIKUS	12	0	0	0	15	10	Jég elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0661	Villám Szerzetes – Kezdő	Szerzetes	Villám	KÖZÖNSÉGES	1	0	1	0	2	2	Villám elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Most ismerkedik a kaszt alapjaival.
+CL-0662	Villám Szerzetes – Haladó	Szerzetes	Villám	RITKA	3	0	2	0	4	4	Villám elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Már rutinosan használja a kaszt képességeit.
+CL-0663	Villám Szerzetes – Mester	Szerzetes	Villám	EPIKUS	5	0	3	0	6	6	Villám elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mesteri szinten uralja a kaszt erejét.
+CL-0664	Villám Szerzetes – Nagymester	Szerzetes	Villám	LEGENDÁS	8	0	4	0	8	8	Villám elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0665	Villám Szerzetes – Legendás	Szerzetes	Villám	MITIKUS	12	0	5	0	10	10	Villám elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0666	Árnyék Szerzetes – Kezdő	Szerzetes	Árnyék	KÖZÖNSÉGES	1	0	0	1	2	2	Árnyék elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Most ismerkedik a kaszt alapjaival.
+CL-0667	Árnyék Szerzetes – Haladó	Szerzetes	Árnyék	RITKA	3	0	0	2	4	4	Árnyék elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Már rutinosan használja a kaszt képességeit.
+CL-0668	Árnyék Szerzetes – Mester	Szerzetes	Árnyék	EPIKUS	5	0	0	3	6	6	Árnyék elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mesteri szinten uralja a kaszt erejét.
+CL-0669	Árnyék Szerzetes – Nagymester	Szerzetes	Árnyék	LEGENDÁS	8	0	0	4	8	8	Árnyék elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0670	Árnyék Szerzetes – Legendás	Szerzetes	Árnyék	MITIKUS	12	0	0	5	10	10	Árnyék elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0671	Fény Szerzetes – Kezdő	Szerzetes	Fény	KÖZÖNSÉGES	1	0	0	0	2	3	Fény elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Most ismerkedik a kaszt alapjaival.
+CL-0672	Fény Szerzetes – Haladó	Szerzetes	Fény	RITKA	3	0	0	0	4	6	Fény elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Már rutinosan használja a kaszt képességeit.
+CL-0673	Fény Szerzetes – Mester	Szerzetes	Fény	EPIKUS	5	0	0	0	6	9	Fény elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mesteri szinten uralja a kaszt erejét.
+CL-0674	Fény Szerzetes – Nagymester	Szerzetes	Fény	LEGENDÁS	8	0	0	0	8	12	Fény elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0675	Fény Szerzetes – Legendás	Szerzetes	Fény	MITIKUS	12	0	0	0	10	15	Fény elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0676	Vér Szerzetes – Kezdő	Szerzetes	Vér	KÖZÖNSÉGES	1	1	0	0	2	2	Vér elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Most ismerkedik a kaszt alapjaival.
+CL-0677	Vér Szerzetes – Haladó	Szerzetes	Vér	RITKA	3	2	0	0	4	4	Vér elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Már rutinosan használja a kaszt képességeit.
+CL-0678	Vér Szerzetes – Mester	Szerzetes	Vér	EPIKUS	5	3	0	0	6	6	Vér elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mesteri szinten uralja a kaszt erejét.
+CL-0679	Vér Szerzetes – Nagymester	Szerzetes	Vér	LEGENDÁS	8	4	0	0	8	8	Vér elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0680	Vér Szerzetes – Legendás	Szerzetes	Vér	MITIKUS	12	5	0	0	10	10	Vér elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0681	Méreg Szerzetes – Kezdő	Szerzetes	Méreg	KÖZÖNSÉGES	1	0	0	1	2	2	Méreg elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Most ismerkedik a kaszt alapjaival.
+CL-0682	Méreg Szerzetes – Haladó	Szerzetes	Méreg	RITKA	3	0	0	2	4	4	Méreg elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Már rutinosan használja a kaszt képességeit.
+CL-0683	Méreg Szerzetes – Mester	Szerzetes	Méreg	EPIKUS	5	0	0	3	6	6	Méreg elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mesteri szinten uralja a kaszt erejét.
+CL-0684	Méreg Szerzetes – Nagymester	Szerzetes	Méreg	LEGENDÁS	8	0	0	4	8	8	Méreg elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0685	Méreg Szerzetes – Legendás	Szerzetes	Méreg	MITIKUS	12	0	0	5	10	10	Méreg elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0686	Szél Szerzetes – Kezdő	Szerzetes	Szél	KÖZÖNSÉGES	1	0	1	0	2	2	Szél elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Most ismerkedik a kaszt alapjaival.
+CL-0687	Szél Szerzetes – Haladó	Szerzetes	Szél	RITKA	3	0	2	0	4	4	Szél elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Már rutinosan használja a kaszt képességeit.
+CL-0688	Szél Szerzetes – Mester	Szerzetes	Szél	EPIKUS	5	0	3	0	6	6	Szél elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mesteri szinten uralja a kaszt erejét.
+CL-0689	Szél Szerzetes – Nagymester	Szerzetes	Szél	LEGENDÁS	8	0	4	0	8	8	Szél elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0690	Szél Szerzetes – Legendás	Szerzetes	Szél	MITIKUS	12	0	5	0	10	10	Szél elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0691	Föld Szerzetes – Kezdő	Szerzetes	Föld	KÖZÖNSÉGES	1	0	0	0	3	2	Föld elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Most ismerkedik a kaszt alapjaival.
+CL-0692	Föld Szerzetes – Haladó	Szerzetes	Föld	RITKA	3	0	0	0	6	4	Föld elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Már rutinosan használja a kaszt képességeit.
+CL-0693	Föld Szerzetes – Mester	Szerzetes	Föld	EPIKUS	5	0	0	0	9	6	Föld elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mesteri szinten uralja a kaszt erejét.
+CL-0694	Föld Szerzetes – Nagymester	Szerzetes	Föld	LEGENDÁS	8	0	0	0	12	8	Föld elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0695	Föld Szerzetes – Legendás	Szerzetes	Föld	MITIKUS	12	0	0	0	15	10	Föld elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0696	Kristály Szerzetes – Kezdő	Szerzetes	Kristály	KÖZÖNSÉGES	1	0	0	0	2	3	Kristály elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Most ismerkedik a kaszt alapjaival.
+CL-0697	Kristály Szerzetes – Haladó	Szerzetes	Kristály	RITKA	3	0	0	0	4	6	Kristály elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Már rutinosan használja a kaszt képességeit.
+CL-0698	Kristály Szerzetes – Mester	Szerzetes	Kristály	EPIKUS	5	0	0	0	6	9	Kristály elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mesteri szinten uralja a kaszt erejét.
+CL-0699	Kristály Szerzetes – Nagymester	Szerzetes	Kristály	LEGENDÁS	8	0	0	0	8	12	Kristály elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0700	Kristály Szerzetes – Legendás	Szerzetes	Kristály	MITIKUS	12	0	0	0	10	15	Kristály elemű szerzetes. Belső erőt és manát egyensúlyban tartó harcművész. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0701	Tűz Sárkánylovas – Kezdő	Sárkánylovas	Tűz	KÖZÖNSÉGES	1	3	0	1	2	0	Tűz elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Most ismerkedik a kaszt alapjaival.
+CL-0702	Tűz Sárkánylovas – Haladó	Sárkánylovas	Tűz	RITKA	3	6	0	2	4	0	Tűz elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Már rutinosan használja a kaszt képességeit.
+CL-0703	Tűz Sárkánylovas – Mester	Sárkánylovas	Tűz	EPIKUS	5	9	0	3	6	0	Tűz elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0704	Tűz Sárkánylovas – Nagymester	Sárkánylovas	Tűz	LEGENDÁS	8	12	0	4	8	0	Tűz elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0705	Tűz Sárkánylovas – Legendás	Sárkánylovas	Tűz	MITIKUS	12	15	0	5	10	0	Tűz elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0706	Jég Sárkánylovas – Kezdő	Sárkánylovas	Jég	KÖZÖNSÉGES	1	2	0	1	3	0	Jég elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Most ismerkedik a kaszt alapjaival.
+CL-0707	Jég Sárkánylovas – Haladó	Sárkánylovas	Jég	RITKA	3	4	0	2	6	0	Jég elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Már rutinosan használja a kaszt képességeit.
+CL-0708	Jég Sárkánylovas – Mester	Sárkánylovas	Jég	EPIKUS	5	6	0	3	9	0	Jég elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0709	Jég Sárkánylovas – Nagymester	Sárkánylovas	Jég	LEGENDÁS	8	8	0	4	12	0	Jég elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0710	Jég Sárkánylovas – Legendás	Sárkánylovas	Jég	MITIKUS	12	10	0	5	15	0	Jég elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0711	Villám Sárkánylovas – Kezdő	Sárkánylovas	Villám	KÖZÖNSÉGES	1	2	1	1	2	0	Villám elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Most ismerkedik a kaszt alapjaival.
+CL-0712	Villám Sárkánylovas – Haladó	Sárkánylovas	Villám	RITKA	3	4	2	2	4	0	Villám elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Már rutinosan használja a kaszt képességeit.
+CL-0713	Villám Sárkánylovas – Mester	Sárkánylovas	Villám	EPIKUS	5	6	3	3	6	0	Villám elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0714	Villám Sárkánylovas – Nagymester	Sárkánylovas	Villám	LEGENDÁS	8	8	4	4	8	0	Villám elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0715	Villám Sárkánylovas – Legendás	Sárkánylovas	Villám	MITIKUS	12	10	5	5	10	0	Villám elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0716	Árnyék Sárkánylovas – Kezdő	Sárkánylovas	Árnyék	KÖZÖNSÉGES	1	2	0	2	2	0	Árnyék elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Most ismerkedik a kaszt alapjaival.
+CL-0717	Árnyék Sárkánylovas – Haladó	Sárkánylovas	Árnyék	RITKA	3	4	0	4	4	0	Árnyék elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Már rutinosan használja a kaszt képességeit.
+CL-0718	Árnyék Sárkánylovas – Mester	Sárkánylovas	Árnyék	EPIKUS	5	6	0	6	6	0	Árnyék elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0719	Árnyék Sárkánylovas – Nagymester	Sárkánylovas	Árnyék	LEGENDÁS	8	8	0	8	8	0	Árnyék elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0720	Árnyék Sárkánylovas – Legendás	Sárkánylovas	Árnyék	MITIKUS	12	10	0	10	10	0	Árnyék elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0721	Fény Sárkánylovas – Kezdő	Sárkánylovas	Fény	KÖZÖNSÉGES	1	2	0	1	2	1	Fény elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Most ismerkedik a kaszt alapjaival.
+CL-0722	Fény Sárkánylovas – Haladó	Sárkánylovas	Fény	RITKA	3	4	0	2	4	2	Fény elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Már rutinosan használja a kaszt képességeit.
+CL-0723	Fény Sárkánylovas – Mester	Sárkánylovas	Fény	EPIKUS	5	6	0	3	6	3	Fény elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0724	Fény Sárkánylovas – Nagymester	Sárkánylovas	Fény	LEGENDÁS	8	8	0	4	8	4	Fény elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0725	Fény Sárkánylovas – Legendás	Sárkánylovas	Fény	MITIKUS	12	10	0	5	10	5	Fény elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0726	Vér Sárkánylovas – Kezdő	Sárkánylovas	Vér	KÖZÖNSÉGES	1	3	0	1	2	0	Vér elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Most ismerkedik a kaszt alapjaival.
+CL-0727	Vér Sárkánylovas – Haladó	Sárkánylovas	Vér	RITKA	3	6	0	2	4	0	Vér elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Már rutinosan használja a kaszt képességeit.
+CL-0728	Vér Sárkánylovas – Mester	Sárkánylovas	Vér	EPIKUS	5	9	0	3	6	0	Vér elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0729	Vér Sárkánylovas – Nagymester	Sárkánylovas	Vér	LEGENDÁS	8	12	0	4	8	0	Vér elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0730	Vér Sárkánylovas – Legendás	Sárkánylovas	Vér	MITIKUS	12	15	0	5	10	0	Vér elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0731	Méreg Sárkánylovas – Kezdő	Sárkánylovas	Méreg	KÖZÖNSÉGES	1	2	0	2	2	0	Méreg elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Most ismerkedik a kaszt alapjaival.
+CL-0732	Méreg Sárkánylovas – Haladó	Sárkánylovas	Méreg	RITKA	3	4	0	4	4	0	Méreg elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Már rutinosan használja a kaszt képességeit.
+CL-0733	Méreg Sárkánylovas – Mester	Sárkánylovas	Méreg	EPIKUS	5	6	0	6	6	0	Méreg elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0734	Méreg Sárkánylovas – Nagymester	Sárkánylovas	Méreg	LEGENDÁS	8	8	0	8	8	0	Méreg elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0735	Méreg Sárkánylovas – Legendás	Sárkánylovas	Méreg	MITIKUS	12	10	0	10	10	0	Méreg elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0736	Szél Sárkánylovas – Kezdő	Sárkánylovas	Szél	KÖZÖNSÉGES	1	2	1	1	2	0	Szél elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Most ismerkedik a kaszt alapjaival.
+CL-0737	Szél Sárkánylovas – Haladó	Sárkánylovas	Szél	RITKA	3	4	2	2	4	0	Szél elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Már rutinosan használja a kaszt képességeit.
+CL-0738	Szél Sárkánylovas – Mester	Sárkánylovas	Szél	EPIKUS	5	6	3	3	6	0	Szél elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0739	Szél Sárkánylovas – Nagymester	Sárkánylovas	Szél	LEGENDÁS	8	8	4	4	8	0	Szél elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0740	Szél Sárkánylovas – Legendás	Sárkánylovas	Szél	MITIKUS	12	10	5	5	10	0	Szél elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0741	Föld Sárkánylovas – Kezdő	Sárkánylovas	Föld	KÖZÖNSÉGES	1	2	0	1	3	0	Föld elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Most ismerkedik a kaszt alapjaival.
+CL-0742	Föld Sárkánylovas – Haladó	Sárkánylovas	Föld	RITKA	3	4	0	2	6	0	Föld elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Már rutinosan használja a kaszt képességeit.
+CL-0743	Föld Sárkánylovas – Mester	Sárkánylovas	Föld	EPIKUS	5	6	0	3	9	0	Föld elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0744	Föld Sárkánylovas – Nagymester	Sárkánylovas	Föld	LEGENDÁS	8	8	0	4	12	0	Föld elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0745	Föld Sárkánylovas – Legendás	Sárkánylovas	Föld	MITIKUS	12	10	0	5	15	0	Föld elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0746	Kristály Sárkánylovas – Kezdő	Sárkánylovas	Kristály	KÖZÖNSÉGES	1	2	0	1	2	1	Kristály elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Most ismerkedik a kaszt alapjaival.
+CL-0747	Kristály Sárkánylovas – Haladó	Sárkánylovas	Kristály	RITKA	3	4	0	2	4	2	Kristály elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Már rutinosan használja a kaszt képességeit.
+CL-0748	Kristály Sárkánylovas – Mester	Sárkánylovas	Kristály	EPIKUS	5	6	0	3	6	3	Kristály elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mesteri szinten uralja a kaszt erejét.
+CL-0749	Kristály Sárkánylovas – Nagymester	Sárkánylovas	Kristály	LEGENDÁS	8	8	0	4	8	4	Kristály elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0750	Kristály Sárkánylovas – Legendás	Sárkánylovas	Kristály	MITIKUS	12	10	0	5	10	5	Kristály elemű sárkánylovas. Sárkány hátán harcoló elit lovas, aki a magasból csap le. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0751	Tűz Vadász – Kezdő	Vadász	Tűz	KÖZÖNSÉGES	1	1	1	3	0	0	Tűz elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Most ismerkedik a kaszt alapjaival.
+CL-0752	Tűz Vadász – Haladó	Vadász	Tűz	RITKA	3	2	2	6	0	0	Tűz elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Már rutinosan használja a kaszt képességeit.
+CL-0753	Tűz Vadász – Mester	Vadász	Tűz	EPIKUS	5	3	3	9	0	0	Tűz elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mesteri szinten uralja a kaszt erejét.
+CL-0754	Tűz Vadász – Nagymester	Vadász	Tűz	LEGENDÁS	8	4	4	12	0	0	Tűz elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0755	Tűz Vadász – Legendás	Vadász	Tűz	MITIKUS	12	5	5	15	0	0	Tűz elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0756	Jég Vadász – Kezdő	Vadász	Jég	KÖZÖNSÉGES	1	0	1	3	1	0	Jég elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Most ismerkedik a kaszt alapjaival.
+CL-0757	Jég Vadász – Haladó	Vadász	Jég	RITKA	3	0	2	6	2	0	Jég elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Már rutinosan használja a kaszt képességeit.
+CL-0758	Jég Vadász – Mester	Vadász	Jég	EPIKUS	5	0	3	9	3	0	Jég elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mesteri szinten uralja a kaszt erejét.
+CL-0759	Jég Vadász – Nagymester	Vadász	Jég	LEGENDÁS	8	0	4	12	4	0	Jég elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0760	Jég Vadász – Legendás	Vadász	Jég	MITIKUS	12	0	5	15	5	0	Jég elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0761	Villám Vadász – Kezdő	Vadász	Villám	KÖZÖNSÉGES	1	0	2	3	0	0	Villám elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Most ismerkedik a kaszt alapjaival.
+CL-0762	Villám Vadász – Haladó	Vadász	Villám	RITKA	3	0	4	6	0	0	Villám elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Már rutinosan használja a kaszt képességeit.
+CL-0763	Villám Vadász – Mester	Vadász	Villám	EPIKUS	5	0	6	9	0	0	Villám elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mesteri szinten uralja a kaszt erejét.
+CL-0764	Villám Vadász – Nagymester	Vadász	Villám	LEGENDÁS	8	0	8	12	0	0	Villám elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0765	Villám Vadász – Legendás	Vadász	Villám	MITIKUS	12	0	10	15	0	0	Villám elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0766	Árnyék Vadász – Kezdő	Vadász	Árnyék	KÖZÖNSÉGES	1	0	1	4	0	0	Árnyék elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Most ismerkedik a kaszt alapjaival.
+CL-0767	Árnyék Vadász – Haladó	Vadász	Árnyék	RITKA	3	0	2	8	0	0	Árnyék elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Már rutinosan használja a kaszt képességeit.
+CL-0768	Árnyék Vadász – Mester	Vadász	Árnyék	EPIKUS	5	0	3	12	0	0	Árnyék elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mesteri szinten uralja a kaszt erejét.
+CL-0769	Árnyék Vadász – Nagymester	Vadász	Árnyék	LEGENDÁS	8	0	4	16	0	0	Árnyék elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0770	Árnyék Vadász – Legendás	Vadász	Árnyék	MITIKUS	12	0	5	20	0	0	Árnyék elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0771	Fény Vadász – Kezdő	Vadász	Fény	KÖZÖNSÉGES	1	0	1	3	0	1	Fény elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Most ismerkedik a kaszt alapjaival.
+CL-0772	Fény Vadász – Haladó	Vadász	Fény	RITKA	3	0	2	6	0	2	Fény elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Már rutinosan használja a kaszt képességeit.
+CL-0773	Fény Vadász – Mester	Vadász	Fény	EPIKUS	5	0	3	9	0	3	Fény elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mesteri szinten uralja a kaszt erejét.
+CL-0774	Fény Vadász – Nagymester	Vadász	Fény	LEGENDÁS	8	0	4	12	0	4	Fény elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0775	Fény Vadász – Legendás	Vadász	Fény	MITIKUS	12	0	5	15	0	5	Fény elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0776	Vér Vadász – Kezdő	Vadász	Vér	KÖZÖNSÉGES	1	1	1	3	0	0	Vér elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Most ismerkedik a kaszt alapjaival.
+CL-0777	Vér Vadász – Haladó	Vadász	Vér	RITKA	3	2	2	6	0	0	Vér elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Már rutinosan használja a kaszt képességeit.
+CL-0778	Vér Vadász – Mester	Vadász	Vér	EPIKUS	5	3	3	9	0	0	Vér elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mesteri szinten uralja a kaszt erejét.
+CL-0779	Vér Vadász – Nagymester	Vadász	Vér	LEGENDÁS	8	4	4	12	0	0	Vér elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0780	Vér Vadász – Legendás	Vadász	Vér	MITIKUS	12	5	5	15	0	0	Vér elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0781	Méreg Vadász – Kezdő	Vadász	Méreg	KÖZÖNSÉGES	1	0	1	4	0	0	Méreg elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Most ismerkedik a kaszt alapjaival.
+CL-0782	Méreg Vadász – Haladó	Vadász	Méreg	RITKA	3	0	2	8	0	0	Méreg elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Már rutinosan használja a kaszt képességeit.
+CL-0783	Méreg Vadász – Mester	Vadász	Méreg	EPIKUS	5	0	3	12	0	0	Méreg elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mesteri szinten uralja a kaszt erejét.
+CL-0784	Méreg Vadász – Nagymester	Vadász	Méreg	LEGENDÁS	8	0	4	16	0	0	Méreg elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0785	Méreg Vadász – Legendás	Vadász	Méreg	MITIKUS	12	0	5	20	0	0	Méreg elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0786	Szél Vadász – Kezdő	Vadász	Szél	KÖZÖNSÉGES	1	0	2	3	0	0	Szél elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Most ismerkedik a kaszt alapjaival.
+CL-0787	Szél Vadász – Haladó	Vadász	Szél	RITKA	3	0	4	6	0	0	Szél elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Már rutinosan használja a kaszt képességeit.
+CL-0788	Szél Vadász – Mester	Vadász	Szél	EPIKUS	5	0	6	9	0	0	Szél elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mesteri szinten uralja a kaszt erejét.
+CL-0789	Szél Vadász – Nagymester	Vadász	Szél	LEGENDÁS	8	0	8	12	0	0	Szél elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0790	Szél Vadász – Legendás	Vadász	Szél	MITIKUS	12	0	10	15	0	0	Szél elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0791	Föld Vadász – Kezdő	Vadász	Föld	KÖZÖNSÉGES	1	0	1	3	1	0	Föld elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Most ismerkedik a kaszt alapjaival.
+CL-0792	Föld Vadász – Haladó	Vadász	Föld	RITKA	3	0	2	6	2	0	Föld elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Már rutinosan használja a kaszt képességeit.
+CL-0793	Föld Vadász – Mester	Vadász	Föld	EPIKUS	5	0	3	9	3	0	Föld elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mesteri szinten uralja a kaszt erejét.
+CL-0794	Föld Vadász – Nagymester	Vadász	Föld	LEGENDÁS	8	0	4	12	4	0	Föld elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0795	Föld Vadász – Legendás	Vadász	Föld	MITIKUS	12	0	5	15	5	0	Föld elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0796	Kristály Vadász – Kezdő	Vadász	Kristály	KÖZÖNSÉGES	1	0	1	3	0	1	Kristály elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Most ismerkedik a kaszt alapjaival.
+CL-0797	Kristály Vadász – Haladó	Vadász	Kristály	RITKA	3	0	2	6	0	2	Kristály elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Már rutinosan használja a kaszt képességeit.
+CL-0798	Kristály Vadász – Mester	Vadász	Kristály	EPIKUS	5	0	3	9	0	3	Kristály elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mesteri szinten uralja a kaszt erejét.
+CL-0799	Kristály Vadász – Nagymester	Vadász	Kristály	LEGENDÁS	8	0	4	12	0	4	Kristály elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0800	Kristály Vadász – Legendás	Vadász	Kristály	MITIKUS	12	0	5	15	0	5	Kristály elemű vadász. Éles érzékű nyomkövető, aki minden rejtett ellenfelet észrevesz. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0801	Tűz Bárd – Kezdő	Bárd	Tűz	KÖZÖNSÉGES	1	1	2	0	0	2	Tűz elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Most ismerkedik a kaszt alapjaival.
+CL-0802	Tűz Bárd – Haladó	Bárd	Tűz	RITKA	3	2	4	0	0	4	Tűz elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Már rutinosan használja a kaszt képességeit.
+CL-0803	Tűz Bárd – Mester	Bárd	Tűz	EPIKUS	5	3	6	0	0	6	Tűz elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mesteri szinten uralja a kaszt erejét.
+CL-0804	Tűz Bárd – Nagymester	Bárd	Tűz	LEGENDÁS	8	4	8	0	0	8	Tűz elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0805	Tűz Bárd – Legendás	Bárd	Tűz	MITIKUS	12	5	10	0	0	10	Tűz elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0806	Jég Bárd – Kezdő	Bárd	Jég	KÖZÖNSÉGES	1	0	2	0	1	2	Jég elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Most ismerkedik a kaszt alapjaival.
+CL-0807	Jég Bárd – Haladó	Bárd	Jég	RITKA	3	0	4	0	2	4	Jég elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Már rutinosan használja a kaszt képességeit.
+CL-0808	Jég Bárd – Mester	Bárd	Jég	EPIKUS	5	0	6	0	3	6	Jég elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mesteri szinten uralja a kaszt erejét.
+CL-0809	Jég Bárd – Nagymester	Bárd	Jég	LEGENDÁS	8	0	8	0	4	8	Jég elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0810	Jég Bárd – Legendás	Bárd	Jég	MITIKUS	12	0	10	0	5	10	Jég elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0811	Villám Bárd – Kezdő	Bárd	Villám	KÖZÖNSÉGES	1	0	3	0	0	2	Villám elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Most ismerkedik a kaszt alapjaival.
+CL-0812	Villám Bárd – Haladó	Bárd	Villám	RITKA	3	0	6	0	0	4	Villám elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Már rutinosan használja a kaszt képességeit.
+CL-0813	Villám Bárd – Mester	Bárd	Villám	EPIKUS	5	0	9	0	0	6	Villám elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mesteri szinten uralja a kaszt erejét.
+CL-0814	Villám Bárd – Nagymester	Bárd	Villám	LEGENDÁS	8	0	12	0	0	8	Villám elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0815	Villám Bárd – Legendás	Bárd	Villám	MITIKUS	12	0	15	0	0	10	Villám elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0816	Árnyék Bárd – Kezdő	Bárd	Árnyék	KÖZÖNSÉGES	1	0	2	1	0	2	Árnyék elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Most ismerkedik a kaszt alapjaival.
+CL-0817	Árnyék Bárd – Haladó	Bárd	Árnyék	RITKA	3	0	4	2	0	4	Árnyék elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Már rutinosan használja a kaszt képességeit.
+CL-0818	Árnyék Bárd – Mester	Bárd	Árnyék	EPIKUS	5	0	6	3	0	6	Árnyék elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mesteri szinten uralja a kaszt erejét.
+CL-0819	Árnyék Bárd – Nagymester	Bárd	Árnyék	LEGENDÁS	8	0	8	4	0	8	Árnyék elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0820	Árnyék Bárd – Legendás	Bárd	Árnyék	MITIKUS	12	0	10	5	0	10	Árnyék elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0821	Fény Bárd – Kezdő	Bárd	Fény	KÖZÖNSÉGES	1	0	2	0	0	3	Fény elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Most ismerkedik a kaszt alapjaival.
+CL-0822	Fény Bárd – Haladó	Bárd	Fény	RITKA	3	0	4	0	0	6	Fény elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Már rutinosan használja a kaszt képességeit.
+CL-0823	Fény Bárd – Mester	Bárd	Fény	EPIKUS	5	0	6	0	0	9	Fény elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mesteri szinten uralja a kaszt erejét.
+CL-0824	Fény Bárd – Nagymester	Bárd	Fény	LEGENDÁS	8	0	8	0	0	12	Fény elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0825	Fény Bárd – Legendás	Bárd	Fény	MITIKUS	12	0	10	0	0	15	Fény elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0826	Vér Bárd – Kezdő	Bárd	Vér	KÖZÖNSÉGES	1	1	2	0	0	2	Vér elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Most ismerkedik a kaszt alapjaival.
+CL-0827	Vér Bárd – Haladó	Bárd	Vér	RITKA	3	2	4	0	0	4	Vér elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Már rutinosan használja a kaszt képességeit.
+CL-0828	Vér Bárd – Mester	Bárd	Vér	EPIKUS	5	3	6	0	0	6	Vér elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mesteri szinten uralja a kaszt erejét.
+CL-0829	Vér Bárd – Nagymester	Bárd	Vér	LEGENDÁS	8	4	8	0	0	8	Vér elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0830	Vér Bárd – Legendás	Bárd	Vér	MITIKUS	12	5	10	0	0	10	Vér elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0831	Méreg Bárd – Kezdő	Bárd	Méreg	KÖZÖNSÉGES	1	0	2	1	0	2	Méreg elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Most ismerkedik a kaszt alapjaival.
+CL-0832	Méreg Bárd – Haladó	Bárd	Méreg	RITKA	3	0	4	2	0	4	Méreg elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Már rutinosan használja a kaszt képességeit.
+CL-0833	Méreg Bárd – Mester	Bárd	Méreg	EPIKUS	5	0	6	3	0	6	Méreg elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mesteri szinten uralja a kaszt erejét.
+CL-0834	Méreg Bárd – Nagymester	Bárd	Méreg	LEGENDÁS	8	0	8	4	0	8	Méreg elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0835	Méreg Bárd – Legendás	Bárd	Méreg	MITIKUS	12	0	10	5	0	10	Méreg elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0836	Szél Bárd – Kezdő	Bárd	Szél	KÖZÖNSÉGES	1	0	3	0	0	2	Szél elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Most ismerkedik a kaszt alapjaival.
+CL-0837	Szél Bárd – Haladó	Bárd	Szél	RITKA	3	0	6	0	0	4	Szél elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Már rutinosan használja a kaszt képességeit.
+CL-0838	Szél Bárd – Mester	Bárd	Szél	EPIKUS	5	0	9	0	0	6	Szél elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mesteri szinten uralja a kaszt erejét.
+CL-0839	Szél Bárd – Nagymester	Bárd	Szél	LEGENDÁS	8	0	12	0	0	8	Szél elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0840	Szél Bárd – Legendás	Bárd	Szél	MITIKUS	12	0	15	0	0	10	Szél elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0841	Föld Bárd – Kezdő	Bárd	Föld	KÖZÖNSÉGES	1	0	2	0	1	2	Föld elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Most ismerkedik a kaszt alapjaival.
+CL-0842	Föld Bárd – Haladó	Bárd	Föld	RITKA	3	0	4	0	2	4	Föld elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Már rutinosan használja a kaszt képességeit.
+CL-0843	Föld Bárd – Mester	Bárd	Föld	EPIKUS	5	0	6	0	3	6	Föld elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mesteri szinten uralja a kaszt erejét.
+CL-0844	Föld Bárd – Nagymester	Bárd	Föld	LEGENDÁS	8	0	8	0	4	8	Föld elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0845	Föld Bárd – Legendás	Bárd	Föld	MITIKUS	12	0	10	0	5	10	Föld elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0846	Kristály Bárd – Kezdő	Bárd	Kristály	KÖZÖNSÉGES	1	0	2	0	0	3	Kristály elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Most ismerkedik a kaszt alapjaival.
+CL-0847	Kristály Bárd – Haladó	Bárd	Kristály	RITKA	3	0	4	0	0	6	Kristály elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Már rutinosan használja a kaszt képességeit.
+CL-0848	Kristály Bárd – Mester	Bárd	Kristály	EPIKUS	5	0	6	0	0	9	Kristály elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mesteri szinten uralja a kaszt erejét.
+CL-0849	Kristály Bárd – Nagymester	Bárd	Kristály	LEGENDÁS	8	0	8	0	0	12	Kristály elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0850	Kristály Bárd – Legendás	Bárd	Kristály	MITIKUS	12	0	10	0	0	15	Kristály elemű bárd. Dalokkal és trükkökkel harcoló, sokoldalú kalandor. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0851	Tűz Gyógyító – Kezdő	Gyógyító	Tűz	KÖZÖNSÉGES	1	1	0	0	1	3	Tűz elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Most ismerkedik a kaszt alapjaival.
+CL-0852	Tűz Gyógyító – Haladó	Gyógyító	Tűz	RITKA	3	2	0	0	2	6	Tűz elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Már rutinosan használja a kaszt képességeit.
+CL-0853	Tűz Gyógyító – Mester	Gyógyító	Tűz	EPIKUS	5	3	0	0	3	9	Tűz elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mesteri szinten uralja a kaszt erejét.
+CL-0854	Tűz Gyógyító – Nagymester	Gyógyító	Tűz	LEGENDÁS	8	4	0	0	4	12	Tűz elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0855	Tűz Gyógyító – Legendás	Gyógyító	Tűz	MITIKUS	12	5	0	0	5	15	Tűz elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0856	Jég Gyógyító – Kezdő	Gyógyító	Jég	KÖZÖNSÉGES	1	0	0	0	2	3	Jég elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Most ismerkedik a kaszt alapjaival.
+CL-0857	Jég Gyógyító – Haladó	Gyógyító	Jég	RITKA	3	0	0	0	4	6	Jég elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Már rutinosan használja a kaszt képességeit.
+CL-0858	Jég Gyógyító – Mester	Gyógyító	Jég	EPIKUS	5	0	0	0	6	9	Jég elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mesteri szinten uralja a kaszt erejét.
+CL-0859	Jég Gyógyító – Nagymester	Gyógyító	Jég	LEGENDÁS	8	0	0	0	8	12	Jég elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0860	Jég Gyógyító – Legendás	Gyógyító	Jég	MITIKUS	12	0	0	0	10	15	Jég elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0861	Villám Gyógyító – Kezdő	Gyógyító	Villám	KÖZÖNSÉGES	1	0	1	0	1	3	Villám elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Most ismerkedik a kaszt alapjaival.
+CL-0862	Villám Gyógyító – Haladó	Gyógyító	Villám	RITKA	3	0	2	0	2	6	Villám elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Már rutinosan használja a kaszt képességeit.
+CL-0863	Villám Gyógyító – Mester	Gyógyító	Villám	EPIKUS	5	0	3	0	3	9	Villám elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mesteri szinten uralja a kaszt erejét.
+CL-0864	Villám Gyógyító – Nagymester	Gyógyító	Villám	LEGENDÁS	8	0	4	0	4	12	Villám elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0865	Villám Gyógyító – Legendás	Gyógyító	Villám	MITIKUS	12	0	5	0	5	15	Villám elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0866	Árnyék Gyógyító – Kezdő	Gyógyító	Árnyék	KÖZÖNSÉGES	1	0	0	1	1	3	Árnyék elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Most ismerkedik a kaszt alapjaival.
+CL-0867	Árnyék Gyógyító – Haladó	Gyógyító	Árnyék	RITKA	3	0	0	2	2	6	Árnyék elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Már rutinosan használja a kaszt képességeit.
+CL-0868	Árnyék Gyógyító – Mester	Gyógyító	Árnyék	EPIKUS	5	0	0	3	3	9	Árnyék elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mesteri szinten uralja a kaszt erejét.
+CL-0869	Árnyék Gyógyító – Nagymester	Gyógyító	Árnyék	LEGENDÁS	8	0	0	4	4	12	Árnyék elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0870	Árnyék Gyógyító – Legendás	Gyógyító	Árnyék	MITIKUS	12	0	0	5	5	15	Árnyék elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0871	Fény Gyógyító – Kezdő	Gyógyító	Fény	KÖZÖNSÉGES	1	0	0	0	1	4	Fény elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Most ismerkedik a kaszt alapjaival.
+CL-0872	Fény Gyógyító – Haladó	Gyógyító	Fény	RITKA	3	0	0	0	2	8	Fény elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Már rutinosan használja a kaszt képességeit.
+CL-0873	Fény Gyógyító – Mester	Gyógyító	Fény	EPIKUS	5	0	0	0	3	12	Fény elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mesteri szinten uralja a kaszt erejét.
+CL-0874	Fény Gyógyító – Nagymester	Gyógyító	Fény	LEGENDÁS	8	0	0	0	4	16	Fény elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0875	Fény Gyógyító – Legendás	Gyógyító	Fény	MITIKUS	12	0	0	0	5	20	Fény elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0876	Vér Gyógyító – Kezdő	Gyógyító	Vér	KÖZÖNSÉGES	1	1	0	0	1	3	Vér elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Most ismerkedik a kaszt alapjaival.
+CL-0877	Vér Gyógyító – Haladó	Gyógyító	Vér	RITKA	3	2	0	0	2	6	Vér elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Már rutinosan használja a kaszt képességeit.
+CL-0878	Vér Gyógyító – Mester	Gyógyító	Vér	EPIKUS	5	3	0	0	3	9	Vér elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mesteri szinten uralja a kaszt erejét.
+CL-0879	Vér Gyógyító – Nagymester	Gyógyító	Vér	LEGENDÁS	8	4	0	0	4	12	Vér elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0880	Vér Gyógyító – Legendás	Gyógyító	Vér	MITIKUS	12	5	0	0	5	15	Vér elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0881	Méreg Gyógyító – Kezdő	Gyógyító	Méreg	KÖZÖNSÉGES	1	0	0	1	1	3	Méreg elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Most ismerkedik a kaszt alapjaival.
+CL-0882	Méreg Gyógyító – Haladó	Gyógyító	Méreg	RITKA	3	0	0	2	2	6	Méreg elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Már rutinosan használja a kaszt képességeit.
+CL-0883	Méreg Gyógyító – Mester	Gyógyító	Méreg	EPIKUS	5	0	0	3	3	9	Méreg elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mesteri szinten uralja a kaszt erejét.
+CL-0884	Méreg Gyógyító – Nagymester	Gyógyító	Méreg	LEGENDÁS	8	0	0	4	4	12	Méreg elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0885	Méreg Gyógyító – Legendás	Gyógyító	Méreg	MITIKUS	12	0	0	5	5	15	Méreg elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0886	Szél Gyógyító – Kezdő	Gyógyító	Szél	KÖZÖNSÉGES	1	0	1	0	1	3	Szél elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Most ismerkedik a kaszt alapjaival.
+CL-0887	Szél Gyógyító – Haladó	Gyógyító	Szél	RITKA	3	0	2	0	2	6	Szél elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Már rutinosan használja a kaszt képességeit.
+CL-0888	Szél Gyógyító – Mester	Gyógyító	Szél	EPIKUS	5	0	3	0	3	9	Szél elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mesteri szinten uralja a kaszt erejét.
+CL-0889	Szél Gyógyító – Nagymester	Gyógyító	Szél	LEGENDÁS	8	0	4	0	4	12	Szél elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0890	Szél Gyógyító – Legendás	Gyógyító	Szél	MITIKUS	12	0	5	0	5	15	Szél elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0891	Föld Gyógyító – Kezdő	Gyógyító	Föld	KÖZÖNSÉGES	1	0	0	0	2	3	Föld elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Most ismerkedik a kaszt alapjaival.
+CL-0892	Föld Gyógyító – Haladó	Gyógyító	Föld	RITKA	3	0	0	0	4	6	Föld elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Már rutinosan használja a kaszt képességeit.
+CL-0893	Föld Gyógyító – Mester	Gyógyító	Föld	EPIKUS	5	0	0	0	6	9	Föld elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mesteri szinten uralja a kaszt erejét.
+CL-0894	Föld Gyógyító – Nagymester	Gyógyító	Föld	LEGENDÁS	8	0	0	0	8	12	Föld elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0895	Föld Gyógyító – Legendás	Gyógyító	Föld	MITIKUS	12	0	0	0	10	15	Föld elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0896	Kristály Gyógyító – Kezdő	Gyógyító	Kristály	KÖZÖNSÉGES	1	0	0	0	1	4	Kristály elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Most ismerkedik a kaszt alapjaival.
+CL-0897	Kristály Gyógyító – Haladó	Gyógyító	Kristály	RITKA	3	0	0	0	2	8	Kristály elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Már rutinosan használja a kaszt képességeit.
+CL-0898	Kristály Gyógyító – Mester	Gyógyító	Kristály	EPIKUS	5	0	0	0	3	12	Kristály elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mesteri szinten uralja a kaszt erejét.
+CL-0899	Kristály Gyógyító – Nagymester	Gyógyító	Kristály	LEGENDÁS	8	0	0	0	4	16	Kristály elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0900	Kristály Gyógyító – Legendás	Gyógyító	Kristály	MITIKUS	12	0	0	0	5	20	Kristály elemű gyógyító. Életerőt és manát visszaállító támogató kaszt. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0901	Tűz Gépmester – Kezdő	Gépmester	Tűz	KÖZÖNSÉGES	1	3	0	2	0	1	Tűz elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Most ismerkedik a kaszt alapjaival.
+CL-0902	Tűz Gépmester – Haladó	Gépmester	Tűz	RITKA	3	6	0	4	0	2	Tűz elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Már rutinosan használja a kaszt képességeit.
+CL-0903	Tűz Gépmester – Mester	Gépmester	Tűz	EPIKUS	5	9	0	6	0	3	Tűz elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mesteri szinten uralja a kaszt erejét.
+CL-0904	Tűz Gépmester – Nagymester	Gépmester	Tűz	LEGENDÁS	8	12	0	8	0	4	Tűz elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0905	Tűz Gépmester – Legendás	Gépmester	Tűz	MITIKUS	12	15	0	10	0	5	Tűz elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0906	Jég Gépmester – Kezdő	Gépmester	Jég	KÖZÖNSÉGES	1	2	0	2	1	1	Jég elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Most ismerkedik a kaszt alapjaival.
+CL-0907	Jég Gépmester – Haladó	Gépmester	Jég	RITKA	3	4	0	4	2	2	Jég elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Már rutinosan használja a kaszt képességeit.
+CL-0908	Jég Gépmester – Mester	Gépmester	Jég	EPIKUS	5	6	0	6	3	3	Jég elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mesteri szinten uralja a kaszt erejét.
+CL-0909	Jég Gépmester – Nagymester	Gépmester	Jég	LEGENDÁS	8	8	0	8	4	4	Jég elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0910	Jég Gépmester – Legendás	Gépmester	Jég	MITIKUS	12	10	0	10	5	5	Jég elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0911	Villám Gépmester – Kezdő	Gépmester	Villám	KÖZÖNSÉGES	1	2	1	2	0	1	Villám elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Most ismerkedik a kaszt alapjaival.
+CL-0912	Villám Gépmester – Haladó	Gépmester	Villám	RITKA	3	4	2	4	0	2	Villám elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Már rutinosan használja a kaszt képességeit.
+CL-0913	Villám Gépmester – Mester	Gépmester	Villám	EPIKUS	5	6	3	6	0	3	Villám elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mesteri szinten uralja a kaszt erejét.
+CL-0914	Villám Gépmester – Nagymester	Gépmester	Villám	LEGENDÁS	8	8	4	8	0	4	Villám elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0915	Villám Gépmester – Legendás	Gépmester	Villám	MITIKUS	12	10	5	10	0	5	Villám elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0916	Árnyék Gépmester – Kezdő	Gépmester	Árnyék	KÖZÖNSÉGES	1	2	0	3	0	1	Árnyék elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Most ismerkedik a kaszt alapjaival.
+CL-0917	Árnyék Gépmester – Haladó	Gépmester	Árnyék	RITKA	3	4	0	6	0	2	Árnyék elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Már rutinosan használja a kaszt képességeit.
+CL-0918	Árnyék Gépmester – Mester	Gépmester	Árnyék	EPIKUS	5	6	0	9	0	3	Árnyék elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mesteri szinten uralja a kaszt erejét.
+CL-0919	Árnyék Gépmester – Nagymester	Gépmester	Árnyék	LEGENDÁS	8	8	0	12	0	4	Árnyék elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0920	Árnyék Gépmester – Legendás	Gépmester	Árnyék	MITIKUS	12	10	0	15	0	5	Árnyék elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0921	Fény Gépmester – Kezdő	Gépmester	Fény	KÖZÖNSÉGES	1	2	0	2	0	2	Fény elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Most ismerkedik a kaszt alapjaival.
+CL-0922	Fény Gépmester – Haladó	Gépmester	Fény	RITKA	3	4	0	4	0	4	Fény elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Már rutinosan használja a kaszt képességeit.
+CL-0923	Fény Gépmester – Mester	Gépmester	Fény	EPIKUS	5	6	0	6	0	6	Fény elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mesteri szinten uralja a kaszt erejét.
+CL-0924	Fény Gépmester – Nagymester	Gépmester	Fény	LEGENDÁS	8	8	0	8	0	8	Fény elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0925	Fény Gépmester – Legendás	Gépmester	Fény	MITIKUS	12	10	0	10	0	10	Fény elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0926	Vér Gépmester – Kezdő	Gépmester	Vér	KÖZÖNSÉGES	1	3	0	2	0	1	Vér elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Most ismerkedik a kaszt alapjaival.
+CL-0927	Vér Gépmester – Haladó	Gépmester	Vér	RITKA	3	6	0	4	0	2	Vér elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Már rutinosan használja a kaszt képességeit.
+CL-0928	Vér Gépmester – Mester	Gépmester	Vér	EPIKUS	5	9	0	6	0	3	Vér elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mesteri szinten uralja a kaszt erejét.
+CL-0929	Vér Gépmester – Nagymester	Gépmester	Vér	LEGENDÁS	8	12	0	8	0	4	Vér elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0930	Vér Gépmester – Legendás	Gépmester	Vér	MITIKUS	12	15	0	10	0	5	Vér elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0931	Méreg Gépmester – Kezdő	Gépmester	Méreg	KÖZÖNSÉGES	1	2	0	3	0	1	Méreg elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Most ismerkedik a kaszt alapjaival.
+CL-0932	Méreg Gépmester – Haladó	Gépmester	Méreg	RITKA	3	4	0	6	0	2	Méreg elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Már rutinosan használja a kaszt képességeit.
+CL-0933	Méreg Gépmester – Mester	Gépmester	Méreg	EPIKUS	5	6	0	9	0	3	Méreg elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mesteri szinten uralja a kaszt erejét.
+CL-0934	Méreg Gépmester – Nagymester	Gépmester	Méreg	LEGENDÁS	8	8	0	12	0	4	Méreg elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0935	Méreg Gépmester – Legendás	Gépmester	Méreg	MITIKUS	12	10	0	15	0	5	Méreg elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0936	Szél Gépmester – Kezdő	Gépmester	Szél	KÖZÖNSÉGES	1	2	1	2	0	1	Szél elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Most ismerkedik a kaszt alapjaival.
+CL-0937	Szél Gépmester – Haladó	Gépmester	Szél	RITKA	3	4	2	4	0	2	Szél elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Már rutinosan használja a kaszt képességeit.
+CL-0938	Szél Gépmester – Mester	Gépmester	Szél	EPIKUS	5	6	3	6	0	3	Szél elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mesteri szinten uralja a kaszt erejét.
+CL-0939	Szél Gépmester – Nagymester	Gépmester	Szél	LEGENDÁS	8	8	4	8	0	4	Szél elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0940	Szél Gépmester – Legendás	Gépmester	Szél	MITIKUS	12	10	5	10	0	5	Szél elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0941	Föld Gépmester – Kezdő	Gépmester	Föld	KÖZÖNSÉGES	1	2	0	2	1	1	Föld elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Most ismerkedik a kaszt alapjaival.
+CL-0942	Föld Gépmester – Haladó	Gépmester	Föld	RITKA	3	4	0	4	2	2	Föld elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Már rutinosan használja a kaszt képességeit.
+CL-0943	Föld Gépmester – Mester	Gépmester	Föld	EPIKUS	5	6	0	6	3	3	Föld elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mesteri szinten uralja a kaszt erejét.
+CL-0944	Föld Gépmester – Nagymester	Gépmester	Föld	LEGENDÁS	8	8	0	8	4	4	Föld elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0945	Föld Gépmester – Legendás	Gépmester	Föld	MITIKUS	12	10	0	10	5	5	Föld elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0946	Kristály Gépmester – Kezdő	Gépmester	Kristály	KÖZÖNSÉGES	1	2	0	2	0	2	Kristály elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Most ismerkedik a kaszt alapjaival.
+CL-0947	Kristály Gépmester – Haladó	Gépmester	Kristály	RITKA	3	4	0	4	0	4	Kristály elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Már rutinosan használja a kaszt képességeit.
+CL-0948	Kristály Gépmester – Mester	Gépmester	Kristály	EPIKUS	5	6	0	6	0	6	Kristály elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mesteri szinten uralja a kaszt erejét.
+CL-0949	Kristály Gépmester – Nagymester	Gépmester	Kristály	LEGENDÁS	8	8	0	8	0	8	Kristály elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0950	Kristály Gépmester – Legendás	Gépmester	Kristály	MITIKUS	12	10	0	10	0	10	Kristály elemű gépmester. Csapdákat és mechanikus szerkezeteket bevető feltaláló. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0951	Tűz Démonvadász – Kezdő	Démonvadász	Tűz	KÖZÖNSÉGES	1	3	2	1	0	0	Tűz elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Most ismerkedik a kaszt alapjaival.
+CL-0952	Tűz Démonvadász – Haladó	Démonvadász	Tűz	RITKA	3	6	4	2	0	0	Tűz elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Már rutinosan használja a kaszt képességeit.
+CL-0953	Tűz Démonvadász – Mester	Démonvadász	Tűz	EPIKUS	5	9	6	3	0	0	Tűz elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mesteri szinten uralja a kaszt erejét.
+CL-0954	Tűz Démonvadász – Nagymester	Démonvadász	Tűz	LEGENDÁS	8	12	8	4	0	0	Tűz elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0955	Tűz Démonvadász – Legendás	Démonvadász	Tűz	MITIKUS	12	15	10	5	0	0	Tűz elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0956	Jég Démonvadász – Kezdő	Démonvadász	Jég	KÖZÖNSÉGES	1	2	2	1	1	0	Jég elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Most ismerkedik a kaszt alapjaival.
+CL-0957	Jég Démonvadász – Haladó	Démonvadász	Jég	RITKA	3	4	4	2	2	0	Jég elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Már rutinosan használja a kaszt képességeit.
+CL-0958	Jég Démonvadász – Mester	Démonvadász	Jég	EPIKUS	5	6	6	3	3	0	Jég elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mesteri szinten uralja a kaszt erejét.
+CL-0959	Jég Démonvadász – Nagymester	Démonvadász	Jég	LEGENDÁS	8	8	8	4	4	0	Jég elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0960	Jég Démonvadász – Legendás	Démonvadász	Jég	MITIKUS	12	10	10	5	5	0	Jég elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0961	Villám Démonvadász – Kezdő	Démonvadász	Villám	KÖZÖNSÉGES	1	2	3	1	0	0	Villám elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Most ismerkedik a kaszt alapjaival.
+CL-0962	Villám Démonvadász – Haladó	Démonvadász	Villám	RITKA	3	4	6	2	0	0	Villám elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Már rutinosan használja a kaszt képességeit.
+CL-0963	Villám Démonvadász – Mester	Démonvadász	Villám	EPIKUS	5	6	9	3	0	0	Villám elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mesteri szinten uralja a kaszt erejét.
+CL-0964	Villám Démonvadász – Nagymester	Démonvadász	Villám	LEGENDÁS	8	8	12	4	0	0	Villám elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0965	Villám Démonvadász – Legendás	Démonvadász	Villám	MITIKUS	12	10	15	5	0	0	Villám elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0966	Árnyék Démonvadász – Kezdő	Démonvadász	Árnyék	KÖZÖNSÉGES	1	2	2	2	0	0	Árnyék elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Most ismerkedik a kaszt alapjaival.
+CL-0967	Árnyék Démonvadász – Haladó	Démonvadász	Árnyék	RITKA	3	4	4	4	0	0	Árnyék elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Már rutinosan használja a kaszt képességeit.
+CL-0968	Árnyék Démonvadász – Mester	Démonvadász	Árnyék	EPIKUS	5	6	6	6	0	0	Árnyék elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mesteri szinten uralja a kaszt erejét.
+CL-0969	Árnyék Démonvadász – Nagymester	Démonvadász	Árnyék	LEGENDÁS	8	8	8	8	0	0	Árnyék elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0970	Árnyék Démonvadász – Legendás	Démonvadász	Árnyék	MITIKUS	12	10	10	10	0	0	Árnyék elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0971	Fény Démonvadász – Kezdő	Démonvadász	Fény	KÖZÖNSÉGES	1	2	2	1	0	1	Fény elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Most ismerkedik a kaszt alapjaival.
+CL-0972	Fény Démonvadász – Haladó	Démonvadász	Fény	RITKA	3	4	4	2	0	2	Fény elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Már rutinosan használja a kaszt képességeit.
+CL-0973	Fény Démonvadász – Mester	Démonvadász	Fény	EPIKUS	5	6	6	3	0	3	Fény elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mesteri szinten uralja a kaszt erejét.
+CL-0974	Fény Démonvadász – Nagymester	Démonvadász	Fény	LEGENDÁS	8	8	8	4	0	4	Fény elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0975	Fény Démonvadász – Legendás	Démonvadász	Fény	MITIKUS	12	10	10	5	0	5	Fény elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0976	Vér Démonvadász – Kezdő	Démonvadász	Vér	KÖZÖNSÉGES	1	3	2	1	0	0	Vér elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Most ismerkedik a kaszt alapjaival.
+CL-0977	Vér Démonvadász – Haladó	Démonvadász	Vér	RITKA	3	6	4	2	0	0	Vér elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Már rutinosan használja a kaszt képességeit.
+CL-0978	Vér Démonvadász – Mester	Démonvadász	Vér	EPIKUS	5	9	6	3	0	0	Vér elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mesteri szinten uralja a kaszt erejét.
+CL-0979	Vér Démonvadász – Nagymester	Démonvadász	Vér	LEGENDÁS	8	12	8	4	0	0	Vér elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0980	Vér Démonvadász – Legendás	Démonvadász	Vér	MITIKUS	12	15	10	5	0	0	Vér elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0981	Méreg Démonvadász – Kezdő	Démonvadász	Méreg	KÖZÖNSÉGES	1	2	2	2	0	0	Méreg elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Most ismerkedik a kaszt alapjaival.
+CL-0982	Méreg Démonvadász – Haladó	Démonvadász	Méreg	RITKA	3	4	4	4	0	0	Méreg elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Már rutinosan használja a kaszt képességeit.
+CL-0983	Méreg Démonvadász – Mester	Démonvadász	Méreg	EPIKUS	5	6	6	6	0	0	Méreg elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mesteri szinten uralja a kaszt erejét.
+CL-0984	Méreg Démonvadász – Nagymester	Démonvadász	Méreg	LEGENDÁS	8	8	8	8	0	0	Méreg elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0985	Méreg Démonvadász – Legendás	Démonvadász	Méreg	MITIKUS	12	10	10	10	0	0	Méreg elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0986	Szél Démonvadász – Kezdő	Démonvadász	Szél	KÖZÖNSÉGES	1	2	3	1	0	0	Szél elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Most ismerkedik a kaszt alapjaival.
+CL-0987	Szél Démonvadász – Haladó	Démonvadász	Szél	RITKA	3	4	6	2	0	0	Szél elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Már rutinosan használja a kaszt képességeit.
+CL-0988	Szél Démonvadász – Mester	Démonvadász	Szél	EPIKUS	5	6	9	3	0	0	Szél elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mesteri szinten uralja a kaszt erejét.
+CL-0989	Szél Démonvadász – Nagymester	Démonvadász	Szél	LEGENDÁS	8	8	12	4	0	0	Szél elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0990	Szél Démonvadász – Legendás	Démonvadász	Szél	MITIKUS	12	10	15	5	0	0	Szél elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0991	Föld Démonvadász – Kezdő	Démonvadász	Föld	KÖZÖNSÉGES	1	2	2	1	1	0	Föld elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Most ismerkedik a kaszt alapjaival.
+CL-0992	Föld Démonvadász – Haladó	Démonvadász	Föld	RITKA	3	4	4	2	2	0	Föld elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Már rutinosan használja a kaszt képességeit.
+CL-0993	Föld Démonvadász – Mester	Démonvadász	Föld	EPIKUS	5	6	6	3	3	0	Föld elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mesteri szinten uralja a kaszt erejét.
+CL-0994	Föld Démonvadász – Nagymester	Démonvadász	Föld	LEGENDÁS	8	8	8	4	4	0	Föld elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-0995	Föld Démonvadász – Legendás	Démonvadász	Föld	MITIKUS	12	10	10	5	5	0	Föld elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.
+CL-0996	Kristály Démonvadász – Kezdő	Démonvadász	Kristály	KÖZÖNSÉGES	1	2	2	1	0	1	Kristály elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Most ismerkedik a kaszt alapjaival.
+CL-0997	Kristály Démonvadász – Haladó	Démonvadász	Kristály	RITKA	3	4	4	2	0	2	Kristály elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Már rutinosan használja a kaszt képességeit.
+CL-0998	Kristály Démonvadász – Mester	Démonvadász	Kristály	EPIKUS	5	6	6	3	0	3	Kristály elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mesteri szinten uralja a kaszt erejét.
+CL-0999	Kristály Démonvadász – Nagymester	Démonvadász	Kristály	LEGENDÁS	8	8	8	4	0	4	Kristály elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Legendás hírű nagymester, aki egy egész csapatot képes vezetni.
+CL-1000	Kristály Démonvadász – Legendás	Démonvadász	Kristály	MITIKUS	12	10	10	5	0	5	Kristály elemű démonvadász. Démonok és sötét lények ellen edzett, kegyetlen harcos. Mitikus hatalmú kaszt, amelynek erejét kevesen élik túl.

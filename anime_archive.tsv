@@ -1,0 +1,51 @@
+ÁRNYAK	SH-001	Igris	Árnyék Parancsnok	Hűséges	Sung Jinwoo első igazi árnyékkatonája, a Vörös Parancsnok Igris, aki a kasztváltási küldetés során mérte össze erejét vele, majd hűséget esküdött neki.	Kardpárbaj, Vörös aura, Lovagi védelem, Árnyék visszahívás
+ÁRNYAK	SH-002	Beru	Árnyék Marsall	Aktív	A Jeju-szigeti hangyák királya, aki Sung Jinwoo oldalán az árnyéksereg egyik legerősebb marsalljává vált.	Hangya-karok, Méreg, Sebességroham, Regeneráció
+ÁRNYAK	SH-003	Iron	Árnyék Elit Katona	Aktív	Kim Sangshik árnyékából született páncélos katona, aki pajzsként védi a gazdáját az első sorban.	Pajzs fal, Földrengés csapás, Provokáció
+ÁRNYAK	SH-004	Tusk	Árnyék Varázsló	Aktív	Az ork fősámán árnyéka, aki tűz- és villámvarázslatával támogatja az árnyéksereget a háttérből.	Tűzlabda, Láncvillám, Varázskör
+ÁRNYAK	SH-005	Tank	Árnyék Bestia	Aktív	Hatalmas medve alakú árnyékőr, amely az ellenség sorait töri át a csata kezdetén.	Robbanásos roham, Páncélbőr, Földrengés
+ÁRNYAK	SH-006	Kaisel	Árnyék Wyvern	Aktív	A Démon Kastély wyvernje, aki Jinwoo hűséges repülő hátasa lett a harcok után.	Repülés, Szárnycsapás, Lélegzet támadás
+ÁRNYAK	SH-007	Bellion	Árnyék Főmarsall	Aktív	Ashborn egykori jobbkeze, az árnyéksereg legelső és legerősebb marsallja, aki a végső csatában is harcol.	Végzet kard, Árnyékvillám, Seregparancsnokság
+ÁRNYAK	SH-008	Greed	Árnyék Katona	Aktív	Hwang Dongsoo árnyékából született harcos, aki a zsákmány megszerzésére és az ellenfél kifosztására specializálódott.	Zsákmánylánc, Kettős penge, Ragadozó szellem
+VADÁSZOK	HU-001	Sung Jinwoo	E-rang → S-rang	Főhős	A világ leggyengébb E-rangú vadásza, aki a Dupla Kapuban megszerzi a Rendszert, és az Árnyék Monarcha erejével tér vissza.	Rendszer, Árnyék kivonás, Felszívás, Fokozatlan fejlődés
+VADÁSZOK	HU-002	Cha Hae-In	S-rang	Aktív	A Hunters Guild alelnöke és Korea egyik legjobb kardforgatója, akinek különleges szaglása minden vadászt megtéveszt.	Villámgyors kard, Szagérzékelés, Mana robbanás
+VADÁSZOK	HU-003	Baek Yoonho	S-rang	Aktív	A Hunters Guild céhmestere, akinek dühében fehér tigrissé változik a teste, és puszta kézzel tép szét mindent.	Fehér tigris átváltozás, Fenevad erő, Villám reflexek
+VADÁSZOK	HU-004	Choi Jong-In	S-rang	Aktív	A Hunters Guild másik erőssége és Korea legjobb tűzmágusa, aki a hátvonalról égeti fel a kaput.	Tűzvihar, Lángpáncél, Meteor
+VADÁSZOK	HU-005	Go Gunhee	S-rang	Nyugalmazott	A Vadász Szövetség elnöke és Korea legidősebb S-rangú vadásza, aki a háttérből irányítja a rendszert.	Tapasztalat, Vezetői tekintély, Manaérzékelés
+VADÁSZOK	HU-006	Woo Jinchul	A-rang	Aktív	A Vadász Szövetség megfigyelőcsoportjának vezetője, aki mindig higgadt és pontosan teljesíti a parancsokat.	Könnyű páncél, Ellenőrzés, Gyors támadás
+VADÁSZOK	HU-007	Yoo Jinho	D-rang	Aktív	Jinwoo hűséges barátja és az Ahjin Guild alelnöke, aki sosem adja fel, még ha a fizikai ereje korlátozott is.	Pajzs, Kitartás, Üzleti érzék
+VADÁSZOK	HU-008	Lee Joohee	B-rang	Aktív	Jinwoo gyerekkori barátja és gyógyító vadász, aki a Dupla Kapu után visszavonult a frontvonalról.	Gyógyítás, Védőpajzs, Mana átadás
+VADÁSZOK	HU-009	Song Chi-Yul	C-rang	Aktív	Jinwoo első gyűjtőcsapatának vezetője, egy tapasztalt kardforgató, aki a kapuban is helyt áll.	Kardmesterség, Csapatvezetés
+VADÁSZOK	HU-010	Hwang Dongsoo	S-rang	Ellenséges	Hwang Dongsuk bátyja, az amerikai Scavenger Guild S-rangú vadásza, aki bosszút esküdött Jinwoo ellen.	Óriási erő, Pusztító ököl, Gyűlölet aura
+VADÁSZOK	HU-011	Thomas Andre	S-rang (Nemzeti)	Aktív	A Scavenger Guild céhmestere és az USA legerősebb vadásza, akit Goliathként ismer a világ.	Goliath páncél, Földrengés ököl, Abszolút védelem
+VADÁSZOK	HU-012	Liu Zhigang	S-rang (Nemzeti)	Aktív	Kína legendás Nemzeti Szintű vadásza, aki a Monarchák elleni harcban is megállja a helyét.	Kardvihar, Sárkány technika, Villám lépés
+VADÁSZOK	HU-013	Sung Il-Hwan	S-rang	Visszatért	Jinwoo édesapja, aki egy kapu tragédiája után tíz évre eltűnt, majd az árnyékok világából tért vissza.	Kardmesterség, Tapasztalat, Túlélés
+VADÁSZOK	HU-014	Kang Taeshik	C-rang	Börtönben	Sorozatgyilkos vadász, aki a Büntetőzónában próbálta megölni Jinwoót, de alulmaradt vele szemben.	Leshely, Kettős penge, Orvtámadás
+SZÖRNYEK	MO-001	A Kőszobor (Isten szobra)	S-rang	Elpusztítva	A Dupla Kapu őrzője, amely elsőként ébreszti fel Jinwoo Rendszerét, és aki elől csak kevesen menekülnek meg.	Kőöklök, Isteni ítélet, Feltartóztathatatlan erő
+SZÖRNYEK	MO-002	Baruka	A-rang	Legyőzve	A Vörös Kapu jégtündér vezére, aki fagyasztó varázslattal uralta a havas erdőt és a farkascsapatát.	Jégvarázs, Fagyos penge, Farkascsapat
+SZÖRNYEK	MO-003	Kamish	S-rang	Elpusztítva	A világ legelső S-rangú kapujából előbújt sárkány, akinek a fogából készült a híres Kamish haragja tőr.	Sárkánylehelet, Pikkelypáncél, Földi csapás
+SZÖRNYEK	MO-004	A Hangyák Királya (Beru)	S-rang	Árnyékká vált	A Jeju-szigeti hangyák királya, a vadászok rémálma, akit végül Jinwoo győz le és árnyékként szolgál tovább.	Óriási sebesség, Savas karmok, Regeneráció
+SZÖRNYEK	MO-005	A Démon Király	A-rang	Legyőzve	A Démon Kastély ura, aki a gyógyítóital receptjét és a kastély titkait őrizte.	Démoni erő, Tűzvarázs, Királyi tekintély
+SZÖRNYEK	MO-006	Kőgólem őrszem	C-rang	Aktív	A C-rangú kapuk nehéz, lomha őre, amely a földből kikelve zúzza szét a betolakodókat.	Kőököl, Földrengés, Páncélbőr
+SZÖRNYEK	MO-007	Vérfarkas alfa	D-rang	Aktív	A vérfarkas falka vezetője, amely a D-rangú kapuk éjszakai vadásza.	Falkahívás, Vérszag követés, Vad roham
+SZÖRNYEK	MO-008	Ork harcos	B-rang	Aktív	A B-rangú kapuk fegyelmezett gyalogosa, aki csapatban támad és nem hátrál meg.	Csatabárd, Harci kiáltás, Csapattaktika
+SZÖRNYEK	MO-009	Démon őr	A-rang	Aktív	A Démon Kastély kapujának páncélos őre, aki tűzzel és nehéz fegyverekkel védi a bejáratot.	Tűzkard, Pajzsfal, Démoni erő
+SZÖRNYEK	MO-010	Goblin felderítő	E-rang	Aktív	Az E-rangú kapuk gyenge, de ravasz felderítője, aki csapdákkal és létszámfölényben támad.	Fürgeség, Csapda, Csoportos támadás
+MONARCHÁK	MC-001	Ashborn	Árnyék Monarcha	Jinwoo erejében él	Az Árnyék Monarchája, a Rendszer létrehozója és Jinwoo elődje, aki saját erejét adta át neki, hogy legyőzze a Monarchákat.	Árnyék kivonás, Végtelen feltámadás, Sötét sereg
+MONARCHÁK	MC-002	Antares	Pusztítás Monarchája	Ellenséges	A sárkányok ura és a Pusztítás Monarchája, aki a történet végső ellenségeként tűzzel borítja a világot.	Pusztító láng, Sárkánypáncél, Végső csapás
+MONARCHÁK	MC-003	Rakan	Vadak Monarchája	Ellenséges	A fenevadak uralkodója, aki hatalmas állati erővel és ösztönnel harcol, és sosem hátrál meg.	Fenevad átváltozás, Ösztön, Földrengés
+MONARCHÁK	MC-004	Querehsha	Ragály Monarchája	Ellenséges	A betegségek és mérgek úrnője, aki ragályos varázslattal gyengíti és fertőzi meg ellenfeleit.	Méregfelhő, Járvány, Rovar sereg
+MONARCHÁK	MC-005	A Fagy Monarchája	Fagy Monarchája	Ellenséges	A jéggel borított északi területek ura, aki abszolút faggyal dermeszti meg az ellenfeleit.	Abszolút fagy, Jégpáncél, Hóvihar
+VILÁG	WL-001	A Rendszer	Égi rendszer	Aktív	A titokzatos rendszer, amely küldetésekkel, szintekkel és jutalmakkal irányítja Jinwoo fejlődését.	Küldetés generálás, Szintlépés, Jutalom kiosztás, Értesítések
+VILÁG	WL-002	Az Árnyékvilág	Dimenzió	Aktív	A halottak árnyékainak birodalma, ahonnan Jinwoo serege és az Árnyék Monarcha ereje származik.	Árnyék idézés, Feltámasztás, Sötét energia
+VILÁG	WL-003	Az Uralkodók	Ősi faj	Aktív	A Monarchák ellen harcoló ősi védelmezők, akik az emberiség oldalán avatkoznak be a végső csatába.	Isteni erő, Fényvarázs, Újjászületés
+VILÁG	WL-004	Kamish haragja	S-rang fegyver	Aktív	Kamish fogából kovácsolt legendás tőr, amelynek éle még a legerősebb szörnyek páncélját is átvágja.	Áthatoló penge, Sárkány méreg, Sötét éle
+MANGÁK	MG-001	Solo Leveling	9.0 / 10	Befejezett	A világ leggyengébb E-rangú vadásza, Sung Jinwoo megszerzi a Rendszert, és árnyékokat idézve küzd meg a kapuk és a Monarchák ellen.	Árnyék sereg, Rendszer, Szintlépés, Végső csata
+MANGÁK	MG-002	Jujutsu Kaisen	8.9 / 10	Futó	Itadori Yuuji szervezetébe kerül Sukuna ujja, ezért a Jujutsu Főiskolán tanul meg harcolni az átkok és átokszellemek ellen.	Átokenergia, Domain kiterjesztés, Fekete villám, Sükuna
+MANGÁK	MG-003	Demon Slayer	8.6 / 10	Befejezett	A Kimetsu no Yaiba történetében Kamado Tanjiro a Démonölők csapatához csatlakozik, hogy megtalálja a családját lemészároló démont és visszaváltoztassa húgát, Nezukót.	Lélegzetstílusok, Démonölő kard, Hashira, Nap légzés
+MANGÁK	MG-004	One Piece	9.2 / 10	Futó	Monkey D. Luffy kalózkalózokból álló legénységével a Grand Line-on hajózik, hogy megtalálja az egyszer s mindenkorra elrejtett kincset, a One Piece-et.	Gumigumi gyümölcs, Haki, Legénység, Császár titulus
+MANGÁK	MG-005	Naruto	8.7 / 10	Befejezett	Uzumaki Naruto, a Kilencfarkú róka hordozója, eltökéli, hogy Hokage lesz, és elismerést szerez a falujában.	Csakra, Ninjutsu, Kilencfarkú, Rasengan
+MANGÁK	MG-006	Attack on Titan	9.1 / 10	Befejezett	Eren Yeager a falakon belül élő emberiségért harcol a titánok ellen, miközben egyre több titkot tud meg a falakon túli világról.	Titán erő, ODM felszerelés, Falak, Alapítás titán
+MANGÁK	MG-007	Chainsaw Man	8.7 / 10	Futó	Denji, a fűrészember démonnal szerződött vadász, aki a szegénységből menekülve a Démonvadász Biztonsági Osztályhoz szegődik.	Ördögök, Fűrészember, Vérszerződés, Makima
+MANGÁK	MG-008	Hunter x Hunter	9.2 / 10	Szünetel	Gon Freecss édesapja nyomába eredve nekiindul a Vadászvizsgának, ahol a Nen nevű képességrendszer és a világ legveszélyesebb kihívásai várnak rá.	Nen, Képességrendszer, Vadászvizsga, Chimera Hangyák
+MANGÁK	MG-009	Fullmetal Alchemist	9.5 / 10	Befejezett	Edward és Alphonse Elric az alkímia tiltott határát átlépve a Bölcsek köve nyomába erednek, hogy visszaszerezzék elvesztett testüket.	Alkímia, Bölcsek köve, Homunkuluszok, Körkörös átalakítás
+MANGÁK	MG-010	Death Note	9.0 / 10	Befejezett	Yagami Light megtalálja a Haláljegyzetet, amellyel bárkit megölhet, és szembeszáll a zseniális nyomozóval, L-lel.	Haláljegyzet, Shinigami, Elmejáték, L

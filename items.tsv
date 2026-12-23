@@ -1,0 +1,14 @@
+IT-001	Kamish haragja	Fegyver	S-rang	1250000	0	Kamish fogából kovácsolt legendás tőr, amelynek éle még a sárkányok páncélját is átvágja.	Támadás +120, Kritikus esély +15%
+IT-002	Baruka tőre	Fegyver	A-rang	320000	0	A Vörös Kapu jégtündér vezérének fagyos pengéje, amely lassítja a megsebzett ellenfeleket.	Támadás +65, Sebesség +10, Fagy sebzés
+IT-003	Kasaka méregfoga	Fegyver	C-rang	45000	1	Kasaka kígyó démon fogából faragott tőr, amelynek mérge a sebekbe jutva gyengíti az ellenfelet.	Támadás +25, Méreg sebzés 5 mp-ig
+IT-004	Knight Killer	Fegyver	B-rang	95000	1	Nehéz páncéltörő tőr, amelyet a B-rangú kapuk őrei ellen kovácsoltak.	Támadás +40, Páncéltörés +20%
+IT-005	Árnyék páncél	Páncél	A-rang	280000	0	Sűrű árnyékból szőtt páncél, amely elnyeli a fizikai támadások egy részét.	Védelem +80, Életerő +150
+IT-006	Démon Király koronája	Kiegészítő	A-rang	350000	0	A Démon Kastély urának koronája, amely a viselő manáját és varázserejét növeli.	Intelligencia +15, Mana +120
+IT-007	Élet ital	Fogyóeszköz	B-rang	12000	2	Sűrű vörös főzet, amely azonnal helyreállítja a kimerült életerőt.	Életerő +30% azonnal
+IT-008	Mana ital	Fogyóeszköz	C-rang	6000	3	Kék színű, hideg ital, amely gyorsan feltölti a mana tartalékokat.	Mana +30% azonnal
+IT-009	Kasztváltó kő	Különleges	S-rang	500000	0	Az Azonnali Dungeon jutalma; segítségével a harcos új kasztot választhat.	Kasztváltás, Stat pont +3
+IT-010	Jeju hangya páncél	Páncél	S-rang	750000	0	A Jeju-szigeti hangyák kitinjéből készült páncél, amely rendkívül ellenálló és könnyű.	Védelem +140, Sebesség +15
+IT-011	Sárkány pikkely	Anyag	S-rang	180000	2	Kamish egyik pikkelye; kovácsmesterekkel különleges fegyverek alapanyagává tehető.	Kovácsolási alapanyag
+IT-012	Igris jelvénye	Kiegészítő	B-rang	110000	1	A Vörös Parancsnok jelvénye, amelyet az árnyéksereg tiszteletére viselnek.	Erő +8, Ügyesség +8
+IT-013	Vörös Kapu térkép	Térkép	C-rang	25000	1	Kézzel rajzolt térkép a Vörös Kapu erdejéről, amely jelzi a jégtündérek táborát.	Vörös Kapu útvonal felfedve
+IT-014	Gyógyfőzet	Fogyóeszköz	D-rang	2500	5	Egyszerű gyógynövényekből főzött ital, amely kisebb sebeket zár be.	Életerő +80 azonnal

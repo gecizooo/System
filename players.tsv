@@ -1,0 +1,20 @@
+FRIEND	Cha Hae-In	S-rang	85	0	Aktív	A Hunters Guild alelnöke és Korea egyik legjobb kardforgatója, Jinwoo egyik legfontosabb szövetségese.	Villámgyors kard, Szagérzékelés, Mana robbanás
+FRIEND	Yoo Jinho	D-rang	22	0	Aktív	Jinwoo hűséges barátja és az Ahjin Guild alelnöke, aki minden helyzetben kiáll mellette.	Pajzs, Kitartás, Üzleti érzék
+FRIEND	Lee Joohee	B-rang	41	0	Aktív	Jinwoo gyerekkori barátja és gyógyító vadász, aki a Dupla Kapu után visszavonult a frontvonalról.	Gyógyítás, Védőpajzs, Mana átadás
+FRIEND	Woo Jinchul	A-rang	58	0	Aktív	A Vadász Szövetség megfigyelőcsoportjának vezetője, aki a Rendszerrel kapcsolatos nyomozásban segít.	Könnyű páncél, Ellenőrzés, Gyors támadás
+FRIEND	Baek Yoonho	S-rang	80	0	Aktív	A Hunters Guild céhmestere, akinek dühében fehér tigrissé változik a teste; megbízható szövetséges.	Fehér tigris átváltozás, Fenevad erő, Villám reflexek
+FRIEND	Go Gunhee	S-rang	90	0	Aktív	A Vadász Szövetség elnöke, aki a háttérből támogatja Jinwoót és az árnyéksereg ügyét.	Tapasztalat, Vezetői tekintély, Manaérzékelés
+ENEMY	Hwang Dongsoo	S-rang	79	125000	Ellenséges	Hwang Dongsuk bátyja, az amerikai Scavenger Guild S-rangú vadásza, aki bosszút akar állni Jinwoón.	Óriási erő, Pusztító ököl, Gyűlölet aura
+ENEMY	Kang Taeshik	C-rang	34	35000	Börtönben	Sorozatgyilkos vadász, aki a Büntetőzónában próbálta megölni Jinwoót, de alulmaradt.	Leshely, Kettős penge, Orvtámadás
+ENEMY	Hwang Dongsuk	C-rang	31	28000	Legyőzve	A rabló vadászcsapat vezetője, aki gyenge vadászokat használt fel a kapukban, míg Jinwoo véget nem vetett neki.	Csapdák, Csapatmunka, Aljas támadás
+ENEMY	Thomas Andre	S-rang (Nemzeti)	96	250000	Rivális	A Scavenger Guild céhmestere és az USA legerősebb vadásza, Goliath; kezdetben ellenséges rivális.	Goliath páncél, Földrengés ököl, Abszolút védelem
+NEMESIS	Antares	Pusztítás Monarchája	120	5000000	Ellenséges	A sárkányok ura és a Pusztítás Monarchája, a történet végső ellensége, aki tűzzel borítja el a világot.	Pusztító láng, Sárkánypáncél, Végső csapás
+NEMESIS	A Kőszobor (Isten szobra)	S-rang	70	800000	Elpusztítva	A Dupla Kapu őrzője, amely elsőként ébreszti fel Jinwoo Rendszerét, és aki elől csak kevesen menekülnek meg.	Kőöklök, Isteni ítélet, Feltartóztathatatlan erő
+NEMESIS	Baruka	A-rang	64	300000	Legyőzve	A Vörös Kapu jégtündér vezére, aki fagyasztó varázslattal uralta a havas erdőt és a farkascsapatát.	Jégvarázs, Fagyos penge, Farkascsapat
+NEMESIS	A Hangyák Királya (Beru)	S-rang	88	1500000	Legyőzve	A Jeju-szigeti hangyák királya, a vadászok rémálma, aki végül Jinwoo árnyékseregének marsallja lett.	Óriási sebesség, Savas karmok, Regeneráció
+NEMESIS	A Démon Király	A-rang	66	350000	Legyőzve	A Démon Kastély ura, aki a gyógyítóital receptjét és a kastély sötét titkait őrizte.	Démoni erő, Tűzvarázs, Királyi tekintély
+BOT	Rendszer Őrszem	Bot	1	500	Aktív	Automatizált Rendszer-ellenőr, amely a küldetések és szintlépések helyességét figyeli.	Naplózás, Értesítés, Szabályellenőrzés
+BOT	Árnyék Gyakorlóbábú	Bot	15	1200	Aktív	Az árnyéksereg edzőbotja, amely ellen a harcosok a kombókat és az árnyékparancsokat gyakorolják.	Ismételhető támadás, Védekezés, Visszajelzés
+BOT	Kapu Szimulátor	Bot	25	2500	Aktív	Véletlenszerű kapukat és ellenfeleket generáló tesztbot a küldetések és a harc egyensúlyának ellenőrzésére.	Kapu generálás, Szint szimuláció, Véletlen loot
+BOT	Bounty Tracker Bot	Bot	10	1500	Aktív	A játékosok bounty értékét és kategóriáit nyilvántartó bot, amely a ranglistát is frissíti.	Bounty követés, Kategória frissítés, Rangsor
+BOT	Piac Bot	Bot	12	800	Aktív	Az árnyékpiac automatizált kereskedője, aki tárgyakat, információt és ritka küldetéseket kínál.	Ajánlatadás, Készletkezelés, Alkudozás

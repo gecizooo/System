@@ -1,0 +1,104 @@
+# KAPU TERKEP - Turtle script
+# Parancsok: fd/bk, lt/rt, pu/pd, wall, floor, start, exit, enemy, treasure
+clear
+
+# Kulso fal (32x24 racs)
+home
+left 90
+forward 12
+left 90
+forward 16
+right 180
+pendown
+wall
+forward 31
+right 90
+forward 23
+right 90
+forward 31
+right 90
+forward 23
+penup
+
+# Bal felso szoba (8x5)
+home
+left 90
+forward 10
+left 90
+forward 15
+right 180
+pendown
+repeat 2 {
+  forward 8
+  right 90
+  forward 5
+  right 90
+}
+penup
+
+# Jobb felso szoba (9x5)
+home
+left 90
+forward 10
+right 90
+forward 4
+pendown
+repeat 2 {
+  forward 9
+  right 90
+  forward 5
+  right 90
+}
+penup
+
+# Start a bal szobaban
+home
+left 90
+forward 8
+left 90
+forward 12
+start
+
+# Kijarat a jobb also sarokban
+home
+right 90
+forward 8
+left 90
+forward 12
+exit
+
+# Ellensegek es kincs
+home
+left 90
+forward 7
+right 90
+forward 9
+enemy
+right 180
+forward 21
+treasure
+back 3
+enemy
+
+home
+right 90
+forward 4
+right 90
+forward 4
+enemy
+right 180
+forward 8
+enemy
+
+# Valtozok, ciklus, elagazas
+let rooms = 2
+let i = 0
+repeat rooms {
+  i = i + 1
+}
+if i == 2 {
+  print "KAPU TERKEP GENERALVA"
+} else {
+  print "HIBA"
+}
+forward 2

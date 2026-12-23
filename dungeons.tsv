@@ -1,0 +1,12 @@
+GATE-01	Kékes Kapu	E-RANG	35	60	Goblin felderítő (E) x10; Goblin harcos (E) x4; Hobgoblin (E) x1	Párás erdei kapu, ahol a goblinok rajokban támadnak. Ajánlott szint: 1-3.
+GATE-02	Elhagyatott Bányakapu	D-RANG	12	45	Vérfarkas (D) x6; Vérfarkas alfa (D) x1; Bányarém (E) x8	Sötét bánya, ahol a farkasfalka a járatokban vadászik. Ajánlott szint: 4-8.
+GATE-03	Kőfal Katakomba	C-RANG	-8	50	Kőgólem (C) x5; Csontőr (D) x12	Hamarosan nyíló katakomba; a kőgólemek lassúak, de nagyon erősek. Ajánlott szint: 9-14.
+GATE-04	Ork Tábor	B-RANG	55	90	Ork harcos (B) x24; Ork sámán (B) x3; Ork főnök (B) x1	Erődített ork tábor a hegyek között; a sámánok gyógyítanak. Ajánlott szint: 15-22.
+GATE-05	Démon Őrtorony	A-RANG	20	120	Démon őr (A) x9; Tűzmágus démon (A) x2; Gargoyle (B) x6	Magas torony, ahol a démonok tűzzel védekeznek. Ajánlott szint: 23-32.
+GATE-06	Sárkány Fészke	S-RANG	5	180	Kamish (S) x1; Sárkányfióka (A) x4	A világ első S-rangú kapujának maradványa; Kamish lehelete mindent elpusztít. Ajánlott szint: 33-45.
+GATE-07	Vörös Kapu	B-RANG	80	150	Jégtündér harcos (B) x18; Jégfarkas (C) x8; Baruka (A) x1	Havas erdőbe nyíló kapu; aki belép, csak a kapu bezárása előtt juthat ki. Ajánlott szint: 15-25.
+GATE-08	Azonnali Dungeon	E-RANG	-25	40	Kőszobor őr (E) x3; Csapda (E) x6; Igris (B) x1	Kasztváltási küldetés helyszíne; a kijáratért meg kell küzdeni Igris lovaggal. Ajánlott szint: 1-5.
+GATE-09	Dupla Kapu	E-RANG	120	60	Isten szobra (S) x1; Kőszobor (D) x4	A lezárt tragédia helyszíne; a szobrok mozdulatlannak tűnnek, de figyelnek. Ajánlott szint: 1-3.
+GATE-10	Démon Kastély	A-RANG	45	120	Démon őr (A) x12; Gargoyle (B) x6; Démon Király (A) x1	A kastély termeiben a gyógyítóital receptje és a Démon Király vár. Ajánlott szint: 23-35.
+GATE-11	Jeju-sziget	S-RANG	-40	240	Hangya katona (A) x300; Hangya királynő (S) x1; A Hangyák Királya (S) x1	A sziget hangyabolyai ellepik a partot; a királynő és Beru uralja a fészket. Ajánlott szint: 36-50.
+GATE-12	Antares Barlangja	MONARCHA	-90	300	Antares (MONARCHA) x1; Lángwyvern (S) x6	A Pusztítás Monarchájának barlangja; a levegő is lángol. Ajánlott szint: 51+.
