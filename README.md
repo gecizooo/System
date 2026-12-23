@@ -167,3 +167,40 @@ kód<TAB>név<TAB>archetípus<TAB>elem<TAB>ritkaság<TAB>szükséges_szint<TAB>S
 
 A kiválasztott kaszt az állapotlapon az `OSZTÁLY:` sorban látszik; a `classes.tsv` szerkesztésével vagy bővítésével a kasztlista módosítható.
 # System
+
+## Android APK fordítása
+
+A projekt Androidra (`arm64-v8a`) a gyökérkönyvtárban lévő scripttel fordítható:
+
+```bash
+cd /home/mart/sdc1/AnimeSystem
+./build_android.sh
+# eredmény: SoloSystem.apk
+adb install -r SoloSystem.apk
+```
+
+A script a raylibet CMake + NDK toolchain segítségével statikus könyvtárként fordítja Androidra, majd `libmain.so`-t készít, az adatfájlokat és betűtípusokat az APK `assets/` mappájába csomagolja, végül `aapt2` + `zipalign` + `apksigner` segítségével aláírt APK-t állít elő. Nem kell hozzá Android Studio vagy Gradle.
+
+Szükséges:
+- Android NDK (r25b vagy újabb) – `ANDROID_NDK` / `ANDROID_NDK_HOME`, vagy automatikusan megtalálja a `/var/tmp/scp-build/.../android-ndk-r25b` helyen
+- Android SDK `platforms/android-33/android.jar` és `build-tools` (`aapt2`, `zipalign`, `apksigner`)
+- `cmake`, `python3`, `keytool` (JDK)
+- raylib 6.x forrás (`../raylib`, vagy `RAYLIB_PATH=/útvonal/raylib`)
+
+Ha az eszközök máshol vannak:
+
+```bash
+ANDROID_NDK=/útvonal/android-ndk \
+ANDROID_SDK=/útvonal/android-sdk \
+ANDROID_BUILD_TOOLS=/útvonal/build-tools/36.1.0 \
+RAYLIB_PATH=/útvonal/raylib \
+./build_android.sh
+```
+
+További részletek: `android/README.md`.
+
+Android-specifikus dolgok:
+- `main.cpp` Androidon nem vált könyvtárat; az adatfájlok és betűtípusok az APK `assets/` mappájából töltődnek (raylib `__wrap_fopen` + `LoadFileText`).
+- A `users.tsv` és `dungeons.tsv` mentése Androidon az alkalmazás belső tárhelyére történik.
+- A belépőpanelen az **ALAP FIÓK** gombbal érintőképernyőn is be lehet lépni (`sungjinwoo` / `shadow123`) – Androidon a raylib NativeActivity nem nyit automatikusan virtuális billentyűzetet a szövegmezőkhöz.
+- Az APK alapból `arm64-v8a` ABI-ra készül; más ABI-hoz állítsd az `ANDROID_ABI` változót (pl. `armeabi-v7a`, `x86_64`).

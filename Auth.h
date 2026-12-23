@@ -1,10 +1,10 @@
 #pragma once
 #include <cstdint>
-#include <fstream>
 #include <iomanip>
 #include <sstream>
 #include <string>
 #include <vector>
+#include "PlatformIO.h"
 
 // Egyszerű, determinisztikus jelszó-hash (FNV-1a 64 bit, fix sóval).
 // Nem kriptográfiailag erős, kizárólag játékos/offline belépéshez való.
@@ -37,8 +37,9 @@ struct UserStore {
 
     bool Load(const std::string& filename) {
         users.clear();
-        std::ifstream in(filename);
-        if (!in) return false;
+        std::string data = ReadTextFile(filename);
+        if (data.empty()) return false;
+        std::istringstream in(data);
         std::string line;
         while (std::getline(in, line)) {
             if (!line.empty() && line.back() == '\r') line.pop_back();
@@ -55,12 +56,11 @@ struct UserStore {
     }
 
     bool Save(const std::string& filename) const {
-        std::ofstream out(filename);
-        if (!out) return false;
+        std::ostringstream out;
         for (const auto& u : users) {
             out << u.first << '\t' << u.second << '\n';
         }
-        return true;
+        return WriteTextFile(filename, out.str());
     }
 
     bool Exists(const std::string& name) const {

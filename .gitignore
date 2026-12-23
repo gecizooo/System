@@ -2,3 +2,6 @@ anime_system
 users.tsv
 *.o
 *.log
+build/
+*.apk
+*.keystore

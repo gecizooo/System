@@ -5,9 +5,12 @@
 
 #include <iostream>
 #include <string>
+#if !defined(PLATFORM_ANDROID)
 #include <unistd.h>
 #include <limits.h>
+#endif
 
+#if !defined(PLATFORM_ANDROID)
 static void UseExecutableDirectory() {
     char buf[PATH_MAX];
     ssize_t n = readlink("/proc/self/exe", buf, sizeof(buf) - 1);
@@ -22,6 +25,7 @@ static void UseExecutableDirectory() {
         }
     }
 }
+#endif
 
 static int RunSelfTest() {
     SystemState state;
@@ -116,7 +120,9 @@ static int RunSelfTest() {
 }
 
 int main(int argc, char** argv) {
+#if !defined(PLATFORM_ANDROID)
     UseExecutableDirectory();
+#endif
 
     if (argc > 1 && std::string(argv[1]) == "--selftest") {
         return RunSelfTest();

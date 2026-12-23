@@ -219,6 +219,12 @@ struct AnimeUI {
             SubmitRegister(users);
             return;
         }
+        if (CheckCollisionPointRec(mouse, LoginQuickRect())) {
+            loginUser = "sungjinwoo";
+            loginPass = "shadow123";
+            SubmitLogin(users);
+            return;
+        }
     }
 
     bool CapturesKeyboard() const {
@@ -384,8 +390,9 @@ struct AnimeUI {
     static Rectangle LoginPanelRect()    { return Rectangle{190, 110, 420, 380}; }
     static Rectangle LoginUserRect()     { return Rectangle{218, 216, 364, 34}; }
     static Rectangle LoginPassRect()     { return Rectangle{218, 282, 364, 34}; }
-    static Rectangle LoginSubmitRect()   { return Rectangle{218, 340, 170, 36}; }
-    static Rectangle LoginRegisterRect() { return Rectangle{408, 340, 174, 36}; }
+    static Rectangle LoginSubmitRect()   { return Rectangle{218, 340, 108, 36}; }
+    static Rectangle LoginRegisterRect() { return Rectangle{332, 340, 138, 36}; }
+    static Rectangle LoginQuickRect()    { return Rectangle{476, 340, 106, 36}; }
 
     // --------------------------------------------------- Adatbázis kategorizálás
     static std::string FoldSearch(const std::string& s) {
@@ -2754,6 +2761,7 @@ struct AnimeUI {
 
         DrawButton(LoginSubmitRect(), "BELÉPÉS", accent);
         DrawButton(LoginRegisterRect(), "REGISZTRÁCIÓ", accent);
+        DrawButton(LoginQuickRect(), "ALAP FIÓK", accent);
 
         if (!loginMessage.empty()) {
             float tw = TextWidth(loginMessage.c_str(), 13, true);

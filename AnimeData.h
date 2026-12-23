@@ -1,9 +1,10 @@
 #pragma once
 #include <algorithm>
 #include <ctime>
-#include <fstream>
+#include <sstream>
 #include <string>
 #include <vector>
+#include "PlatformIO.h"
 
 inline std::string FormatSpacedNumber(int value) {
     std::string s = std::to_string(value);
@@ -186,9 +187,10 @@ struct SystemState {
     }
 
     bool LoadEntries(const std::string& filename) {
-        std::ifstream in(filename);
-        if (!in) return false;
+        std::string data = ReadTextFile(filename);
+        if (data.empty()) return false;
         entries.clear();
+        std::istringstream in(data);
         std::string line;
         while (std::getline(in, line)) {
             if (!line.empty() && line.back() == '\r') line.pop_back();
@@ -231,9 +233,10 @@ struct SystemState {
     // "   1. Dragon Ball (1986) — Manga: Dragon Ball (Akira Toriyama)"
     // A bejegyzéseket a meglévő adatbázis (entries) végére fűzi.
     bool LoadAnimeMangaList(const std::string& filename) {
-        std::ifstream in(filename);
-        if (!in) return false;
+        std::string data = ReadTextFile(filename);
+        if (data.empty()) return false;
         int loaded = 0;
+        std::istringstream in(data);
         std::string line;
         const std::string sepToken = " — Manga: ";
         while (std::getline(in, line)) {
@@ -299,9 +302,10 @@ struct SystemState {
     }
 
     bool LoadPlayers(const std::string& filename) {
-        std::ifstream in(filename);
-        if (!in) return false;
+        std::string data = ReadTextFile(filename);
+        if (data.empty()) return false;
         players.clear();
+        std::istringstream in(data);
         std::string line;
         while (std::getline(in, line)) {
             if (!line.empty() && line.back() == '\r') line.pop_back();
@@ -339,10 +343,11 @@ struct SystemState {
     }
 
     bool LoadDungeons(const std::string& filename) {
-        std::ifstream in(filename);
-        if (!in) return false;
+        std::string data = ReadTextFile(filename);
+        if (data.empty()) return false;
         dungeons.clear();
         long long baseNow = (long long)std::time(nullptr);
+        std::istringstream in(data);
         std::string line;
         while (std::getline(in, line)) {
             if (!line.empty() && line.back() == '\r') line.pop_back();
@@ -382,20 +387,20 @@ struct SystemState {
     }
 
     bool SaveDungeons(const std::string& filename) const {
-        std::ofstream out(filename);
-        if (!out) return false;
+        std::ostringstream out;
         for (const auto& d : dungeons) {
             out << d.code << '\t' << d.name << '\t' << d.rank << '\t'
                 << d.openOffsetMin << '\t' << d.durationMin << '\t'
                 << d.enemies << '\t' << d.description << '\n';
         }
-        return true;
+        return WriteTextFile(filename, out.str());
     }
 
     bool LoadItems(const std::string& filename) {
-        std::ifstream in(filename);
-        if (!in) return false;
+        std::string data = ReadTextFile(filename);
+        if (data.empty()) return false;
         items.clear();
+        std::istringstream in(data);
         std::string line;
         while (std::getline(in, line)) {
             if (!line.empty() && line.back() == '\r') line.pop_back();
@@ -486,9 +491,10 @@ struct SystemState {
     }
 
     bool LoadClasses(const std::string& filename) {
-        std::ifstream in(filename);
-        if (!in) return false;
+        std::string data = ReadTextFile(filename);
+        if (data.empty()) return false;
         classes.clear();
+        std::istringstream in(data);
         std::string line;
         while (std::getline(in, line)) {
             if (!line.empty() && line.back() == '\r') line.pop_back();
